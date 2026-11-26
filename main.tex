@@ -1,0 +1,31 @@
+%% main.tex: Diamonds Reimagined, Assignment 02 (team noavital)
+%% Build: .\scripts\build.ps1   (XeLaTeX + Biber)
+\documentclass[screen]{diamonds}   % use [print] for a white background
+
+\addbibresource{references/references.bib}
+
+\title{Diamonds Reimagined}
+\subtitle{Technology, Economics, and Decision-Making}
+\author{Noa \and Avital}
+\team{Team noavital}
+\course{Assignment 02}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\pagenumbering{roman}
+\include{chapters/00-abstract}
+\tableofcontents
+
+\cleardoublepage
+\pagenumbering{arabic}
+\include{chapters/01-introduction}
+\include{chapters/02-technology}
+\include{chapters/03-economics}
+\include{chapters/04-decision-making}
+\include{chapters/05-conclusion}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

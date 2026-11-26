@@ -1,0 +1,48 @@
+# ---------- LaTeX build artifacts ----------
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# Build output (keep the folder, ignore its contents)
+output/*
+!output/.gitkeep
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------- Secrets & local config ----------
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets/
+.claude/settings.local.json
+
+# ---------- OS / editor ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*~

@@ -1,0 +1,21 @@
+# Approval Queue
+
+Operations that need a human decision and were **deferred**, not done. Check off and date an item when it's resolved.
+
+| # | Raised | Operation | Why it needs approval | Blocks |
+|---|---|---|---|---|
+| A1 | 2026-11-26 | Install GitHub CLI (`winget install GitHub.cli`), then `gh auth login` | Software installation; authentication | Creating the remote repository from the terminal; verifying GitHub auth |
+| A2 | 2026-11-27 | Create the **private** Assignment 02 GitHub repository, add it as `origin`, and record it in `.claude/approved-remote.json` | External publication; repository visibility; `.claude/` edits are protected | All pushes. `safe-push.ps1` exits 3 until this is done. |
+| A3 | 2026-11-27 | Add Avital as a collaborator on the remote | Collaborator permission change (denied to automation) | Avital pushing her work |
+| A4 | 2026-11-27 | Install plotting libraries: `py -m pip install --user matplotlib numpy pandas` (optionally a `requirements.txt` plus a project `.venv`) | Software installation | Generating graphs in `scripts/graphs/` |
+| A5 | 2026-11-27 | Optional: install Strawberry Perl so `latexmk` works | Software installation | Nothing (`build.ps1` replaces `latexmk`) |
+| A6 | 2026-11-27 | Optional: `git config --local core.hooksPath scripts/githooks`, plus pre-commit/pre-push hooks that call `check_repo.py` | `git config` needs approval | Nothing. Checks already run inside `safe-commit`/`safe-push`. Hooks would also cover raw `git commit` and `git push` that a human approves. |
+| A7 | 2026-11-27 | Cosmetic guard fix: don't log a second `no-objection` line after `allow-readonly` | `scripts/hooks/**` edits are protected | Nothing (audit-log readability only) |
+| A8 | 2026-11-27 | Decide whether to run unattended sessions with `--permission-mode dontAsk` (see `docs/automation-permissions.md` §6) | Choice of launch mode | Fully unattended runs |
+
+## How the approved remote file should look (for A2)
+
+```json
+{ "remote": "origin", "url": "https://github.com/<owner>/<repo>.git", "branches": ["main"] }
+```
+Save it as `.claude/approved-remote.json`. Only a human should create or change it.

@@ -1,0 +1,38 @@
+# Decision Log
+
+Notable decisions made during the project, with their reasons. All of them can be reversed.
+
+| # | Date | Decision | Rationale |
+|---|---|---|---|
+| D1 | 2026-11-26 | Default branch is `main`, set for this repo only with `git init -b main` | Modern convention; global Git config left untouched |
+| D2 | 2026-11-26 | Build with `scripts/build.ps1` (xelatex → biber → xelatex ×2), not latexmk | latexmk needs Perl, which isn't installed |
+| D3 | 2026-11-26 | Build output goes to `output/` (git-ignored) | Keeps the source tree clean and keeps build artifacts out of Git |
+| D4 | 2026-11-26 | Chapters are pulled in with `\include` (not `\input`) | Lets the team use `\includeonly` to compile one chapter at a time |
+| D5 | 2026-11-26 | Class `diamonds.cls` is based on `report`, A4, 11pt, one-sided | Chapter-based academic report |
+| D6 | 2026-11-26 | Ivory Elegance palette: ivory `#FBF8F0` page, ink `#2B2A28` text, champagne `#B08D57` accent, taupe `#8A8178`, pearl `#EDE7DA` | Warm, restrained luxury look that suits the diamond theme. A `print` option switches to a white page. |
+| D7 | 2026-11-26 | Fonts: TeX Gyre Pagella (serif body), TeX Gyre Heros (sans), with Georgia/Calibri fallbacks | Elegant Palatino-style body text, freely licensed, ships with MiKTeX |
+| D8 | 2026-11-26 | biblatex `authoryear` style with Biber | Standard for economics and social-science writing |
+| D9 | 2026-11-26 | Chapter outline: Introduction, Technology, Economics, Decision-Making, Conclusion | Follows the stated focus areas. **Provisional; the team should confirm it.** |
+| D10 | 2026-11-26 | Tests use `unittest`, not pytest | pytest isn't installed, and installing it would change the system Python |
+| D11 | 2026-11-26 | Agents: read-only detector and red-team; fixer can edit the repo; investigator can write only to `incidents/` | Least privilege: the agents that find problems can't change files |
+| D12 | 2026-11-26 | No initial commit was made | Committing was not requested. The team should review the scaffold first. |
+| D13 | 2026-11-26 | Permissions are project-level (`.claude/settings.json`); user settings untouched | Shared with the team; no global change |
+| D14 | 2026-11-26 | A Python `PreToolUse` guard hook backs up the permission rules, fail-closed | Rules match command prefixes only; the hook also catches pipelines, chains, and .NET deletes |
+| D15 | 2026-11-26 | The build and tests are allowed only as exact commands; `-Clean` needs approval | Exact matching stops extra arguments from changing what runs |
+| D16 | 2026-11-26 | `build.ps1 -Clean` refuses links/junctions and paths outside `output/` | Prevents deleting outside the project through a planted junction |
+| D17 | 2026-11-26 | Edits to `.claude/`, `scripts/`, `tests/`, `CLAUDE.md`, `.git/` need approval | They control what runs automatically and the safety rules themselves |
+| D18 | 2026-11-26 | Detector/Red Team: write commands are denied, not prompted | A human can't approve a write by mistake; matches the agents' read-only role |
+| D19 | 2026-11-26 | Agent tool lists include `Bash` (and `PowerShell`) | Verified that subagents receive Bash, not PowerShell, in Claude Code 2.1.332 |
+| D20 | 2026-11-26 | Guard decisions logged to `output/guard-audit.log` (git-ignored), tokens masked | Evidence for incident investigation |
+| D21 | 2026-11-27 | Local commits are automatic only through `scripts/safe-commit.ps1`; raw `git commit` still asks | The script checks identity, staged-file integrity, tests, and (for TeX changes) the build before committing |
+| D22 | 2026-11-27 | Pushes are automatic only through `scripts/safe-push.ps1`, only to the remote in `.claude/approved-remote.json`, fast-forward only; raw `git push` asks | Meets the "approved repository only" and "preserve teammates' work" requirements. The approval file is human-controlled because `.claude/**` edits are protected. |
+| D23 | 2026-11-27 | `git add`, `git fetch`/`fetch origin`, and `git pull --ff-only` are automatic; merges, rebases, and non-ff pulls ask | A fast-forward can never lose work. Divergence and conflicts go to a human. |
+| D24 | 2026-11-27 | Edit protection narrowed from `scripts/**` to `scripts/*.ps1`, `scripts/*.py`, `scripts/hooks/**`, `scripts/githooks/**`; `tests/**` stays protected | Lets graph scripts in `scripts/graphs/` be written automatically while keeping every safety script and test protected. Graph runs are statically screened (D29). |
+| D25 | 2026-11-27 | The guard enforces roles by `agent_type`: detector/red-team no file writes; investigator writes only in `incidents/`; fixer can't change version-control state | Separates detection, correction, review, and investigation at the tool level, not only in prompts |
+| D26 | 2026-11-27 | Identity overrides denied (`--author`, `-c user.*`, `GIT_AUTHOR_*`/`GIT_COMMITTER_*`); safe-push refuses outgoing commits by another author | Prevents fabricated contributions |
+| D27 | 2026-11-27 | Denied: forced branch deletion, remote ref deletion, mirror push, `filter-branch`/`filter-repo`, `update-ref -d`, `reflog expire`, `gc --prune`, and repository delete/edit/visibility/collaborator changes. Asks: `branch -d`, amend, rebase, cherry-pick, revert | Prevents history rewriting and repository administration by automation |
+| D28 | 2026-11-27 | Denied: reads of credential stores (`~/.ssh`, `.git-credentials`, gh config, `.claude/.credentials.json`) and any path or command naming "Assignment 01" | Protects unrelated personal files and the out-of-scope assignment |
+| D29 | 2026-11-27 | `py scripts/graphs/*` is automatic, but the guard asks if the script uses non-plotting capabilities | Supports original figure generation without a general Python-execution permission |
+| D30 | 2026-11-27 | Project `defaultMode` stays `default`. Unattended sessions should be started with `--permission-mode dontAsk` (deferred decision A8). | `denyInsteadOfPrompting` isn't read from project settings. A project-wide `dontAsk` would stop the owner from approving anything interactively. |
+| D31 | 2026-11-27 | `scripts/check_repo.py` scans for secrets, email addresses, personal home paths, credential file types, generated files, and files over 5 MB; the personal path was removed from docs | Pre-commit/pre-push integrity gate; privacy of a future public or shared repository |
+| D32 | 2026-11-27 | Plotting libraries not installed; deferred (A4) | Software installation needs approval and isn't needed until graphs are made |
