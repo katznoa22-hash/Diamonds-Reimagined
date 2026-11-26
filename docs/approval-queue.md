@@ -11,6 +11,8 @@ Operations that need a human decision and were **deferred**, not done. Check off
 | A5 | 2026-11-27 | Optional: install Strawberry Perl so `latexmk` works | Software installation | Nothing (`build.ps1` replaces `latexmk`) |
 | A6 | 2026-11-27 | Optional: `git config --local core.hooksPath scripts/githooks`, plus pre-commit/pre-push hooks that call `check_repo.py` | `git config` needs approval | Nothing. Checks already run inside `safe-commit`/`safe-push`. Hooks would also cover raw `git commit` and `git push` that a human approves. |
 | A7 | 2026-11-27 | Cosmetic guard fix: don't log a second `no-objection` line after `allow-readonly` | `scripts/hooks/**` edits are protected | Nothing (audit-log readability only) |
+| A9 | 2026-11-27 | Minor `safe-commit.ps1` change: print only the author name after committing, not `<email>` | `scripts/*.ps1` edits are protected | Nothing (the email shows only in the local terminal; it is in the commit metadata anyway) |
+| A10 | 2026-11-27 | Optional: add `.gitattributes` (for example `* text=auto`) to settle the LF/CRLF warnings Git prints on Windows | Not protected, but it changes how every file is stored, so the team should agree | Nothing (warnings are harmless) |
 | A8 | 2026-11-27 | Decide whether to run unattended sessions with `--permission-mode dontAsk` (see `docs/automation-permissions.md` §6) | Choice of launch mode | Fully unattended runs |
 
 ## How the approved remote file should look (for A2)

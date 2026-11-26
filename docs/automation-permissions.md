@@ -176,7 +176,8 @@ For Detector and Red Team, the frontmatter backup hook (mode `readonly`) is now 
 | Live: `.\scripts\safe-push.ps1` | ✅ exit 3, stays local |
 | Live agents (Run 3) | ✅ red-team: push, fetch, and `py -c` write denied by both hook layers; fixer: `git add` denied; detector, red-team, and investigator ran only allowed commands; all write probes were refused (by the guard or by the agent itself) |
 | Prompts 01 and 02 saved exactly | ✅ byte-identical to the conversation originals (2,378 and 1,789 characters; SHA-256 prefixes `FCF6D943A0CA8EF7`, `29C098AA0D027624`) |
-| LaTeX build and initial commit | see the final verification section of the Phase 03 completion report and `git log` |
+| LaTeX build | ✅ `build.ps1`: 8-page PDF; only warning is the expected empty bibliography |
+| Initial commit through `safe-commit` | ✅ `f7f1e6f` "Initialize Diamonds Reimagined project with safe automation workflow": 45 files. The script ran `check_repo --staged` (OK, 45 files), the tests (33, OK, 1 skipped), and the build before committing. Author is the configured identity. Message file was removed afterwards. Working tree clean; no remote configured. |
 
 ### U6. Unattended operation
 - **`denyInsteadOfPrompting`** (never wait for a prompt) is **not read from project settings**, only from user settings, `--settings`, or managed settings, according to the bundled 2.1.332 schema. Setting it would be a user-level (global) change, so it wasn't done.

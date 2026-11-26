@@ -26,4 +26,4 @@
 | P3-4 | Unattended operation, consolidated approvals | `CLAUDE.md` policy; `docs/approval-queue.md` | Queue maintained (A1–A8) |
 | P3-5 | Role separation | guard `agent_type` policy | `TestRoleSeparation`; Run 3 (fixer `git add` denied) |
 | P3-6 | Documentation and evidence | `CLAUDE.md`, `docs/*`, `docs/agent-runs/*` | `test_structure.py` required-files check |
-| P3-7 | Initial checkpoint after review | `check_repo.py --all`, `.gitignore` review, `safe-commit` | `git log` |
+| P3-7 | Initial checkpoint after review | `check_repo.py --all`, `.gitignore` review, `safe-commit` | Commit `f7f1e6f` (45 files; checks passed inside `safe-commit`) |
