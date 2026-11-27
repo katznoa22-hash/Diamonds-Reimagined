@@ -46,8 +46,33 @@ None is a FAIL. The two qa-typeset warnings turn into FAILs under `--final` (the
 
 The Fixer rightly did **not** add `-ExecutionPolicy Bypass` or change the policy. Proposed resolution: **A15** (allow `pwsh -NoProfile -File scripts/build.ps1`). It's recorded as a follow-up in INC-20261127-02.
 
-## 5. Clean-clone reproducibility
-See §6 (attempted after the commit).
+## 5. Commit
+`.\scripts\safe-commit.ps1` created **`546de1e`** "Record applied phase-04 infrastructure and final V0 verification". Before committing it ran `check_repo --staged` (OK, 30 files), the tests (43, OK, 1 skipped), and the LuaLaTeX build (8 pages, settled).
 
-## 6. Clean-clone attempt
-*(Filled in after the commit; see below.)*
+## 6. Clean-clone reproducibility: not permitted in this session
+After the commit, `git clone --quiet . <scratchpad>\clean-clone` was **denied**: `Permission to use PowerShell has been denied because Claude Code is running in don't ask mode.` It wasn't retried in another form. **Clean-clone reproducibility (R13) is therefore unverified by Claude.** It stays open as A12.
+
+What *is* verified: `qa-infra` PASS ("tracked inputs"), meaning every `\include`, `\addbibresource`, and graphics input, and every graph generator and data file, is tracked by Git.
+
+**Human command (any terminal; uses a temporary folder and leaves the repository untouched):**
+```powershell
+$t = Join-Path $env:TEMP "dr-clean-clone"
+git clone --quiet "<path-to-repo>" $t
+pwsh -NoProfile -File "$t\scripts\build.ps1"            # expect: Built output/main.pdf with LuaLaTeX (8 pages ...)
+pwsh -NoProfile -File "$t\scripts\build.ps1" -SmokeTest # expect: Built output/qa/smoke/ieee-smoke.pdf ...
+```
+Send the result lines to Claude to record. Delete the temporary folder yourself afterwards.
+
+## 7. V1 readiness
+| Gate | Status |
+|---|---|
+| LuaLaTeX build, IEEE style, class v0.3 | ✅ verified |
+| QA skills (8) operational; qa-super 0 FAIL | ✅ verified |
+| Tests, guard, safe-commit | ✅ verified |
+| Plotting stack (V2 graphs) | ✅ verified |
+| Detector, Red Team, Investigator, orchestrator relay | ✅ verified in phase 04 |
+| Fixer self-build | ❌ blocked (A15). Mitigation: the orchestrator rebuilds after every Fixer change. |
+| Clean-clone build | ⚠️ not run (A12); inputs are tracked (qa-infra) |
+| Shared remote | ⚠️ not created yet (A2/A3, by the owners' decision) |
+
+**Verdict: ready for V1, with two caveats** (A15 has a working mitigation, and A12 is pending). Neither blocks research or drafting. A2/A3 are needed before Avital can contribute through Git.
