@@ -1,6 +1,8 @@
 # Diamonds Reimagined
 
-**Assignment 02** · Team `noavital` · Noa & Avital
+**Assignment 02** · Group code `noavital` · Noa & Avital
+
+**Official shared repository (public):** https://github.com/katznoa22-hash/Diamonds-Reimagined. This is the single repository for both team members. The collaboration workflow (clone, identity, pull → build → QA → `safe-commit` → `safe-push`, conflicts) is in [`docs/collaboration.md`](docs/collaboration.md).
 
 A modular LaTeX report on **lab-grown diamonds**, covering their technology, their economics, and the decisions they create for buyers and the industry. The design direction is *Ivory Elegance*.
 
