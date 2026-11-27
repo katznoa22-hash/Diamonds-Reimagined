@@ -1,0 +1,70 @@
+%% chapters/07-validation.tex: implementation and validation methodology (V1 draft, Decision Science expert)
+\chapter{Implementation and Validation Methodology}
+\label{ch:validation}
+
+A decision index is only useful if there are reasons to trust it. This chapter specifies how the Diamond Decision Index of Chapter~\ref{ch:ddi} will be implemented and tested. It describes procedures and success criteria only. No validation results are reported in V1, because none have yet been obtained.
+
+Validation of a multi-criteria index differs from validation of a predictive model. There is no ``true'' ranking against which the DDI can be scored, because the correct ranking depends on the decision-maker's priorities (Section~\ref{sec:alt-no-single-answer}). The DDI is therefore validated along four complementary lines: whether experts judge its structure sound (face validity), whether its implementation behaves as its definition requires (internal consistency), whether its conclusions survive reasonable changes in inputs (robustness), and whether real decision-makers can use it and recognize their own priorities in its output (a user study)\needsource{a methodological source on validation approaches for multi-criteria decision models in the absence of a ground-truth ranking}.
+
+\section{Face Validity: AI Committee and Human Expert Review}
+\label{sec:val-face}
+
+Two kinds of review must be kept apart. In V1, the DDI design was developed with an \emph{AI expert committee}: specialist AI agents in defined expert roles (materials science, economics and ethics, decision science, citation integrity, editorial design), coordinated through the authors' project workflow. Its design notes are in \filepath{docs/committee/}. This is an AI-assisted internal review. It is not evidence of face validity, because no human expert took part. Face validity proper requires a \emph{human expert review}, which is planned and has not yet been carried out. That review takes place before any number is computed. Each expert assesses every criterion against four questions: \emph{relevance} (does it matter for at least one stakeholder class?), \emph{measurability} (can its indicators be obtained from the data types listed in Section~\ref{sec:ddi-criteria}?), \emph{non-redundancy} (does it capture something no other criterion captures?), and \emph{direction} (is the stated direction of preference correct for every stakeholder class?). Each answer is recorded as accept, accept with change, or reject, with a reason. Disagreements and their resolutions will be recorded alongside the committee documentation in \filepath{docs/committee/}. A criterion is retained only if no unresolved ``reject'' remains against it. The human experts additionally complete the pairwise comparison procedure of Section~\ref{sec:ddi-elicitation}, so that the consistency of their own weight judgments can be checked.
+
+\section{Internal Consistency Checks}
+\label{sec:val-internal}
+
+The DDI implementation in \filepath{scripts/graphs/} will be accompanied by automated tests in \filepath{tests/} that check properties the index must satisfy by definition. Each property is stated so that a single failing case disproves it:
+
+\begin{enumerate}
+  \item \textbf{Range.} Every normalized score $v_k(a)$ and every DDI value lies in $[0,1]$.
+  \item \textbf{Weight validity.} Every weight vector used, including every rescaled and sampled vector of Section~\ref{sec:ddi-v2-sensitivity}, is non-negative and sums to one within numerical tolerance.
+  \item \textbf{Monotonicity.} Improving a raw input in its preferred direction never lowers the DDI of that alternative.
+  \item \textbf{Dominance.} An alternative that is dominated by another on every criterion never ranks above it, for any weight vector.
+  \item \textbf{Set independence.} Adding or removing an alternative does not change the DDI of any other alternative. This property holds for target-based normalization and fails for min--max normalization, so it also guards the normalization choice of Section~\ref{sec:ddi-normalization}.
+  \item \textbf{Unit invariance.} Expressing a raw input in different units (for example a different currency at a fixed exchange rate, with the anchors converted alike) leaves every score unchanged.
+  \item \textbf{Gate behaviour.} An alternative below a gate threshold is excluded and labelled with the gate that excluded it, and it never receives a score.
+  \item \textbf{Break-even agreement.} The closed-form break-even weight of Equation~(\ref{eq:ddi-breakeven}) agrees with a numerical search over $t$.
+\end{enumerate}
+
+For pairwise comparison judgments, the consistency of each respondent's comparison matrix is computed, and matrices above a stated inconsistency threshold are returned to the respondent for revision rather than used\needsource{a methodological source for the consistency ratio of pairwise comparison matrices and its conventional acceptance threshold}.
+
+\section{Sensitivity and Robustness}
+\label{sec:val-robustness}
+
+Robustness testing follows the V2 quantitative plan (Section~\ref{sec:ddi-v2-plan}): one-at-a-time perturbation of weights, anchors and input-interval ends; break-even weights; rank acceptability under Monte Carlo sampling of weights; and comparison across scenarios $S_0$ to $S_4$. Two additional structural checks address model choices rather than inputs. First, the additive DDI is compared with the net-cost variant of Section~\ref{sec:ddi-double-counting} for the investment-motivated profile. Second, the ranking under target-based normalization is compared with the ranking under min--max normalization, to show whether the normalization choice changes any conclusion. Where it does, the report states so explicitly.
+
+\section{Structured User Study (V2/V3)}
+\label{sec:val-user-study}
+
+The user study tests whether the DDI is usable and whether its output reflects the priorities of the people using it. It is a design at this stage. The study will not be run without the approval required by the course, and no results will be reported unless it has actually been carried out.
+
+\begin{description}[style=nextline]
+  \item[Participants.] A small convenience sample of adult volunteers, including people who have bought or are considering buying a diamond and, where possible, people working in jewellery retail. The sample is small by design. Its purpose is to test usability and method agreement, not to estimate population preferences.
+  \item[Procedure.] Within-subjects. Each participant (1) states a purchase purpose from Section~\ref{sec:alt-stakeholders}; (2) states anchors and any gates; (3) elicits weights twice, by direct rating and by swing weighting, in counterbalanced order; (4) gives a holistic ranking of the four alternatives from a standardized description of each, before seeing any DDI output; and (5) is then shown the DDI ranking with its robustness statement and asked whether it matches their judgment and, if not, why.
+  \item[Measures.] Agreement between the weight vectors from the two elicitation methods; rank agreement between the holistic ranking and the DDI ranking, measured by Kendall's rank correlation; the participant's rating of the usefulness and clarity of the output; and free-text reasons for disagreement.
+  \item[Ethics and data.] Participation is voluntary and based on informed consent. No names or contact details are stored. Responses are recorded under anonymous identifiers, and only anonymized, aggregated data are committed to the repository.
+\end{description}
+
+Disagreement between the holistic and DDI rankings is not treated as a failure of the index by default. It can reveal a missing criterion, a weight the participant did not express, or an inconsistency in the holistic judgment. The free-text reasons are used to tell these cases apart.
+
+\section{Reproducibility}
+\label{sec:val-reproducibility}
+
+Every DDI number and figure in the report must be reproducible from the repository alone. Input data are stored in \filepath{data/} with provenance (source and retrieval date) in a sibling \filepath{README.md}. Computations and figures are produced by scripts in \filepath{scripts/graphs/}, written to \filepath{graphs/}, and never edited by hand. Random sampling uses a fixed, recorded seed. Defects are fixed in the responsible script and the outputs regenerated, never patched by hand, in line with the project's reproducibility rule. The illustrative profiles of Table~\ref{tab:ddi-profiles} and every anchor and gate value are stored as inputs alongside the data, so that each result can be traced to the judgments that produced it.
+
+\section{Success Criteria}
+\label{sec:val-success}
+
+The DDI will be considered validated for the purposes of this report when all of the following hold:
+
+\begin{enumerate}
+  \item every criterion has been retained in the human expert review of Section~\ref{sec:val-face} with no unresolved rejection (the V1 AI committee review does not satisfy this criterion);
+  \item all internal consistency tests of Section~\ref{sec:val-internal} pass;
+  \item every input used in a reported result is sourced and has recorded provenance, and the final build contains no pending-source markers;
+  \item every reported ranking is accompanied by its robustness statement (interval overlap, break-even distances and rank acceptability), and any conclusion that changes with the normalization method or the net-cost variant is identified as such;
+  \item every figure is regenerated by its script from a clean clone and matches the figure in the report;
+  \item if the user study is conducted, its results are reported in full, including disagreement between the DDI and participants' judgments.
+\end{enumerate}
+
+These criteria test whether the DDI is sound, transparent and honestly reported. They do not require it to produce any particular ranking, and they do not require the rankings to be stable. A ranking that turns out to be fragile is a valid finding, provided it is reported as fragile.

@@ -1,5 +1,107 @@
-%% chapters/01-introduction.tex: placeholder (content not written yet)
-\chapter{Introduction}
+%% chapters/01-introduction.tex: V1 draft
+\chapter{Introduction and Problem Definition}
 \label{ch:introduction}
 
-\todo{Motivation, scope, research questions, and report structure.}
+\section{Context}
+\label{sec:context}
+For most of the modern history of the jewellery trade, a diamond was assumed to be a
+geological object: formed deep in the Earth, recovered by mining, and valued in part
+because it was rare\needsource{historical perception in the jewellery trade of diamonds
+as mined, geological objects valued partly for rarity}. That assumption no longer holds by default. Diamonds can now be
+grown in laboratories by two industrial routes, high-pressure high-temperature (HPHT)
+synthesis and chemical vapour deposition (CVD), and laboratory-grown stones are sold
+as gems alongside natural ones\needsource{commercial availability of HPHT and CVD
+gem-quality diamonds}. Gemmological authorities describe laboratory-grown diamonds as
+having essentially the same crystal structure and chemical composition as natural
+diamonds\needsource{statement by a recognized gemological laboratory on the material
+identity of laboratory-grown and natural diamond}, while their origin can be determined
+with specialised instruments\needsource{existence and principle of origin-screening
+instruments}.
+
+The result is a market in which two products that look the same to the unaided eye
+differ in origin, production economics, price behaviour, environmental profile and
+symbolic meaning. Prices for laboratory-grown stones are widely reported to have fallen
+substantially relative to natural stones\needsource{time series of laboratory-grown vs
+natural diamond prices from a credible market source}, and claims about the
+environmental and ethical superiority of either product are actively contested
+\needsource{examples of contested sustainability claims for both product
+types}. Consumers and businesses therefore face a decision that is no longer settled by
+convention.
+
+\section{Research Question}
+\label{sec:research-question}
+\begin{ivorybox}{Central research question}
+How should consumers and business decision-makers evaluate natural and laboratory-grown
+diamonds in a rapidly changing technological and economic market?
+\end{ivorybox}
+
+The question breaks down into four sub-questions, which structure the report:
+\begin{enumerate}
+  \item \emph{Technology:} In what respects are natural and laboratory-grown diamonds
+        physically equivalent, and where do measurable, decision-relevant differences
+        arise (\cref{ch:technology})?
+  \item \emph{Economics:} Which market mechanisms drive their prices, margins and
+        resale values, and how might these evolve (\cref{ch:economics})?
+  \item \emph{Sustainability and ethics:} What does the evidence actually support about
+        their environmental and social impacts, and where is it contested
+        (\cref{ch:environment})?
+  \item \emph{Decision:} How can these heterogeneous considerations be combined
+        transparently for different decision-makers (\cref{ch:alternatives,ch:ddi})?
+\end{enumerate}
+
+\section{Contribution}
+\label{sec:contribution}
+The report aims to go beyond a descriptive review. Its original contribution is the
+\emph{Diamond Decision Index} (DDI), a transparent multi-criteria framework that makes
+the trade-offs between purchase cost, physical quality, certification and traceability,
+environmental evidence, consumer preferences and economic uncertainty explicit, and
+that treats stakeholder weights as \emph{inputs to be elicited} rather than as
+established facts (\cref{ch:ddi}). The framework is accompanied by a validation
+methodology (\cref{ch:validation}) and an analysis of its risks and limitations
+(\cref{ch:risks}).
+
+\section{Method and Evidence Policy}
+\label{sec:method}
+The report follows an explicit evidence policy, documented in
+\filepath{docs/research/source-verification-protocol.md}:
+\begin{itemize}
+  \item Every substantive factual claim and every quantitative figure must be traceable
+        to a verified source, cited in IEEE style.
+  \item Sources are prioritised in this order: peer-reviewed research, scientific
+        institutions, recognized gemological laboratories, governmental and
+        intergovernmental bodies, and credible industry publications. Industry-funded
+        material is used only when it is flagged and triangulated.
+  \item Statements are classified as \emph{verified evidence}, \emph{assumption},
+        \emph{illustrative scenario} or \emph{open question}, and labelled as such
+        in the text.
+\end{itemize}
+
+\begin{ivorybox}{Status of this draft (V1)}
+This first draft was written while external research access was unavailable. It
+therefore contains no citations yet. Each claim that requires evidence is marked
+\emph{[source pending]} in the text, and the description of each marker is written to
+the build log. The project's evidence register tracks the open claims by research topic.
+No reference, statistic or quotation has been invented. These markers are resolved
+during V2, and the final version contains none.
+\end{ivorybox}
+
+\section{Literature Review Approach}
+\label{sec:review-approach}
+Rather than a single standalone literature chapter, each thematic chapter contains its
+own critical review and ends with a \emph{Critical Review Agenda} of the questions the
+literature must answer. The AI expert committee, specialist AI agents in defined expert
+roles coordinated through the authors' project workflow, chose this structure so that evidence is
+assessed next to the arguments it supports, and so that the disagreements specific to
+each discipline, materials science, economics and sustainability assessment, remain
+visible. The search plan and source hierarchy are documented in
+\filepath{docs/research/search-plan.md}.
+
+\section{Structure of the Report}
+\label{sec:structure}
+\Cref{ch:technology} sets out the scientific and technological foundations, including
+grading, certification and identification. \Cref{ch:economics} analyses the market and
+its economics. \Cref{ch:environment} assesses environmental and ethical
+considerations. \Cref{ch:alternatives} defines the decision context and the
+alternatives being compared, and \cref{ch:ddi} develops the Diamond Decision Index.
+\Cref{ch:validation} proposes how the index will be implemented and validated,
+\cref{ch:risks} discusses risks and limitations, and \cref{ch:conclusions} concludes.

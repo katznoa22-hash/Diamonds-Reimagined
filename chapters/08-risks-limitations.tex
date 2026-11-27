@@ -1,0 +1,94 @@
+%% chapters/08-risks-limitations.tex: V1 draft
+\chapter{Risk Analysis and Limitations}
+\label{ch:risks}
+
+This chapter collects the risks that could undermine the report's conclusions or the
+Diamond Decision Index (DDI), and states the limitations that remain by design. They are
+grouped as evidence risks, model risks, market risks and use risks. Each one is paired
+with the mitigation planned for later versions.
+
+\section{Evidence Risks}
+\label{sec:risk-evidence}
+\begin{description}
+  \item[Source bias.] Much of the publicly available information about diamonds is
+        likely to come from parties with a commercial interest: mining companies,
+        producers of laboratory-grown diamonds, retailers and their trade
+        associations\needsource{share of public information on diamonds produced
+        by commercially interested parties}. Their
+        material can be informative, but it cannot be accepted uncritically.
+        \emph{Mitigation:} the source hierarchy and triangulation rules of the
+        verification protocol; industry-funded sources are flagged in the evidence
+        register.
+  \item[Non-comparable environmental studies.] Life-cycle studies of mined and
+        laboratory-grown diamonds may use different system boundaries, functional
+        units and energy-mix assumptions, so their headline results cannot be compared
+        directly\needsource{methodological differences between published life-cycle
+        assessments of diamonds}.
+        \emph{Mitigation:} report each figure together with its boundary and
+        assumptions, and present ranges rather than single values (\cref{ch:environment}).
+  \item[Fast-moving prices.] Price evidence for laboratory-grown diamonds may become
+        outdated quickly\needsource{evidence of rapid price change in laboratory-grown
+        diamonds}.
+        \emph{Mitigation:} every price figure carries its date and geography; V2
+        analyses trends and scenarios rather than point forecasts.
+  \item[Draft without verified sources.] This V1 draft was written without external
+        research access, so its factual statements are provisional.
+        \emph{Mitigation:} every such statement is marked \emph{[source pending]},
+        the description of each marker is written to the build log, and the open
+        claims are tracked by research topic in the evidence register. V4 must
+        contain no pending markers.
+\end{description}
+
+\section{Model Risks}
+\label{sec:risk-model}
+\begin{description}
+  \item[Subjective weights.] DDI weights express stakeholder priorities, not facts about
+        diamonds. Presented carelessly, an illustrative weight profile could be
+        mistaken for a recommendation.
+        \emph{Mitigation:} weights are always labelled as illustrative or elicited, and
+        sensitivity analysis shows how rankings change across weight profiles.
+  \item[Compensation effects.] In a weighted sum, a very low score on one criterion can
+        be offset by high scores elsewhere, which may be unacceptable for some
+        criteria, for example missing certification.
+        \emph{Mitigation:} threshold rules or gates for non-negotiable criteria
+        (\cref{ch:ddi}).
+  \item[Normalization artefacts.] Rescaling choices can change rankings, including
+        rank reversal when an alternative is added or removed\needsource{rank reversal
+        in multi-criteria decision methods}.
+        \emph{Mitigation:} compare normalization methods in V2 and report rank stability.
+  \item[Double counting.] Cost, resale value and economic uncertainty are related, and
+        counting the same effect twice would inflate its influence.
+        \emph{Mitigation:} explicit criterion definitions and the double-counting
+        rules for cost and resale (\cref{sec:ddi-double-counting}).
+\end{description}
+
+\section{Market and Technology Risks}
+\label{sec:risk-market}
+Technological progress in growth processes, changes in detection capability, shifts in
+consumer attitudes and regulatory changes to terminology or disclosure can all change
+the inputs to the DDI\needsource{examples of regulatory guidance on diamond
+terminology and disclosure}. The framework is therefore designed to be \emph{re-scored}
+when its inputs change. It doesn't produce a one-time verdict.
+
+\section{Use Risks}
+\label{sec:risk-use}
+The DDI is a structured decision aid. It is not investment advice, and it is not a
+certification of any specific stone. Users can misuse it by treating scores as
+objective truths or by applying a profile that doesn't reflect their priorities. The
+validation design (\cref{ch:validation}) includes tests of whether users understand the
+output correctly.
+
+\section{Limitations by Design}
+\label{sec:limitations}
+\begin{itemize}
+  \item The DDI scores alternative \emph{categories} at representative matched
+        specifications and in representative decision situations. It can be applied
+        to a specific offer when that offer's own documentation supplies the inputs,
+        but the report itself does not score individual stones.
+  \item Coloured diamonds, industrial diamond applications and diamond simulants are
+        outside the main scope, except where they inform the analysis.
+  \item Cultural and personal meanings of diamonds enter the DDI in two ways: through
+        the decision-maker's weights, and through the acceptance by the relevant
+        audience that the consumer-preference criterion ($C_5$) measures. They are acknowledged as legitimate but cannot
+        be fully quantified.
+\end{itemize}

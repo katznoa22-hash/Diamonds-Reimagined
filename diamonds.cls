@@ -1,8 +1,7 @@
 %% diamonds.cls: "Ivory Elegance" document class for Diamonds Reimagined
 %% Team noavital, Assignment 02.
-%% Official engine: LuaLaTeX (MiKTeX) + Biber. XeLaTeX is still accepted so
-%% the existing build keeps working until scripts/build.ps1 is migrated
-%% (see proposals/phase04/).
+%% Official engine: LuaLaTeX (MiKTeX) + Biber (scripts/build.ps1). XeLaTeX is
+%% still accepted, with a warning.
 %%
 %% Class options:
 %%   screen (default)  ivory page background
@@ -12,8 +11,8 @@
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
 \def\DiamondsClassDate{2026/11/27}
-\def\DiamondsClassVersion{0.3}
-\ProvidesClass{diamonds}[2026/11/27 v0.3 Ivory Elegance report class]
+\def\DiamondsClassVersion{0.4}
+\ProvidesClass{diamonds}[2026/11/27 v0.4 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
@@ -38,6 +37,7 @@
 \RequirePackage[margin=2.6cm,top=3cm,bottom=3cm,headheight=14pt]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage[dvipsnames,table]{xcolor}
+\RequirePackage{amsmath}   % before cleveref and unicode-math (load-order requirements)
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
 \RequirePackage{caption}
@@ -69,8 +69,15 @@
     \ClassWarningNoLine{diamonds}{No citations: bibliography omitted}%
   \fi}
 \RequirePackage{hyperref}
+\RequirePackage[capitalize,noabbrev]{cleveref}   % \cref{...} -> "Chapter 2", "Table 3" (after hyperref)
+\RequirePackage{url}     % already loaded by hyperref; needed for \DeclareUrlCommand
+\RequirePackage{array}   % already loaded by colortbl (xcolor[table]); needed for \newcolumntype
 
 \graphicspath{{figures/}{graphs/}}
+
+% Line breaking: a modest emergency stretch lets TeX resolve tight paragraphs with
+% slightly looser spacing instead of an overfull line.
+\setlength{\emergencystretch}{1.5em}
 
 % ---------- Palette: Ivory Elegance ----------
 \definecolor{ivory}{HTML}{FBF8F0}      % page
@@ -104,6 +111,7 @@
   {\ClassWarningNoLine{diamonds}{TeX Gyre Cursor not found; falling back to Consolas}%
    \setmonofont{Consolas}}
 % Math: TeX Gyre Pagella Math via unicode-math; Computer Modern as fallback.
+% (amsmath is loaded with the core packages, before cleveref and unicode-math.)
 \IfFontExistsTF{texgyrepagella-math.otf}
   {\RequirePackage{unicode-math}%
    \setmathfont{texgyrepagella-math.otf}}
@@ -182,6 +190,15 @@
    \rowcolors{2}{pearl!45}{tablebase}%
    \begin{tabular}{#3}\toprule}
   {\bottomrule\end{tabular}\end{table}}
+% L{<width>}: ragged-right paragraph column for text-heavy table cells
+% (avoids the stretched inter-word spaces of a justified p{} column).
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------- Repository paths ----------
+% \filepath{docs/research/plan.md}: monospaced path, not a link, that may
+% break after "/", ".", "-" and "_" (a \texttt path cannot break at all).
+\DeclareUrlCommand\filepath{\urlstyle{tt}%
+  \def\UrlBreaks{\do\/\do\.\do\-\do\_}\def\UrlBigBreaks{}}
 
 % ---------- Figures ----------
 % \ivoryfigure[<width>]{<file in figures/ or graphs/>}{<caption>}{<label>}
@@ -190,6 +207,32 @@
     \includegraphics[width=#1]{#2}%
     \caption{#3}\label{#4}%
   \end{figure}}
+
+% ---------- Evidence status (v0.4) ----------
+% \needsource{<what a source must establish>} marks a claim that still needs
+% a verified citation. It prints a discreet marker, and the total count is
+% reported in the log at the end of the run. A V4 build must contain none.
+% The marker is line-breakable: a break is allowed before it and between its
+% two words, so it can never force an overfull line.
+\newcounter{needsource}
+\newcommand{\diamonds@srcmark}[1]{\textsuperscript{\sffamily\scriptsize\color{taupe}#1}}
+\newcommand{\needsource}[1]{%
+  \stepcounter{needsource}%
+  \typeout{diamonds.cls: needsource \arabic{needsource} (p. \thepage): \detokenize{#1}}%
+  \ifhmode\allowbreak\fi
+  \diamonds@srcmark{[source}\hskip 0.2em plus 0.1em minus 0.05em\relax
+  \diamonds@srcmark{pending]}}
+\AtEndDocument{\ifnum\value{needsource}>0
+  \ClassWarningNoLine{diamonds}{\arabic{needsource} claim(s) await verified sources (\string\needsource)}\fi}
+
+% \begin{ivorybox}{<label>} ... \end{ivorybox}: callout for definitions,
+% assumptions and key points (short content; does not break across pages).
+\newenvironment{ivorybox}[1]
+  {\par\medskip\noindent\begin{lrbox}{\@tempboxa}%
+   \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+   \small{\sffamily\bfseries\color{champagne}\MakeUppercase{#1}}\par\smallskip}
+  {\end{minipage}\end{lrbox}%
+   \fcolorbox{champagne}{pearl!40}{\usebox{\@tempboxa}}\par\medskip}
 
 % ---------- Placeholders ----------
 % \todo{...} prints a visible marker. A final build must contain none

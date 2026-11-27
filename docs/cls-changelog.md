@@ -2,6 +2,19 @@
 
 The `qa-cls-version` skill checks that the newest entry here matches `\ProvidesClass` and `\DiamondsClassVersion` in `diamonds.cls`, and the version line in `output/main.log`.
 
+## v0.4 (2026/11/27)
+- **Evidence status:** `\needsource{…}` prints a discreet "[source pending]" marker. The count is reported as a class warning at the end of the run, and V4 must have none.
+- **`ivorybox`** callout environment (champagne frame, pearl fill) for definitions, assumptions, and key points.
+- Header comment updated: the build now uses LuaLaTeX.
+- `cleveref` (`capitalize,noabbrev`) for consistent cross-references such as "Chapter 2" and "Table 3".
+- `amsmath` is loaded before `unicode-math` (editorial review defect).
+- Each `\needsource` also writes its description and page to the log, so the evidence register can be reconciled with the PDF (editorial review defect).
+- **`\needsource` is line-breakable (M6):** a break is allowed before the marker (`\allowbreak`) and between "[source" and "pending]" (small stretchable glue), so the marker can no longer force an overfull line. Counting and logging are unchanged.
+- **`\filepath{…}` (M6):** monospaced repository path (url package `\DeclareUrlCommand`, not a link) that can break after `/`, `.`, `-` and `_`. Chapters use it instead of `\texttt{…}` for paths.
+- **`L{<width>}` column type (M8):** ragged-right paragraph column (`>{\raggedright\arraybackslash}p{…}`) for text-heavy table cells. `array` and `url` are now required explicitly (both were already loaded indirectly).
+- **Line breaking:** `\emergencystretch` set to 1.5em. A stretchable `\Urlmuskip` was tried and **reverted**: it produced visible gaps inside paths ("docs / research / …") and did not remove the overfull line.
+- **Known defect (open, WP5):** one overfull line (14.0 pt) remains, at `chapters/01-introduction.tex` lines 65–68, where a `\filepath` sits in an itemize paragraph.
+
 ## v0.3 (2026/11/27)
 - **Fonts (F4):** TeX Gyre Pagella, Heros, and Cursor are detected with fontspec's `\IfFontExistsTF` (searches font paths) instead of `\IfFileExists` (TeX input paths only, so the fallback was always taken). The Georgia/Calibri/Consolas fallback remains but now emits a class warning.
 - **Math (F7):** `unicode-math` with TeX Gyre Pagella Math when the font is found; otherwise Computer Modern with a class warning.

@@ -6,7 +6,7 @@
 
 A modular LaTeX report on **lab-grown diamonds**, covering their technology, their economics, and the decisions they create for buyers and the industry. The design direction is *Ivory Elegance*.
 
-> **Status (2026-11-27, prompt 05):** infrastructure (V0) is complete and verified. LuaLaTeX + Biber build, IEEE bibliography, 8 QA skills (`qa-super`: 0 FAIL), plotting stack. The report has **not** been written yet; chapter files hold placeholders. **Next: V1.** See [`PRD.md`](PRD.md), the V1–V4 roadmap in [`PLAN.md`](PLAN.md), open items in [`TODO.md`](TODO.md), and the evidence in [`docs/agent-runs/2026-11-27-final-infrastructure-verification.md`](docs/agent-runs/2026-11-27-final-infrastructure-verification.md).
+> **Status (2026-11-27): V1 first draft complete.** AI expert committee, full PRD, a first draft of all ten chapters, and the conceptual Diamond Decision Index (DDI) are done. The report compiles with LuaLaTeX. **Important:** V1 was written without web access, so it has **0 verified sources**, and every evidence-dependent claim is marked *[source pending]*. Research verification is the first V2 task. Version history: [`CHANGELOG.md`](CHANGELOG.md). **Next: V2** (work packages for Noa and Avital in `PLAN.md`). See [`PRD.md`](PRD.md), the V1–V4 roadmap in [`PLAN.md`](PLAN.md), open items in [`TODO.md`](TODO.md), and the evidence in [`docs/agent-runs/2026-11-27-final-infrastructure-verification.md`](docs/agent-runs/2026-11-27-final-infrastructure-verification.md).
 >
 > **Second workstation (e.g. Avital):** see [`docs/workstation-setup.md`](docs/workstation-setup.md) and `requirements.txt`.
 

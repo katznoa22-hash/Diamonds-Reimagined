@@ -22,7 +22,23 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [ ] RT-09 leftovers: brace-balanced caption parsing in qa-table/qa-img
 - [ ] Shorten the 15 long lines that trigger qa-code warnings (protected safety files, so stage a proposal; cosmetic)
 
-## V1 (next; not started)
-- [ ] Expert committee and full PRD
-- [ ] Source collection and verification (IEEE-complete `.bib` entries)
-- [ ] First draft of chapters 1–5 (target ≥ 25 pages by V4)
+## V1 (2026-11-27)
+- [x] AI expert committee and full PRD with measurable acceptance criteria
+- [x] First draft of all chapters (00–09), compiled with LuaLaTeX
+- [x] DDI conceptual foundation and a code-generated structure figure
+- [x] Research protocol, evidence register (topic level), search plan
+- [x] Detector checkpoint, then the Fixer cycle (see `docs/agent-runs/2026-11-27-v1-qa-checkpoint.md`)
+- [ ] **Source collection and verification: blocked (no web access), moved to V2 (A19)**
+
+## V2 (next): see the work packages in `PLAN.md`
+- [ ] WP1 research for technology and grading (proposed owner: Avital)
+- [ ] WP2 research for economics, consumers, and environment, plus datasets (proposed owner: Noa)
+- [ ] WP3 DDI implementation, scenarios, sensitivity analysis (Noa)
+- [ ] WP4 economic graphs from verified data (Avital)
+- [ ] WP5 class v0.5: accessible colours (taupe 3.60:1 and champagne 2.91:1 fail 4.5:1), text block, headings, `final` option (Avital)
+- [ ] WP6 condense to 30–36 pages; write *Evidence Base and Critical Review* (both)
+- [ ] WP7 committee decisions on OQ1–OQ3 (both)
+- [ ] **Before building elicitation forms: rename C5 "Consumer preferences" to "Audience acceptance"** everywhere (Detector)
+- [ ] Fix the remaining `\filepath` overfull line (ch1:65-66) in the class (WP5)
+- [ ] V1 QA residues: ch6:60 C4 grade wording; 3 older unmarked claims (ch3:159-160, ch3:324, ch4:156-158); H2/H6 references; a1 figure label spacing; Table 6.1 float placement
+- [ ] Move the "V2 plan" and "Critical Review Agenda" sections out of the chapters into PLAN and the search plan once resolved (Detector M7)

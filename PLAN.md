@@ -9,12 +9,31 @@ Repository, Ivory Elegance class v0.3, LuaLaTeX + Biber build, IEEE style, 8 QA 
 - ⚠️ Clean-clone build: see `docs/agent-runs/2026-11-27-final-infrastructure-verification.md` §6
 - ⚠️ Known open item that **doesn't block V1**: the Fixer can't build by itself yet (A15); the orchestrator rebuilds instead.
 
-## V1: Expert committee, PRD, research, first draft
+## V1: Expert committee, PRD, research, first draft (completed 2026-11-27, with limitations)
+**Done:** expert committee (5 seats plus the QA Detector), full PRD with measurable acceptance criteria, a first draft of all chapters (78 pages, LuaLaTeX), the DDI conceptual foundation, one code-generated figure, a research protocol, evidence register, and search plan.
+**Not done:** research verification. Web access was blocked, so there are **0 verified sources and 117 `\needsource` markers**. It moves to the start of V2.
+
+The original V1 plan, for the record:
 - Convene the expert committee (domain, economics, decision science, LaTeX/typesetting) as agent roles. Their real review outputs are saved in `docs/agent-runs/`.
 - Write the full PRD: research questions, chapter requirements, page budget (≥ 25 pages total), source plan.
 - Research: collect and verify sources, and add them to `references.bib` with IEEE fields.
 - First draft of all chapters, with `\todo{}` markers where evidence is still missing.
 - **Gate:** `qa-super` passes with no FAIL (warnings allowed), and the Detector has no blockers.
+
+## V2 work plan: proposed split between Noa and Avital
+Each person works from their own workstation and their own Git identity (`docs/collaboration.md`). The split is a **proposal**; the owners decide. Ownership doesn't restrict reviewing.
+
+| Work package | Proposed owner | Deliverable | Acceptance (PRD) |
+|---|---|---|---|
+| WP1 Research: technology & grading (E-01…E-05) | **Avital** | Verified sources in `references.bib` + evidence register; replace `\needsource` in ch. 2 | EV3–EV5 for these topics |
+| WP2 Research: economics, consumers, environment (E-06…E-10) | **Noa** | Same for ch. 3–4; datasets with provenance in `data/` | EV2–EV6 |
+| WP3 DDI implementation (`scripts/ddi/` or `scripts/graphs/`) + scenarios + sensitivity | **Noa** | Python model, tests, tornado and rank-stability graphs | OR2, OR3, TC3 |
+| WP4 Economic graphs (price, cost, and margin series from verified data) | **Avital** | Generators in `scripts/graphs/` using `ivory_style.py` | VQ3, RP2 |
+| WP5 Class v0.5 design: accessible colours, text block, heading hierarchy, `final` option | **Avital** | `diamonds.cls` + changelog | VQ1, VQ2, VQ6 |
+| WP6 Condense the draft to the page budget; write *Evidence Base and Critical Review* | **both** (by chapter) | 30–36 pages | VQ5, AQ2 |
+| WP7 Committee decisions OQ1–OQ3 (ethics criterion, C7, C3/C4 boundary) | **both** | Decision log entries | — |
+
+**Order:** WP1/WP2 first, since everything quantitative depends on them. Then WP3/WP4. WP5 can run in parallel. WP6 last.
 
 ## V2: Content, original decision model, economic analysis, visuals
 - Original decision model (for example multi-criteria or cost-benefit), fully specified and reproducible.

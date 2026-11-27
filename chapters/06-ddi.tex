@@ -1,0 +1,260 @@
+%% chapters/06-ddi.tex: the Diamond Decision Index (V1 conceptual foundation, Decision Science expert)
+\chapter{The Diamond Decision Index}
+\label{ch:ddi}
+
+This chapter defines the Diamond Decision Index (DDI), the report's original contribution. The DDI is a transparent multi-criteria score that rates each alternative of Chapter~\ref{ch:alternatives} for a given decision-maker, under a given market scenario. It is designed around three commitments. Every input is either a sourced measurement or an explicitly stated stakeholder judgment. Every transformation from input to score is written down and reproducible. And every ranking is reported together with a statement of how robust it is. V1 fixes the conceptual foundation. The quantitative evaluation is planned for V2 (Section~\ref{sec:ddi-v2-plan}).
+
+\begin{ivorybox}{Definition}
+For a decision-maker with weight vector $\mathbf{w}$ and scenario $s$, the \emph{Diamond Decision Index} of alternative $a$ is the weighted sum of its normalized criterion scores, $\mathrm{DDI}(a \mid \mathbf{w}, s) \in [0,1]$, computed only for alternatives that pass the decision-maker's minimum-requirement gates (Section~\ref{sec:ddi-aggregation}). A higher value means a better fit to the stated priorities. It does not mean an objectively better diamond.
+\end{ivorybox}
+
+\Cref{fig:ddi-structure} summarises the structure. Alternatives first pass the
+decision-maker's gates. They are then scored on six criteria, normalized, weighted by an
+elicited stakeholder profile, and aggregated, and every ranking is then tested for
+robustness.
+
+\ivoryfigure[0.92\linewidth]{ddi-structure}{Conceptual structure of the Diamond Decision Index. Code-generated illustration: it contains no data and no weights.}{fig:ddi-structure}
+
+\section{The Six Criteria}
+\label{sec:ddi-criteria}
+
+The DDI uses six criteria, $C = \{C_1, \dots, C_6\}$. For each criterion we state a definition, measurable indicators, the types of data needed to measure them, the direction of preference, and the measurement scale. Table~\ref{tab:ddi-criteria} summarizes them. The definitions below are deliberately narrower than the everyday meaning of each label, because the narrow definitions are what prevent the criteria from overlapping (Section~\ref{sec:ddi-double-counting}).
+
+\begin{ivorytable}{The six DDI criteria with example indicators, direction and scale}{tab:ddi-criteria}{L{3.0cm}L{6.1cm}lL{2.9cm}}
+\textbf{Criterion} & \textbf{Example indicators} & \textbf{Direction} & \textbf{Scale} \\
+\midrule
+$C_1$ Purchase cost & Price at the fixed specification; price per carat; certification and transaction fees & Cost & Ratio (currency, base year) \\
+$C_2$ Physical quality & Residual grade position within the specification band; cut and finish grade; disclosed post-growth treatment & Benefit & Anchored ordinal \\
+$C_3$ Certification and traceability & Grading laboratory standing; origin disclosure; chain-of-custody coverage; independent verification & Benefit & Anchored ordinal (gate) \\
+$C_4$ Environmental evidence & Disclosed footprint per carat, discounted by the quality of the evidence behind it & Benefit & Ratio with ordinal evidence grade \\
+$C_5$ Consumer preferences & Acceptance by the relevant audience: stated preference, recipient acceptance, retail demand & Benefit & Interval (survey based) \\
+$C_6$ Economic uncertainty and resale & Pessimistic value-retention ratio; secondary-market liquidity & Benefit & Ratio (dimensionless) \\
+\end{ivorytable}
+
+\subsection{\texorpdfstring{$C_1$}{C1}: Purchase cost}
+\label{sec:ddi-c1}
+
+\emph{Definition.} The total amount the decision-maker pays at the moment of the decision to acquire one stone of the fixed specification (Section~\ref{sec:alt-unit}). For a consumer this is the retail price. For a business it is the wholesale acquisition cost. \emph{Indicators.} Observed price, price per carat, and fees that are unavoidable for the alternative, such as grading or traceability fees. \emph{Data needed.} Price observations from retail listings, wholesale price indices or trade reports, each with a retrieval date. \emph{Direction.} Cost: lower is better. \emph{Scale.} Ratio scale in a single currency, deflated to a stated base year. $C_1$ is a \emph{point-in-time} quantity. Expectations about future prices are excluded by construction and belong to $C_6$.
+
+\subsection{\texorpdfstring{$C_2$}{C2}: Physical quality}
+\label{sec:ddi-c2}
+
+\emph{Definition.} Under the fixed-specification framing, the headline grades are held constant, so $C_2$ captures the \emph{residual} quality differences that remain between stones that carry the same nominal specification. \emph{Indicators.} Position within the grade band, cut and finish grades, and whether post-growth treatment has been applied and disclosed. \emph{Data needed.} Grading reports and laboratory documentation of grading practice. \emph{Direction.} Benefit. \emph{Scale.} Anchored ordinal (Section~\ref{sec:ddi-normalization}). We expect $C_2$ to discriminate weakly between alternatives at a fixed specification, and this is intended: a criterion that is nearly constant across alternatives correctly contributes little to the ranking. Under the fixed-budget scenario, in contrast, $C_2$ becomes the main channel through which a price difference appears.
+
+\subsection{\texorpdfstring{$C_3$}{C3}: Certification and traceability}
+\label{sec:ddi-c3}
+
+\emph{Definition.} The extent to which the identity, nature (natural or laboratory-grown) and origin of the stone are documented and independently verifiable. Ethical provenance, for example assurance about labour conditions along the supply chain, is assessed here as part of origin documentation, because in practice it is only as credible as the chain of custody that supports it. \emph{Indicators.} The standing of the grading laboratory, the level of origin disclosure, the share of the supply chain covered by chain-of-custody records, and whether claims are independently audited. \emph{Data needed.} Grading reports, programme documentation of provenance schemes, and audit or assurance statements. \emph{Direction.} Benefit. \emph{Scale.} An anchored ordinal ladder with five levels:
+\begin{enumerate}[label=L\arabic*:, start=0]
+  \item no recognized grading report;
+  \item grading report from a recognized laboratory, stating natural or laboratory-grown origin;
+  \item as L1, plus a declared country or producer of origin;
+  \item as L2, plus chain-of-custody documentation;
+  \item as L3, plus independent verification of the chain of custody.
+\end{enumerate}
+$C_3$ is the natural candidate for a minimum-requirement gate (Section~\ref{sec:ddi-gates}).
+
+\subsection{\texorpdfstring{$C_4$}{C4}: Environmental evidence}
+\label{sec:ddi-c4}
+
+\emph{Definition.} The environmental performance of the alternative \emph{as supported by evidence}. The criterion combines two things on purpose: the reported footprint, and how far that report can be trusted. An unverifiable claim of low impact should not score as well as a verified one. \emph{Indicators.} Disclosed energy use, greenhouse-gas emissions and land disturbance per carat, each paired with an evidence grade $e \in \{0,1,2,3\}$ (none, self-declared, third-party reviewed, independently verified life-cycle assessment). \emph{Data needed.} Life-cycle assessments, producer sustainability disclosures, and electricity-mix data for synthesis locations. \emph{Direction.} Benefit (lower impact, stronger evidence). \emph{Scale.} The footprint is normalized on a ratio scale and then discounted by the evidence grade:
+\begin{equation}
+  v_4(a) = \frac{e(a)}{3}\, \tilde{v}_4(a) + \left(1 - \frac{e(a)}{3}\right) v_4^{\circ},
+  \label{eq:ddi-c4}
+\end{equation}
+where $\tilde{v}_4(a)$ is the normalized footprint score and $v_4^{\circ}$ is a conservative default score assigned when evidence is absent. Equation~(\ref{eq:ddi-c4}) shrinks the claimed score toward the default in proportion to how weak the evidence is. The choice of $v_4^{\circ}$ is a stakeholder judgment and must be stated, not hidden.
+
+\subsection{\texorpdfstring{$C_5$}{C5}: Consumer preferences}
+\label{sec:ddi-c5}
+
+\emph{Definition.} How well the alternative is accepted by the \emph{audience that matters for the decision}. For an engagement ring this is mainly the recipient. For a retailer it is the retailer's customer base. This is an external, measurable property of the alternative in a social context. It is not the decision-maker's own priorities, which enter through the weights (Section~\ref{sec:ddi-weighting}). \emph{Indicators.} Stated preference shares or acceptance ratings from surveys, recipient-acceptance questions, and, for businesses, sell-through or demand indicators. \emph{Data needed.} Consumer surveys with documented sampling, market research reports, and retailer sales data where available. \emph{Direction.} Benefit. \emph{Scale.} Interval, typically a share or a mean rating.
+
+\subsection{\texorpdfstring{$C_6$}{C6}: Economic uncertainty and resale}
+\label{sec:ddi-c6}
+
+\emph{Definition.} The security of the stone's monetary value after purchase, expressed relative to its purchase price. \emph{Indicators.} The value-retention ratio $\rho(a) = R(a)/P(a)$, where $R$ is the plausible resale or buy-back value at a stated horizon and $P$ the purchase price, and the liquidity of the secondary market (for example, whether buy-back or trade-in offers exist). \emph{Data needed.} Secondary-market and buy-back price observations, price-trend data, and, for businesses, inventory write-down experience. \emph{Direction.} Benefit (more secure value is better). \emph{Scale.} Dimensionless ratio. Because the future is uncertain, the DDI scores the \emph{pessimistic} retention $\rho^{-}(a)$, the lower end of the plausible range under the scenario:
+\begin{equation}
+  x_6(a) = \rho^{-}(a) = \frac{R^{-}(a)}{P(a)}.
+  \label{eq:ddi-c6}
+\end{equation}
+Using the lower end folds both the expected level and the uncertainty of resale value into one number, without introducing a seventh criterion or sub-weights. For a retailer, the same construction applies to the value of unsold inventory at the planning horizon.
+
+\section{Normalization}
+\label{sec:ddi-normalization}
+
+The criteria are measured in incompatible units, so each raw value $x_k(a)$ must be mapped to a common score $v_k(a) \in [0,1]$ before aggregation. We compared three standard approaches.
+
+\begin{description}[style=nextline]
+  \item[Min--max over the alternative set.] The worst observed alternative scores 0 and the best scores 1. The method is simple but \emph{set-dependent}: adding or removing an alternative can change the anchors and therefore the scores of every other alternative. This is a known mechanism for rank reversal, in which the relative order of two alternatives changes when an unrelated alternative is added or removed\needsource{a methodological source on rank reversal under set-dependent normalization in multi-criteria decision analysis}. It also degenerates when all alternatives are nearly equal on a criterion, which we expect for $C_2$: tiny differences are stretched to the full range.
+  \item[Target-based (anchored) normalization.] For each criterion, the decision-maker fixes a worst-acceptable level $L_k$ and an ideal level $U_k$ that do not depend on which alternatives are on the table. Scores are linear between the anchors and clipped outside them.
+  \item[Ordinal mapping.] Qualitative levels (such as the ladder L0--L4 of $C_3$) are mapped to fixed scores. An equal-spacing map is the transparent default. Unequal spacing is allowed only if it is elicited and stated.
+\end{description}
+
+\paragraph{Choice.} The DDI uses \emph{target-based normalization} for quantitative criteria and \emph{anchored ordinal mapping} for qualitative ones. For a benefit criterion and a cost criterion respectively,
+\begin{equation}
+  v_k(a) = \mathrm{clip}\!\left(\frac{x_k(a) - L_k}{U_k - L_k}\right),
+  \qquad
+  v_k(a) = \mathrm{clip}\!\left(\frac{U_k - x_k(a)}{U_k - L_k}\right),
+  \label{eq:ddi-norm}
+\end{equation}
+where $\mathrm{clip}(z) = \min\{1, \max\{0, z\}\}$ and, for a cost criterion, $U_k$ denotes the worst-acceptable (highest) level and $L_k$ the ideal (lowest) level. For an ordinal criterion with levels $0, \dots, m$, the score of level $\ell$ is $v_k = \ell/m$. Three reasons support this choice. First, anchors fixed independently of the alternative set remove the set-dependence that causes rank reversal under min--max normalization. Second, the anchors carry meaning a stakeholder can state (``I would not pay more than this'', ``a verified chain of custody is the best I can ask for''). Third, they are the ranges over which swing weights are elicited (Section~\ref{sec:ddi-weighting}), so normalization and weighting refer to the same intervals, as the weighted-sum model requires\needsource{a methodological source establishing that criterion weights in additive value models are only meaningful relative to the ranges of the value scales}.
+
+\begin{ivorybox}{Limitation}
+Target-based normalization removes set-dependent rank reversal, but it moves the burden to the anchors. If the anchors $L_k, U_k$ are changed, scores and potentially ranks change. Anchors are therefore treated as stakeholder inputs, recorded with every result, and included in the sensitivity analysis. Clipping also means that two alternatives beyond the same anchor are scored as equal.
+\end{ivorybox}
+
+\section{Aggregation}
+\label{sec:ddi-aggregation}
+
+\subsection{The weighted sum as a transparent baseline}
+\label{sec:ddi-weighted-sum}
+
+The baseline aggregation is the weighted sum of normalized scores:
+\begin{equation}
+  \mathrm{DDI}(a \mid \mathbf{w}, s) = \sum_{k=1}^{6} w_k\, v_k(a \mid s),
+  \qquad w_k \geq 0, \quad \sum_{k=1}^{6} w_k = 1.
+  \label{eq:ddi}
+\end{equation}
+The weighted sum is chosen because it is transparent: every point of a score can be traced to one criterion and one weight, and a decision-maker can verify a result by hand. It has two well-understood properties that must be stated with it. It is \emph{compensatory}: a large advantage on one criterion can offset a large deficiency on another. And it is valid only if the criteria are, at least approximately, \emph{preferentially independent}, meaning that the preference between two levels of one criterion does not depend on the levels of the others\needsource{a methodological source on the preferential independence condition for additive multi-attribute value models}. The narrow criterion definitions of Section~\ref{sec:ddi-criteria} are designed to make this assumption plausible.
+
+\subsection{Gates: when compensation is not acceptable}
+\label{sec:ddi-gates}
+
+Some deficiencies should not be compensable. A buyer who requires a recognized grading report will not accept an undocumented stone however cheap it is, and a jeweller who publicly commits to verified sourcing cannot stock stones that fail that commitment. Such requirements are modelled as \emph{gates}, applied before the weighted sum. For a set of gated criteria $K_g \subseteq C$ with thresholds $\tau_k$, the feasible set is
+\begin{equation}
+  A^{\ast}(\tau) = \{\, a \in A : v_k(a) \geq \tau_k \ \mbox{for all}\ k \in K_g \,\},
+  \label{eq:ddi-gate}
+\end{equation}
+and the DDI is computed and ranked only over $A^{\ast}$. Alternatives outside $A^{\ast}$ are reported as \emph{excluded by gate $k$}, not given a score of zero, so that the reason for exclusion stays visible. The typical gate is a minimum certification level on $C_3$, for example $\tau_3 = 1/4$ (level L1: a recognized grading report). A gate can also be placed on $C_1$ to represent a hard budget limit. This screening-then-compensation structure is a deliberate hybrid: non-compensatory where the decision-maker has a hard requirement, compensatory everywhere else.
+
+\begin{ivorybox}{Key point}
+Gates and weights express different things and should not be substituted for each other. A weight says ``this matters a lot''. A gate says ``below this level, nothing else matters''. Raising a weight to imitate a gate distorts every other trade-off in the model.
+\end{ivorybox}
+
+\section{Weighting}
+\label{sec:ddi-weighting}
+
+\subsection{Elicitation options}
+\label{sec:ddi-elicitation}
+
+Weights are the decision-maker's statement of priorities. The DDI does not estimate them. It provides procedures for eliciting them, and it reports results as functions of them. We consider three procedures.
+
+\begin{description}[style=nextline]
+  \item[Direct rating.] The decision-maker distributes 100 points across the six criteria, or rates each on a scale and the ratings are normalized. It is fast and intuitive, but it invites the respondent to rate the importance of a criterion in the abstract, without regard to how much the alternatives actually differ on it.
+  \item[Swing weighting.] The decision-maker imagines a hypothetical alternative at the worst-acceptable level $L_k$ on every criterion, chooses which single criterion they would most like to ``swing'' to its ideal level $U_k$, assigns that swing 100 points, and then rates every other swing relative to it. Because it refers explicitly to the anchor ranges, swing weighting is consistent with target-based normalization\needsource{a methodological source describing swing weighting and its range sensitivity}. It is the DDI's recommended procedure.
+  \item[Pairwise comparison.] The decision-maker compares criteria two at a time on a ratio scale, and weights are derived from the resulting comparison matrix, as in the analytic hierarchy process. It provides a built-in consistency check, but requires fifteen comparisons for six criteria and has known susceptibility to rank-reversal issues of its own\needsource{a methodological source on the analytic hierarchy process, its consistency ratio and documented rank-reversal critiques}.
+\end{description}
+
+In V2 and V3, swing weighting is the primary procedure and direct rating is collected alongside it as a check. Pairwise comparison is reserved for the planned human expert review, where its consistency check is most useful (Chapter~\ref{ch:validation}).
+
+\subsection{Illustrative stakeholder profiles}
+\label{sec:ddi-profiles}
+
+To show how the DDI responds to different priorities, Table~\ref{tab:ddi-profiles} defines six stakeholder profiles. The weights in the table were \emph{chosen by the authors to illustrate contrasting priorities}. They were not elicited from any person, are not estimated from data, and must not be read as describing real consumers or firms. Each row sums to one. For business profiles, the criteria take their business interpretations from Section~\ref{sec:alt-business}: $C_1$ is wholesale cost, $C_5$ is expected customer demand, and $C_6$ is inventory value risk.
+
+\begin{ivorytable}{Illustrative stakeholder weight profiles, chosen by the authors and not empirical}{tab:ddi-profiles}{lcccccc}
+\textbf{Profile (illustrative)} & $w_1$ & $w_2$ & $w_3$ & $w_4$ & $w_5$ & $w_6$ \\
+\midrule
+Value-focused gift buyer & 0.35 & 0.20 & 0.10 & 0.10 & 0.15 & 0.10 \\
+Symbolic engagement buyer & 0.15 & 0.15 & 0.15 & 0.05 & 0.35 & 0.15 \\
+Sustainability-focused buyer & 0.15 & 0.10 & 0.20 & 0.35 & 0.10 & 0.10 \\
+Investment-motivated buyer & 0.15 & 0.10 & 0.20 & 0.05 & 0.10 & 0.40 \\
+Mass-market retailer & 0.25 & 0.10 & 0.15 & 0.10 & 0.25 & 0.15 \\
+Verified-sourcing jeweller & 0.10 & 0.20 & 0.25 & 0.10 & 0.20 & 0.15 \\
+\end{ivorytable}
+
+\begin{ivorybox}{Assumption}
+The profiles in Table~\ref{tab:ddi-profiles} are illustrative inputs for demonstrating the method and its sensitivity analysis. Any conclusion drawn from them is a conclusion about the method's behaviour (``if a buyer weighted the criteria like this, then\dots''), never a claim about how real buyers weight them. Empirical weights can come only from elicitation with actual stakeholders, which is planned as part of the user study in Chapter~\ref{ch:validation}.
+\end{ivorybox}
+
+\section{Uncertainty}
+\label{sec:ddi-uncertainty}
+
+\subsection{Interval and scenario inputs}
+\label{sec:ddi-intervals}
+
+Many DDI inputs will be known only within a range, for example a price band rather than a single price. The DDI accepts \emph{interval inputs} $x_k(a) \in [x_k^{-}(a), x_k^{+}(a)]$. Because each $v_k$ in Equation~(\ref{eq:ddi-norm}) is monotone in $x_k$ and the weighted sum is linear with non-negative weights, the range of the DDI follows directly from the ranges of the scores:
+\begin{equation}
+  \mathrm{DDI}^{-}(a) = \sum_{k=1}^{6} w_k\, \underline{v}_k(a),
+  \qquad
+  \mathrm{DDI}^{+}(a) = \sum_{k=1}^{6} w_k\, \overline{v}_k(a),
+  \label{eq:ddi-interval}
+\end{equation}
+where $\underline{v}_k(a)$ and $\overline{v}_k(a)$ are the scores at the less and more favourable ends of the input interval. Two alternatives whose DDI intervals overlap are reported as \emph{not separable} on the available evidence, even if their point scores differ.
+
+Structural uncertainty about how the market will develop is handled by \emph{scenarios} rather than intervals. A scenario $s$ is a coherent set of input values (and, where relevant, anchors) describing one possible market state. Scenarios are not forecasts and are not assigned probabilities in the baseline analysis, because no defensible probabilities are available. Results are reported per scenario, and an alternative is called \emph{scenario-robust} for a profile if it ranks first in every scenario.
+
+\subsection{Avoiding double counting between cost and resale}
+\label{sec:ddi-double-counting}
+
+The criteria $C_1$ and $C_6$ both concern money, and a careless definition would count the same effect twice. For example, a falling price for laboratory-grown stones would make them cheaper today (better on $C_1$) and riskier to hold (worse on $C_6$), and if both criteria absorbed the same price trend the weighting would be distorted. The DDI separates them by three rules:
+
+\begin{enumerate}
+  \item \textbf{Different time reference.} $C_1$ uses only the price observed at the decision date. All expectations about future prices enter through $C_6$ and nowhere else.
+  \item \textbf{Different units.} $C_6$ is the dimensionless ratio $\rho^{-} = R^{-}/P$ of Equation~(\ref{eq:ddi-c6}). Because the price level cancels in the ratio, a high purchase price is penalized once, in $C_1$, and not again in $C_6$.
+  \item \textbf{One channel per effect.} Each causal channel in the scenario description is assigned to exactly one criterion. A scenario that changes current prices modifies $x_1$. A scenario that changes expected depreciation modifies $x_6$.
+\end{enumerate}
+
+These rules keep the criteria distinct, but they do not make them independent in the decision-maker's mind. An investment-motivated buyer may care about the \emph{net cost of ownership} $P(1 - \rho)$, which couples the two criteria. For that profile, V2 will compare the additive DDI against an alternative formulation that replaces $C_1$ and $C_6$ with a single net-cost criterion, and report whether the rankings differ.
+
+\section{V2 Quantitative Plan}
+\label{sec:ddi-v2-plan}
+
+V1 defines the index. V2 will compute it. No DDI values are reported in V1, because the input data have not yet been collected and sourced. V2 proceeds in four steps.
+
+\subsection{Step 1: inputs and scenarios}
+\label{sec:ddi-v2-scenarios}
+
+Every raw input $x_k(a \mid s)$ will be stored in \filepath{data/} with its provenance (source, retrieval date) in a sibling \filepath{README.md}, as an interval where the sources disagree. Where a source cannot be found, the input remains marked as missing and is not estimated. The planned scenarios are:
+
+\begin{description}[style=nextline]
+  \item[$S_0$ Baseline.] Current sourced values at the data retrieval date.
+  \item[$S_1$ Continued laboratory-grown price decline.] Lower current prices for $a_3, a_4$ on $C_1$, and lower pessimistic retention on $C_6$.
+  \item[$S_2$ Laboratory-grown price stabilization.] Current prices as in $S_0$, with higher pessimistic retention for $a_3, a_4$.
+  \item[$S_3$ Traceability becomes the norm.] Enhanced chain-of-custody documentation becomes widely available, raising the $C_3$ level attainable for several alternatives and testing the effect of a stricter gate $\tau_3$.
+  \item[$S_4$ Fixed-budget framing.] The budget is held constant and the attainable specification varies, so price differences appear through $C_2$ instead of $C_1$.
+\end{description}
+
+The magnitude of each scenario change will be stated explicitly and justified from sourced evidence or labelled as a hypothetical stress value.
+
+\subsection{Step 2: sensitivity to weights}
+\label{sec:ddi-v2-sensitivity}
+
+\paragraph{One-at-a-time perturbation.} For each profile and each criterion $k$, the weight $w_k$ is set to a new value $t$ while the other weights are rescaled proportionally so that the vector still sums to one:
+\begin{equation}
+  w_k' = t, \qquad w_j' = w_j\, \frac{1 - t}{1 - w_k} \quad (j \neq k).
+  \label{eq:ddi-oat}
+\end{equation}
+Under this rescaling, the difference in DDI between two alternatives $a$ and $b$ is linear in $t$. Writing $\Delta_k = v_k(a) - v_k(b)$ and $R_k = \sum_{j \neq k} w_j \Delta_j / (1 - w_k)$, the difference is $D(t) = t\,\Delta_k + (1 - t)\,R_k$, and the \emph{break-even weight} at which the two alternatives tie is
+\begin{equation}
+  t_k^{\ast}(a,b) = \frac{R_k}{R_k - \Delta_k},
+  \label{eq:ddi-breakeven}
+\end{equation}
+which is meaningful when it lies in $[0,1]$. The distance $\left| t_k^{\ast} - w_k \right|$ is a direct, interpretable robustness measure: it states how far the decision-maker's priority on criterion $k$ would have to move before the top-ranked alternative changes.
+
+\paragraph{Rank stability under Monte Carlo weights.} To assess robustness to all weights at once, weight vectors are sampled from a Dirichlet distribution centred on the profile, $\mathbf{w} \sim \mathrm{Dir}(\kappa\, \bar{\mathbf{w}})$, where $\bar{\mathbf{w}}$ is the profile vector and the concentration $\kappa$ controls how tightly the samples cluster around it. A run with all Dirichlet parameters equal to one samples uniformly from all possible weight vectors and represents a decision-maker with no stated priorities. For each alternative $a$ and rank $r$, the \emph{rank acceptability} is the share of samples in which $a$ attains rank $r$:
+\begin{equation}
+  b_a^{r} = \frac{1}{N} \sum_{n=1}^{N} \mathbf{1}\!\left[\, \mathrm{rank}(a \mid \mathbf{w}^{(n)}) = r \,\right].
+  \label{eq:ddi-acceptability}
+\end{equation}
+This follows the logic of stochastic multicriteria acceptability analysis\needsource{a methodological source on stochastic multicriteria acceptability analysis and rank acceptability indices}. The values of $\kappa$ and $N$ and the random seed will be fixed in the generator scripts and reported with every figure.
+
+\paragraph{Anchors and inputs.} The same one-at-a-time procedure is applied to the anchors $L_k, U_k$ and to the ends of each input interval, so that the analysis reports which judgments and which data points the ranking is most sensitive to.
+
+\subsection{Step 3: graphs}
+\label{sec:ddi-v2-graphs}
+
+All graphs will be generated by Python scripts in \filepath{scripts/graphs/}, written to \filepath{graphs/}, and never edited by hand. The planned set is:
+
+\begin{enumerate}
+  \item \textbf{Weight-sensitivity tornado} (per profile): for each criterion, the range of DDI difference between the top two alternatives as $w_k$ moves over a stated interval, sorted by impact.
+  \item \textbf{Rank-stability heatmap}: alternatives against ranks, coloured by the rank acceptability $b_a^{r}$ of Equation~(\ref{eq:ddi-acceptability}), one panel per profile.
+  \item \textbf{Break-even chart}: DDI of each alternative as a function of one weight $t$, with the break-even points of Equation~(\ref{eq:ddi-breakeven}) marked.
+  \item \textbf{Profile comparison}: DDI by alternative for each illustrative profile, with interval bars from Equation~(\ref{eq:ddi-interval}).
+  \item \textbf{Scenario ranking chart}: rank of each alternative across scenarios $S_0$ to $S_4$ for each profile.
+\end{enumerate}
+
+\subsection{Step 4: reporting}
+\label{sec:ddi-v2-reporting}
+
+Each DDI result will be reported as a triple: the ranking, the inputs and judgments that produced it (profile, anchors, gates, scenario), and its robustness (interval overlap, break-even distances and rank acceptability). A ranking reported without its robustness statement is treated as incomplete.
