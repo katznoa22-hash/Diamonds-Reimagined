@@ -29,7 +29,7 @@
 | Biber | ✅ OK | Available (used by the build) |
 | latexmk | ❌ Not usable | Present, but fails: *"MiKTeX could not find the script engine 'perl'"* |
 | Perl | ❌ Missing | Required only for latexmk |
-| Fonts | ✅ OK | TeX Gyre Pagella / Heros / Cursor (MiKTeX) |
+| Fonts | ⚠️ **Corrected 2026-11-27** | Originally recorded as "✅ OK, TeX Gyre Pagella / Heros / Cursor". **That was wrong:** the font files were installed, but the class never loaded them, so builds silently used Georgia/Calibri until class v0.3. See `incidents/INC-20261127-01-silent-font-fallback.md`. |
 
 ## Build verification
 `.\scripts\build.ps1 -Clean` ran **successfully**: xelatex → biber → xelatex ×2 produced `output/main.pdf` (8 pages, placeholders only).
@@ -48,3 +48,16 @@ Two problems came up during setup and were fixed:
 | pytest | None | `py -m unittest discover -s tests`. Optional: `py -m pip install pytest`. |
 
 None of these was installed automatically, because the rules prohibit system changes without approval.
+
+## Update 2026-11-27 (prompt 04)
+
+### GitHub CLI: status of the installation
+- Prompt 04 refers to an "existing GitHub CLI installation failure". **No installation attempt was made in any of this project's Claude Code sessions (prompts 01–04).** Prompt 01 only detected that `gh` was missing and proposed `winget install GitHub.cli` (queue item A1); prompts 02–03 kept it deferred.
+- If someone tried the installation outside these sessions, its error output is **not available** in this repository. Reading system installer logs would mean going outside the project, which `CLAUDE.md` rule 4 forbids. So no error message is recorded here, and none is invented.
+- Current state: `gh` is still unavailable. Running a shell check was not possible this session because `dontAsk` mode allows only allowlisted commands. `git remote -v` is empty and `.claude/approved-remote.json` does not exist.
+- **No installation was retried** (prompt 04, task 11).
+- **Human action:** if the installation failed, record the exact error from your terminal in `docs/approval-queue.md` item A1. Then choose a fix, such as the MSI installer from cli.github.com or `winget install --id GitHub.cli -e`, or create the repository through the GitHub website instead.
+
+### LuaLaTeX
+- The official engine is now LuaLaTeX (R2). Its presence and version could **not** be checked in prompt 04, because no allowlisted command runs `lualatex`. The MiKTeX 25.12 installation found in prompt 01 includes `pdflatex` and `xelatex` in `miktex\bin\x64`; `lualatex` was not checked then.
+- `biblatex-ieee` **is** installed: v1.4g (`ieee.bbx`/`ieee.cbx` 2026-11-04), found by the XeLaTeX build on 2026-11-27.

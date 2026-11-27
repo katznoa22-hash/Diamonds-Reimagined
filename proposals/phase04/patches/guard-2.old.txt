@@ -1,0 +1,1 @@
+    r"py( -B)? scripts[\\/]check_repo\.py --(all|staged)",

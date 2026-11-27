@@ -1,0 +1,2 @@
+      "Edit(/scripts/githooks/**)",
+      "Edit(/scripts/qa/**)",

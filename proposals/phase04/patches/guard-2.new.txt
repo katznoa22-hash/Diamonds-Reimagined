@@ -1,0 +1,2 @@
+    r"py( -B)? scripts[\\/]check_repo\.py --(all|staged)",
+    r"py -B scripts[\\/]qa[\\/]qa\.py (super|bidi|table|code|img|typeset|infra|cls-version)( --final)?",

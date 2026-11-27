@@ -1,0 +1,4 @@
+    if mode == "readonly" or agent in READONLY_AGENTS:
+        readonly_check(cmd, agent or "this read-only agent")
+    if agent == INVESTIGATOR:
+        readonly_check(cmd, "incident-investigator")

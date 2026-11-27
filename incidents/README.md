@@ -8,4 +8,5 @@ Naming: `INC-YYYYMMDD-NN-short-slug.md`
 
 | ID | Title | Severity | Status |
 |---|---|---|---|
-| | *No incidents recorded yet.* | | |
+| [INC-20261127-01](INC-20261127-01-silent-font-fallback.md) | Silent font fallback (TeX Gyre never loaded, latent since class v0.1) | medium | resolved (uncommitted) |
+| [INC-20261127-02](INC-20261127-02-fixer-build-regression.md) | Unverified Fixer change broke the build (`\pretocmd` on biblatex's `\nocite`) | medium | resolved (uncommitted) |

@@ -1,0 +1,19 @@
+# RT-01 (phase 04): under LuaLaTeX, \directlua & co. run Lua with file-system access during a build.
+# Builds are automatic, so the guard refuses to start one while the TeX sources contain Lua code.
+LUA_CODE = re.compile(r"\\(directlua|latelua|luaexec|luadirect|luacode)\b|\\begin\{luacode\*?\}")
+
+
+def lua_in_sources():
+    files = [PROJECT / "main.tex", PROJECT / "diamonds.cls"] + sorted((PROJECT / "chapters").glob("*.tex")) \
+        + sorted((PROJECT / "tests" / "fixtures").glob("*.tex"))
+    for f in files:
+        try:
+            text = re.sub(r"(?<!\\)%.*", "", f.read_text(encoding="utf-8", errors="ignore"))
+        except OSError:
+            continue
+        if LUA_CODE.search(text):
+            return f.name
+    return None
+
+
+def shell_policy(cmd, agent, mode):

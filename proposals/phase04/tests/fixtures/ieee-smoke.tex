@@ -1,0 +1,44 @@
+%% ieee-smoke.tex: class and IEEE-bibliography regression fixture (NOT part of the report).
+%% Build: .\scripts\build.ps1 -SmokeTest  -> output/qa/smoke/ieee-smoke.pdf
+%% The references cited here are SYNTHETIC test fixtures (see ieee-smoke.bib), not real sources.
+\documentclass[screen]{diamonds}
+\addbibresource{tests/fixtures/ieee-smoke.bib}
+
+\title{Class Smoke Test}
+\subtitle{Ivory Elegance regression fixture}
+\author{Test Fixture}
+\team{Team noavital}
+\course{Assignment 02}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+
+\chapter{Smoke Test}
+\label{ch:smoke}
+
+\section{Citations}
+\label{sec:citations}
+Numeric IEEE citations in order of first use: an article~\cite{fixture-article},
+a book~\cite{fixture-book}, and an online resource~\cite{fixture-online}.
+Repeated and combined citations: \cite{fixture-article, fixture-book}.
+
+\section{Table}
+\label{sec:table}
+Table~\ref{tab:smoke} uses the class table environment.
+\begin{ivorytable}{Smoke-test table (synthetic values)}{tab:smoke}{lrr}
+  Item & Value A & Value B \\
+  \midrule
+  Row one   & 1 & 2 \\
+  Row two   & 3 & 4 \\
+  Row three & 5 & 6 \\
+\end{ivorytable}
+
+\section{Figure}
+\label{sec:figure}
+Figure~\ref{fig:smoke} uses the class figure helper with the standard \texttt{mwe} test image.
+\ivoryfigure[0.5\linewidth]{example-image-a}{Smoke-test figure (placeholder image from the mwe package)}{fig:smoke}
+
+\printbibliography[heading=bibintoc]
+\end{document}

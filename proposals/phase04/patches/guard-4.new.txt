@@ -1,0 +1,10 @@
+    # safe-commit / safe-push run the build internally, out of the guard's sight, so they are covered too
+    lua_file = lua_in_sources() if re.search(r"build\.ps1|safe-(commit|push)\.ps1", cmd, re.IGNORECASE) else None
+    if lua_file:
+        decide("deny", f"{lua_file} contains Lua code (\\directlua/luacode); a human must review it before any build.")
+    if mode == "readonly" or agent in READONLY_AGENTS:
+        readonly_check(cmd, agent or "this read-only agent")
+        return
+    if agent == INVESTIGATOR:
+        readonly_check(cmd, "incident-investigator")
+        return

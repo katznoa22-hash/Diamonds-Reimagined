@@ -1,12 +1,20 @@
 %% diamonds.cls: "Ivory Elegance" document class for Diamonds Reimagined
-%% Team noavital, Assignment 02. Compile with XeLaTeX + Biber.
+%% Team noavital, Assignment 02.
+%% Official engine: LuaLaTeX (MiKTeX) + Biber. XeLaTeX is still accepted so
+%% the existing build keeps working until scripts/build.ps1 is migrated
+%% (see proposals/phase04/).
 %%
 %% Class options:
 %%   screen (default)  ivory page background
 %%   print             white background, for printing
 %%   draft             passed to the report class (shows overfull boxes)
+%%
+%% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{diamonds}[2026/11/26 v0.1 Ivory Elegance report class]
+\def\DiamondsClassDate{2026/11/27}
+\def\DiamondsClassVersion{0.3}
+\ProvidesClass{diamonds}[2026/11/27 v0.3 Ivory Elegance report class]
+\typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
 \newif\if@ivoryscreen \@ivoryscreentrue
@@ -17,13 +25,19 @@
 \LoadClass[11pt,a4paper,oneside]{report}
 
 % ---------- Engine check ----------
+% Unicode engine required (LuaTeX official, XeTeX tolerated during migration).
 \RequirePackage{iftex}
-\RequireXeTeX
+\RequireTUTeX
+\ifluatex
+  \typeout{diamonds.cls: engine = LuaTeX (official)}
+\else
+  \ClassWarningNoLine{diamonds}{Compiled with XeTeX. The official engine is LuaLaTeX}
+\fi
 
 % ---------- Core packages ----------
 \RequirePackage[margin=2.6cm,top=3cm,bottom=3cm,headheight=14pt]{geometry}
 \RequirePackage{fontspec}
-\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[dvipsnames,table]{xcolor}
 \RequirePackage{graphicx}
 \RequirePackage{booktabs}
 \RequirePackage{caption}
@@ -32,7 +46,28 @@
 \RequirePackage{enumitem}
 \RequirePackage{microtype}
 \RequirePackage{csquotes}
-\RequirePackage[backend=biber,style=authoryear,maxcitenames=2]{biblatex}
+% IEEE reference style (official requirement): numeric [1], sorted by citation order.
+\RequirePackage[backend=biber,style=ieee,sorting=none]{biblatex}
+% Print the bibliography only when something was cited. With zero citations,
+% Biber writes an empty .bbl and \printbibliography leaves a permanent false
+% "undefined references" / "Please (re)run Biber" state. A citation in this
+% run, or one recorded in the .aux by the previous run, keeps normal behaviour
+% (including genuine rerun warnings).
+\newif\if@diamonds@cited
+\newif\if@diamonds@citedprev
+\AtEveryCitekey{\global\@diamonds@citedtrue}
+\AtBeginDocument{%
+  \NewCommandCopy\diamonds@nocite\nocite
+  \protected\def\nocite{\global\@diamonds@citedtrue\diamonds@nocite}}
+\AtEndDocument{\if@diamonds@cited
+  \immediate\write\@mainaux{\string\global\string\@diamonds@citedprevtrue}\fi}
+\NewCommandCopy\diamonds@printbibliography\printbibliography
+\RenewDocumentCommand\printbibliography{O{}}{%
+  \ifnum0\if@diamonds@cited1\fi\if@diamonds@citedprev1\fi>0
+    \diamonds@printbibliography[#1]%
+  \else
+    \ClassWarningNoLine{diamonds}{No citations: bibliography omitted}%
+  \fi}
 \RequirePackage{hyperref}
 
 \graphicspath{{figures/}{graphs/}}
@@ -46,21 +81,33 @@
 
 \if@ivoryscreen \pagecolor{ivory} \fi
 \color{ink}
+% Plain table rows match the page: ivory on screen, white in print.
+\if@ivoryscreen \colorlet{tablebase}{ivory} \else \colorlet{tablebase}{white} \fi
 
 % ---------- Fonts ----------
 % TeX Gyre (shipped with MiKTeX) loaded by file name; Windows fonts as fallback.
-\IfFileExists{texgyrepagella-regular.otf}
+% \IfFontExistsTF searches font paths (fonts/opentype/...), unlike \IfFileExists,
+% which only searches TeX input paths and therefore always took the fallback.
+\IfFontExistsTF{texgyrepagella-regular.otf}
   {\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,
      BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
-  {\setmainfont{Georgia}}
-\IfFileExists{texgyreheros-regular.otf}
+  {\ClassWarningNoLine{diamonds}{TeX Gyre Pagella not found; falling back to Georgia}%
+   \setmainfont{Georgia}}
+\IfFontExistsTF{texgyreheros-regular.otf}
   {\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,
      BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
-  {\setsansfont{Calibri}}
-\IfFileExists{texgyrecursor-regular.otf}
+  {\ClassWarningNoLine{diamonds}{TeX Gyre Heros not found; falling back to Calibri}%
+   \setsansfont{Calibri}}
+\IfFontExistsTF{texgyrecursor-regular.otf}
   {\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,
      BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
-  {\setmonofont{Consolas}}
+  {\ClassWarningNoLine{diamonds}{TeX Gyre Cursor not found; falling back to Consolas}%
+   \setmonofont{Consolas}}
+% Math: TeX Gyre Pagella Math via unicode-math; Computer Modern as fallback.
+\IfFontExistsTF{texgyrepagella-math.otf}
+  {\RequirePackage{unicode-math}%
+   \setmathfont{texgyrepagella-math.otf}}
+  {\ClassWarningNoLine{diamonds}{TeX Gyre Pagella Math not found; math uses Computer Modern}}
 
 % ---------- Headings ----------
 \titleformat{\chapter}[display]
@@ -105,7 +152,11 @@
   \begin{titlepage}
     \if@ivoryscreen \pagecolor{ivory} \fi
     \centering
-    \vspace*{0.22\textheight}
+    % Banner: full text-width champagne band with course and team identity
+    \noindent\colorbox{champagne}{\parbox{\dimexpr\textwidth-2\fboxsep}{%
+      \centering\vspace{5pt}{\small\sffamily\color{ivory}\scshape
+      \@course\enspace\textperiodcentered\enspace\@team}\vspace{5pt}}}\par
+    \vspace*{0.18\textheight}
     {\color{champagne}\rule{0.35\textwidth}{0.6pt}\par}
     \vspace{18pt}
     {\fontsize{34}{40}\selectfont\color{ink}\@title\par}
@@ -121,6 +172,24 @@
     \vspace{6pt}
     {\sffamily\color{taupe}\@date\par}
   \end{titlepage}}
+
+% ---------- Tables ----------
+% \begin{ivorytable}{<caption>}{<label>}{<column spec>} rows \end{ivorytable}
+% booktabs rules, alternating pearl rows, caption above (IEEE convention).
+\newenvironment{ivorytable}[3]
+  {\begin{table}[htbp]\centering\small
+   \caption{#1}\label{#2}%
+   \rowcolors{2}{pearl!45}{tablebase}%
+   \begin{tabular}{#3}\toprule}
+  {\bottomrule\end{tabular}\end{table}}
+
+% ---------- Figures ----------
+% \ivoryfigure[<width>]{<file in figures/ or graphs/>}{<caption>}{<label>}
+\newcommand{\ivoryfigure}[4][0.85\linewidth]{%
+  \begin{figure}[htbp]\centering
+    \includegraphics[width=#1]{#2}%
+    \caption{#3}\label{#4}%
+  \end{figure}}
 
 % ---------- Placeholders ----------
 % \todo{...} prints a visible marker. A final build must contain none
