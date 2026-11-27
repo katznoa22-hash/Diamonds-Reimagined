@@ -1,0 +1,7 @@
+# Python dependencies for Diamonds Reimagined (graph generators in scripts/graphs/).
+# Versions verified on Noa's workstation on 2026-11-27 (py scripts/graphs/env_check.py).
+# Install with:  py -m pip install --user -r requirements.txt
+# The QA, build, guard and test scripts use the standard library only.
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.1

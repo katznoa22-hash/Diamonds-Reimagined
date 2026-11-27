@@ -2,11 +2,12 @@
 
 Four-version roadmap (prompt 04). Each version ends with a QA gate, a Red Team review where noted, a local commit through `safe-commit`, and (once a remote is approved) a push through `safe-push`.
 
-## V0: Infrastructure (done, apart from the blocked items)
-Repository, Ivory Elegance class, build, multi-agent roles, guard hook, safe Git scripts, documentation (prompts 01–04).
+## V0: Infrastructure (complete, 2026-11-27)
+Repository, Ivory Elegance class v0.3, LuaLaTeX + Biber build, IEEE style, 8 QA skills, multi-agent roles, guard hook, safe Git scripts, plotting stack, documentation (prompts 01–05).
 **Exit criteria:**
-- The LuaLaTeX build is migrated and the 8 QA skills are installed (`proposals/phase04/`, human action).
-- A clean-clone build is verified.
+- ✅ LuaLaTeX build and QA skills operational (verified in prompt 05)
+- ⚠️ Clean-clone build: see `docs/agent-runs/2026-11-27-final-infrastructure-verification.md` §6
+- ⚠️ Known open item that **doesn't block V1**: the Fixer can't build by itself yet (A15); the orchestrator rebuilds instead.
 
 ## V1: Expert committee, PRD, research, first draft
 - Convene the expert committee (domain, economics, decision science, LaTeX/typesetting) as agent roles. Their real review outputs are saved in `docs/agent-runs/`.

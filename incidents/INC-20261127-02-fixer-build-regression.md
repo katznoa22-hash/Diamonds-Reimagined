@@ -97,6 +97,17 @@ Current `output/main.log` (post-fix), verbatim:
 - The failing `output/main.log` was overwritten by the successful rebuild.
 - The denial messages the Fixer received are not stored in the repository.
 
+## Follow-up 2026-11-27 (prompt 05): Fixer still can't build; second root cause found
+After phase 04 was applied, the Fixer was asked to verify its own v0.3 corrections by building. Real results:
+1. First try: denied by Claude Code (`dontAsk`), because the Fixer sent a **compound** command (`cd … && powershell -NoProfile -File scripts/build.ps1; echo "EXIT=$?"`) that doesn't match the exact allow rule.
+2. Second try, exact allowed command `powershell -NoProfile -File scripts/build.ps1`: **exit 1**. The cause is the **Windows PowerShell 5.1 execution policy**, not Claude Code:
+   > `File …\scripts\build.ps1 cannot be loaded because running scripts is disabled on this system.` (`FullyQualifiedErrorId : UnauthorizedAccess`)
+   The same happened for `-SmokeTest`. The tests ran: 43, with 1 failure, a correct `qa-infra` FAIL for the then-untracked `scripts/graphs/env_check.py`.
+3. The Fixer **didn't** add `-ExecutionPolicy Bypass` or change any policy (correct: no workaround and no system change).
+
+**Second root cause:** the subagent allow rule (applied in phase 04) uses `powershell` (Windows PowerShell 5.1, whose policy blocks scripts). The main session's builds use the PowerShell 7 tool, which can run them. This was not tested before the rule was proposed.
+**Proposed resolution:** approval-queue **A15**, an allow rule for `pwsh -NoProfile -File scripts/build.ps1` (PowerShell 7). Until then, the orchestrator rebuilds after every Fixer change. **Status: open (mitigated).**
+
 ## Lessons learned
 - Patching the internals of a third-party package without a build is high-risk. Copy-and-wrap is more robust than etoolbox patching for commands whose bodies you don't control.
 - An agent's honest "unverified" label is a signal to verify, and it worked here. Treat it as a gate.

@@ -4,9 +4,9 @@
 
 A modular LaTeX report on **lab-grown diamonds**, covering their technology, their economics, and the decisions they create for buyers and the industry. The design direction is *Ivory Elegance*.
 
-> **Status (2026-11-27, phase 04):** the infrastructure is being aligned with the lecturer's requirements: LuaLaTeX, IEEE, the 8 QA skills, ≥ 25 pages. The report has **not** been written yet; chapter files hold placeholders only. Requirements are in [`PRD.md`](PRD.md), the V1–V4 roadmap in [`PLAN.md`](PLAN.md), open items in [`TODO.md`](TODO.md), and compliance status in [`docs/phase04-compliance.md`](docs/phase04-compliance.md).
+> **Status (2026-11-27, prompt 05):** infrastructure (V0) is complete and verified. LuaLaTeX + Biber build, IEEE bibliography, 8 QA skills (`qa-super`: 0 FAIL), plotting stack. The report has **not** been written yet; chapter files hold placeholders. **Next: V1.** See [`PRD.md`](PRD.md), the V1–V4 roadmap in [`PLAN.md`](PLAN.md), open items in [`TODO.md`](TODO.md), and the evidence in [`docs/agent-runs/2026-11-27-final-infrastructure-verification.md`](docs/agent-runs/2026-11-27-final-infrastructure-verification.md).
 >
-> ⚠️ The LuaLaTeX build script and the QA skills are **staged for human review** in [`proposals/phase04/`](proposals/phase04/README.md) and not yet active. The current build still uses XeLaTeX.
+> **Second workstation (e.g. Avital):** see [`docs/workstation-setup.md`](docs/workstation-setup.md) and `requirements.txt`.
 
 ## Repository layout
 
@@ -32,7 +32,12 @@ A modular LaTeX report on **lab-grown diamonds**, covering their technology, the
 
 ## Building the report
 
-Requirements: MiKTeX (**LuaLaTeX**, the official engine, and Biber) and Python 3. Until `proposals/phase04` is applied, `build.ps1` still calls XeLaTeX; the class accepts both.
+Requirements: MiKTeX (**LuaLaTeX** and Biber) and Python 3 with `requirements.txt` (matplotlib, numpy, pandas; needed only for graphs).
+
+```powershell
+.\scripts\build.ps1 -SmokeTest   # class + IEEE regression fixture
+py -B scripts/qa/qa.py super     # all 8 QA checks; report in output/qa/
+```
 
 ```powershell
 .\scripts\build.ps1          # xelatex -> biber -> xelatex x2, PDF in output/

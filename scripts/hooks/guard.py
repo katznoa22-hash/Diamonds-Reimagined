@@ -64,10 +64,11 @@ ASK = [
 
 # ---------------------------------------------------------------- read-only shell allowlist
 READONLY_ALLOW = [
-    r"(\.[\\/])?scripts[\\/]build\.ps1",
+    r"(\.[\\/])?scripts[\\/]build\.ps1( -SmokeTest)?",
     r"(powershell|pwsh)(\.exe)? (-NoProfile )?(-ExecutionPolicy Bypass )?-File \"?(\.[\\/])?scripts[\\/]build\.ps1\"?",
     r"py( -B)? -m unittest discover -s tests( -v)?",
     r"py( -B)? scripts[\\/]check_repo\.py --(all|staged)",
+    r"py -B scripts[\\/]qa[\\/]qa\.py (super|bidi|table|code|img|typeset|infra|cls-version)( --final)?",
     r"git (status|log|diff|show|ls-files|rev-parse|check-ignore|blame|shortlog|rev-list|merge-base)( [^;&|<>`$(){}\r\n]*)?",
     r"git branch( --list| -a| -v| -vv)*",
     r"git remote -v",
@@ -192,6 +193,24 @@ def graph_script_check(cmd):
     audit("allow-graph")
 
 
+# RT-01 (phase 04): under LuaLaTeX, \directlua & co. run Lua with file-system access during a build.
+# Builds are automatic, so the guard refuses to start one while the TeX sources contain Lua code.
+LUA_CODE = re.compile(r"\\(directlua|latelua|luaexec|luadirect|luacode)\b|\\begin\{luacode\*?\}")
+
+
+def lua_in_sources():
+    files = [PROJECT / "main.tex", PROJECT / "diamonds.cls"] + sorted((PROJECT / "chapters").glob("*.tex")) \
+        + sorted((PROJECT / "tests" / "fixtures").glob("*.tex"))
+    for f in files:
+        try:
+            text = re.sub(r"(?<!\\)%.*", "", f.read_text(encoding="utf-8", errors="ignore"))
+        except OSError:
+            continue
+        if LUA_CODE.search(text):
+            return f.name
+    return None
+
+
 def shell_policy(cmd, agent, mode):
     scan = strip_commit_message(cmd)
     for pattern, label in DESTRUCTIVE:
@@ -200,10 +219,16 @@ def shell_policy(cmd, agent, mode):
         if re.search(pattern, scan, flags):
             decide("deny", f"blocked ({label}). A human must do this manually if it is really needed.")
 
+    # safe-commit / safe-push run the build internally, out of the guard's sight, so they are covered too
+    lua_file = lua_in_sources() if re.search(r"build\.ps1|safe-(commit|push)\.ps1", cmd, re.IGNORECASE) else None
+    if lua_file:
+        decide("deny", f"{lua_file} contains Lua code (\\directlua/luacode); a human must review it before any build.")
     if mode == "readonly" or agent in READONLY_AGENTS:
         readonly_check(cmd, agent or "this read-only agent")
+        return
     if agent == INVESTIGATOR:
         readonly_check(cmd, "incident-investigator")
+        return
     if agent == FIXER and FIXER_FORBIDDEN.search(cmd):
         decide("deny", "fixer may change files but not version-control state; the orchestrator commits via safe-commit.")
 
