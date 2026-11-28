@@ -28,6 +28,13 @@
 | E-03 | Topic: HPHT and CVD growth technologies | Technology (`ch:technology`) | pending | (none) | (none) | 2026-11-27 |
 | E-04 | Topic: physical, chemical, and optical properties | Technology (`ch:technology`) | pending | (none) | (none) | 2026-11-27 |
 | E-05 | Topic: grading and certification | Technology / Decision-making | pending | (none) | (none) | 2026-11-27 |
+| E-01.1 | Natural diamond stability >4 GPa, 950–1400 °C; ages billions of years older than host kimberlite/lamproite; three rare carrier magmas | `sec:natural-formation` | verified | `shirey2013geology` | WP1 web session (tool-logged) | 2026-11-28 |
+| E-02.1 | HPHT and CVD dominate; CVD now dominates GIA lab-grown submissions, majority HPHT-treated (attributed to GIA, COI) | `sec:synthesis`, `sec:post-growth` | verified | `eatonmagana2024update` | WP1 web session | 2026-11-28 |
+| E-03.1 | HPHT: capsule, carbon source, Fe/Ni/Co flux, temperature gradient, cuboctahedral habit, metallic inclusions and magnetism, N getters, boron → blue | `sec:hpht` | verified | `eatonmagana2017hpht`, `eatonmagana2024update` | WP1 web session | 2026-11-28 |
+| E-03.2 | CVD: methane + hydrogen, microwave plasma, <1 atm, seed plates, layer-by-layer growth, striations, typically type IIa, HPHT-treated to remove brown | `sec:cvd`, `sec:post-growth` | verified | `eatonmagana2016cvd`, `eatonmagana2017hpht`, `eatonmagana2024update` | WP1 web session | 2026-11-28 |
+| E-04.1 | Type classification (N presence/arrangement, boron); determined by FTIR; >95 % natural type Ia; colourless lab-grown all type II | `sec:diamond-types` | verified | `breeding2009type`, `eatonmagana2024update` | WP1 web session + PDF read | 2026-11-28 |
+| E-04.2 | Colourless lab-grown share many gemmological and physical properties; CVD clarity comparable | `sec:properties` | verified | `eatonmagana2024update`, `eatonmagana2016cvd` | WP1 web session | 2026-11-28 |
+| E-05.1 | Screening by type; UV-transparent / no-N stones referred; DiamondView, FTIR, PL, strain; no rapid tool identifies all lab-grown; some devices pass simulants | `sec:identification`, `sec:properties` | verified | `eatonmagana2016cvd`, `eatonmagana2017hpht`, `eatonmagana2024update` | WP1 web session | 2026-11-28 |
 | E-06 | Topic: manufacturing economics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
 | E-07 | Topic: market structure and price dynamics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
 | E-08 | Topic: consumer preferences and perceived value | Economics / Decision-making | pending | (none) | (none) | 2026-11-27 |
@@ -68,7 +75,7 @@ Chapter assignments follow the current files in `chapters/`. Update them when th
 
 | Status | Count |
 |---|---|
-| verified | 0 |
+| verified | 7 (E-01.1 to E-05.1, WP1; see `docs/research/verified/technology.md`) |
 | pending | 10 |
 | assumption | 0 |
 | illustrative | 14 |

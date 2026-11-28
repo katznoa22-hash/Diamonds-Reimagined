@@ -1,0 +1,54 @@
+# Verified Sources: Technology and Grading (E-01 to E-05)
+
+- **Session:** V2 WP1 (Avital), 2026-11-28, prompt 09
+- **Protocol:** `docs/research/source-verification-protocol.md` §4
+- **Method:** WebSearch for candidates, then WebFetch (approved per fetch, A20/D72) through the `web-fetch` agent. Only **verbatim** text returned by the fetch counts; model-summarised parts of a page were discarded. S1 was additionally read directly from the publisher PDF (pp. 96–97) by the orchestrator.
+- **Result:** 5 sources verified for the specific claims below. Chapter 2 cites them; all other claims keep `\needsource{}`.
+
+## Limitations (read before citing)
+
+1. **Partial reads.** S2–S5 were read only up to ~51–55 % of the page text (fetch truncation). Claims located in the unread part are **not** verified.
+2. **Single publisher.** All five are in GIA's journal *Gems & Gemology*. GIA grades both natural and laboratory-grown diamonds. Technical findings are used; GIA's statements about its own submissions are attributed to GIA in the text. Independent corroboration is open (Critical Review Agenda, item 10).
+3. **Missing metadata.** Page ranges and DOIs for S2–S5 were not printed on the fetched HTML pages; the bib entries carry `% TODO(source)`. S1 pages (96–111) are confirmed from the PDF.
+4. **Not verified this session:** FTC 16 CFR §23.12 (the eCFR URL redirected to a different host; not followed), nitrogen aggregation kinetics, the CVD silicon (737 nm) and 596/597 nm features, HPHT press types, mining and processing methods, the 4Cs, laser inscription, and screening-instrument error rates.
+
+## Sources
+
+| ID | Key | Citation (verified fields) | Read |
+|---|---|---|---|
+| S1 | `breeding2009type` | C. M. Breeding, J. E. Shigley, "The 'Type' Classification System of Diamonds and Its Importance in Gemology," *Gems & Gemology* 45(2), pp. 96–111, Summer 2009 | PDF pp. 96–97 (orchestrator) |
+| S2 | `eatonmagana2016cvd` | S. Eaton-Magaña, J. E. Shigley, "Observations on CVD-Grown Synthetic Diamonds: A Review," *G&G* 52(3), Fall 2016 | ~55 % verbatim |
+| S3 | `eatonmagana2017hpht` | S. Eaton-Magaña, J. E. Shigley, C. M. Breeding, "Observations on HPHT-Grown Synthetic Diamonds: A Review," *G&G* 53(3), Fall 2017 | ~57 % verbatim |
+| S4 | `eatonmagana2024update` | S. Eaton-Magaña, M. F. Hardman, S. Odake, "Laboratory-Grown Diamonds: An Update on Identification and Products Evaluated at GIA," *G&G* 60(2), Summer 2024 | ~54 % verbatim |
+| S5 | `shirey2013geology` | S. B. Shirey, J. E. Shigley, "Recent Advances in Understanding the Geology of Diamonds," *G&G* 49(4), Winter 2013 | ~51 % verbatim |
+
+## Claim-to-quote map (verbatim excerpts)
+
+| Claim in ch. 2 | Source | Quote |
+|---|---|---|
+| Type by N presence/absence, isolated vs aggregated, boron; type linked to colour and defects; determined by FTIR | S1 (abstract, p. 96) | "Diamonds are broadly divided into two types (I and II) based on the presence or absence of nitrogen impurities, and further subdivided according to the arrangement of nitrogen atoms (isolated or aggregated) and the occurrence of boron impurities." / "Scientists determine type using expensive FTIR instruments" |
+| >95 % of natural diamonds type Ia, few Ib | S1 (p. 97) | "The vast majority (>95%) of natural diamonds turned out to be type Ia, and only a rare few were found to be type Ib" |
+| Type II = no IR-detectable N; Ia = aggregated N | S4 | "a type II diamond contains no nitrogen detectable by infrared (IR) spectroscopy" / "a type Ia diamond shows the presence of aggregated nitrogen" |
+| Natural D–N mostly Ia; colourless lab-grown all type II | S4 | "The overwhelming majority of natural diamonds in the D to N range are type Ia" / "all colorless laboratory-grown diamonds are type II" |
+| Screening based on type | S4 | "Many screening approaches for colorless or near-colorless diamonds are based on the diamond's type." |
+| UV-transparent / no FTIR N → send to lab | S3 (Box A) | "Colorless samples that are UV transparent or show no detectable nitrogen in their FTIR absorption spectra" … "should always be sent to a gemological laboratory for testing" |
+| Natural formation >4 GPa, 950–1400 °C | S5 | "dictate formation pressures higher than 40 thousand atmospheres (4 GPa) and temperatures of 950–1400ºC" |
+| Ages vs host magmas; three rare magma types | S5 | "diamond ages have proven to be up to billions of years older than their host magmas of kimberlite or lamproite" / "Diamonds are known to be carried to the earth's surface in only three rare types of magmas" |
+| Lab-grown share many properties | S4 | "share many gemological and physical properties with their natural counterparts" |
+| HPHT capsule, carbon source, metallic flux (Fe, Ni, Co); temperature gradient | S4, S3 | "HPHT growth takes place inside a capsule that includes the carbon source, a metallic flux" / "A molten metal catalyst (usually containing a mixture of Fe, Ni, Co, or other elements)" / "HPHT growth proceeds by creating a temperature gradient" |
+| Cuboctahedral growth; metallic inclusions → magnetism; magnet test unreliable | S3 | "Instead, cuboctahedral growth predominates" / "These metallic inclusions can create a magnetic attraction." / "it is no longer a reliable test" |
+| N getters (Al); boron → blue | S3, S4 | "'nitrogen-getters' such as aluminum in the growth system can reduce the incorporation of nitrogen" / "Blue HPHT synthetics result from the presence of boron within the growth chamber." |
+| CVD: methane + hydrogen, microwave plasma, <1 atm, seed plates, layer by layer | S2, S4 | "a heated mixture of a hydrocarbon gas (such as methane, CH4) and hydrogen" / "very low pressures of less than 1 atmosphere in a vacuum chamber" / "flat, square-shaped seed plates" / "layer by layer on top of the seed plate" / "Microwaves are used to activate a plasma" |
+| CVD striations in luminescence | S2 | "Thin striations of the luminescence are often visible" |
+| CVD near-colourless typically type IIa | S2 | "typically low-nitrogen type IIa synthetic diamonds" |
+| CVD HPHT-treated to remove brown | S2, S3 | "they are treated at HPHT conditions afterward to remove any brown coloration" / "Most near-colorless CVD synthetics are subsequently HPHT treated (to remove any brown coloration)" |
+| 2024: CVD dominates GIA submissions; majority HPHT-treated (attributed to GIA) | S4 (abstract) | "CVD products now dominate the supply of laboratory-grown diamonds submitted for grading reports" / "the majority of these also undergoing post-growth HPHT treatment to remove their color" |
+| CVD clarity comparable | S2 (abstract) | "with clarity grades comparable to those of their natural counterparts" |
+| ID techniques: FTIR, PL, DiamondView, strain | S2, S3, S4 | "a combination of features in Fourier-transform infrared absorption (FTIR)" / "spectral features recorded mainly using photoluminescence (PL) spectroscopy" / "the DiamondView fluorescence imaging instrument has been an important diamond identification tool" / "weak, low-order, banded anomalous birefringence" |
+| Screening limits | S4 | "there is no cost-effective or rapid screening tool that can definitively identify all laboratory-grown diamonds" / "some screening devices may not be able to refer simulants, incorrectly passing them as natural" / "Users must understand a screening instrument's scope and limitations" |
+
+## Candidates for the next session (not verified)
+
+- FTC Guides, 16 CFR §23.12: use the Federal Register 2018 notice (govinfo) or a human-opened eCFR page.
+- S2–S5 full PDFs (linked from each article page) to verify the unread halves and obtain page ranges and DOIs.
+- Independent (non-GIA) peer-reviewed sources on nitrogen aggregation, CVD silicon defects, and screening-instrument performance.

@@ -23,7 +23,7 @@ The original V1 plan, for the record:
 ## V2 status (2026-11-28, prompt 08): **in progress, not complete**
 | WP | Owner | Status |
 |---|---|---|
-| WP1 technology research (ch. 2) | Avital | ⏳ not started (reserved for Avital) |
+| WP1 technology research (ch. 2) | Avital | ⚠️ in progress (2026-11-28, prompt 09): A20 resolved (per-fetch approval); 5 verified GIA sources cited in ch. 2; build 73 pp and `qa-super` 0 FAIL after A23; ch. 2 `\needsource` 57 → 39; FTC, DOIs and independent sources open |
 | WP2 economics, consumer, environment research | Noa | ⚠️ ch. 3–4 condensed (12→5, 8→4 pp); **0 verified sources** (WebFetch denied, A20); candidate sources logged in `docs/research/verified/` |
 | WP3 DDI implementation and graphs | Noa | ✅ `scripts/ddi/ddi_model.py`, illustrative scenarios, 4 analysis figures; ⚠️ tests staged, not installed (A21) |
 | WP4 price graphs from verified data | Avital | ⏳ blocked on verified data |

@@ -100,7 +100,7 @@ def audit(decision):
                           _ctx.get("agent") or "main", _ctx.get("mode", ""), decision, cmd])
         with open(AUDIT_LOG, "a", encoding="utf-8") as f:
             f.write(line + "\n")
-    except OSError:
+    except (OSError, UnicodeError):
         pass
 
 

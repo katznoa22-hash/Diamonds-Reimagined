@@ -31,7 +31,9 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [ ] **Source collection and verification: blocked (no web access), moved to V2 (A19)**
 
 ## V2 (next): see the work packages in `PLAN.md`
-- [ ] WP1 research for technology and grading (proposed owner: Avital)
+- [ ] WP1 research for technology and grading (Avital): **in progress, 2026-11-28.** 5 GIA *Gems & Gemology* sources verified; ch. 2 cites them (7 register rows). Open: FTC 16 CFR 23.12, page ranges/DOIs (S2–S5), independent non-GIA sources, remaining ch. 2 `\needsource` markers (mining, 4Cs, inscription, N aggregation, Si defect, screening error rates)
+- [x] A23: `colortbl` installed on Avital's workstation; build 73 pp, `qa-super` 0 FAIL / 17 WARN (2026-11-28)
+- [x] A22: guard audit regression test installed (`tests/test_guard_audit.py`)
 - [ ] WP2 research for economics, consumers, and environment, plus datasets (proposed owner: Noa)
 - [ ] WP3 DDI implementation, scenarios, sensitivity analysis (Noa)
 - [ ] WP4 economic graphs from verified data (Avital)
@@ -40,7 +42,7 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [ ] WP7 committee decisions on OQ1–OQ3 (both)
 - [x] Rename C5 to "Audience acceptance" everywhere (V2)
 - [x] DDI implemented in Python with illustrative scenarios, sensitivity, robustness (V2, WP3)
-- [ ] **A20: allow WebFetch, then verify the candidate sources** in `docs/research/verified/*.md` and replace `\needsource` markers
+- [x] A20 resolved (D72): WebFetch approved per fetch. Still to do for WP2 (Noa): verify the candidate sources in `docs/research/verified/*.md` and replace `\needsource` markers
 - [ ] **A21: install `proposals/v2/tests/test_ddi.py`** as `tests/test_ddi.py`
 - [ ] Wire `references/economics.bib`, `environment.bib`, `methods.bib` into `main.tex` once they contain verified entries
 - [ ] Fix the remaining `\filepath` overfull line (ch1:65-66) in the class (WP5)
