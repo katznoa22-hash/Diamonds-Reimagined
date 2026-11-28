@@ -1,0 +1,55 @@
+{
+  "status": "ILLUSTRATIVE - chosen by the authors to demonstrate the DDI method. NOT observed market data, NOT sourced estimates. See data/scenarios/README.md.",
+  "alternatives": {
+    "a1": "Natural (standard documentation)",
+    "a2": "Natural (enhanced traceability)",
+    "a3": "Laboratory-grown (HPHT)",
+    "a4": "Laboratory-grown (CVD)",
+    "a5": "Laboratory-grown (verified traceability)"
+  },
+  "groups": {
+    "Natural": ["a1", "a2"],
+    "Laboratory-grown": ["a3", "a4", "a5"]
+  },
+  "anchors": {
+    "C1": {"unit": "price index at matched specification (a1 in S0 = 100)", "ideal": 20, "worst": 120},
+    "C2": {"unit": "residual quality ordinal level", "levels_max": 4},
+    "C3": {"unit": "certification ladder L0-L4", "levels_max": 4},
+    "C4": {"unit": "normalized footprint score with evidence grade e in 0..3", "default_score": 0.0},
+    "C5": {"unit": "audience acceptance share", "low": 0.2, "high": 0.9},
+    "C6": {"unit": "pessimistic value-retention ratio R-/P", "low": 0.0, "high": 0.6}
+  },
+  "gates": {"C3": 0.25},
+  "baseline_inputs": {
+    "a1": {"C1": 100, "C2": 2, "C3": 1, "C4_footprint_score": 0.5, "C4_evidence_grade": 1, "C5": 0.70, "C6": 0.40},
+    "a2": {"C1": 108, "C2": 2, "C3": 4, "C4_footprint_score": 0.5, "C4_evidence_grade": 2, "C5": 0.75, "C6": 0.45},
+    "a3": {"C1": 30,  "C2": 2, "C3": 2, "C4_footprint_score": 0.5, "C4_evidence_grade": 1, "C5": 0.50, "C6": 0.05},
+    "a4": {"C1": 30,  "C2": 2, "C3": 2, "C4_footprint_score": 0.5, "C4_evidence_grade": 1, "C5": 0.50, "C6": 0.05},
+    "a5": {"C1": 32.4, "C2": 2, "C3": 4, "C4_footprint_score": 0.5, "C4_evidence_grade": 3, "C5": 0.50, "C6": 0.05}
+  },
+  "scenarios": {
+    "S0": {"label": "Baseline (illustrative)", "overrides": {}},
+    "S1": {"label": "Continued lab-grown price decline (hypothetical stress)",
+           "overrides": {"a3": {"C1": 20, "C6": 0.02}, "a4": {"C1": 20, "C6": 0.02}, "a5": {"C1": 21.6, "C6": 0.02}}},
+    "S2": {"label": "Lab-grown price stabilization (hypothetical stress)",
+           "overrides": {"a3": {"C6": 0.20}, "a4": {"C6": 0.20}, "a5": {"C6": 0.20}}},
+    "S3": {"label": "Traceability becomes the norm, stricter gate L2 (hypothetical)",
+           "overrides": {"a3": {"C3": 3}, "a4": {"C3": 3}},
+           "gates": {"C3": 0.5}},
+    "S4": {"label": "Fixed-budget framing (hypothetical)",
+           "overrides": {"a1": {"C1": 100}, "a2": {"C1": 100, "C2": 1}, "a3": {"C1": 100, "C2": 4},
+                         "a4": {"C1": 100, "C2": 4}, "a5": {"C1": 100, "C2": 4}}},
+    "S5": {"label": "Natural resale weakens (hypothetical)",
+           "overrides": {"a1": {"C6": 0.20}, "a2": {"C6": 0.20}}},
+    "S6": {"label": "Audience acceptance converges (hypothetical)",
+           "overrides": {"a1": {"C5": 0.65}, "a2": {"C5": 0.65}, "a3": {"C5": 0.65}, "a4": {"C5": 0.65}, "a5": {"C5": 0.65}}}
+  },
+  "profiles": {
+    "Value-focused gift buyer":     {"C1": 0.35, "C2": 0.20, "C3": 0.10, "C4": 0.10, "C5": 0.15, "C6": 0.10},
+    "Symbolic engagement buyer":    {"C1": 0.15, "C2": 0.15, "C3": 0.15, "C4": 0.05, "C5": 0.35, "C6": 0.15},
+    "Sustainability-focused buyer": {"C1": 0.15, "C2": 0.10, "C3": 0.20, "C4": 0.35, "C5": 0.10, "C6": 0.10},
+    "Investment-motivated buyer":   {"C1": 0.15, "C2": 0.10, "C3": 0.20, "C4": 0.05, "C5": 0.10, "C6": 0.40},
+    "Mass-market retailer":         {"C1": 0.25, "C2": 0.10, "C3": 0.15, "C4": 0.10, "C5": 0.25, "C6": 0.15},
+    "Verified-sourcing jeweller":   {"C1": 0.10, "C2": 0.20, "C3": 0.25, "C4": 0.10, "C5": 0.20, "C6": 0.15}
+  }
+}

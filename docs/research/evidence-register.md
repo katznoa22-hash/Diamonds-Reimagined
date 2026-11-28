@@ -2,7 +2,7 @@
 
 - **Maintained under:** `docs/research/source-verification-protocol.md`
 - **Created:** 2026-11-27 (V1), in a session with **no external research access**
-- **Current state:** 0 verified sources. Every row below is a research **topic** awaiting evidence, not a claim that has been checked.
+- **Current state:** 0 verified sources. The E-rows below are research **topics** awaiting evidence, not claims that have been checked. The ILL-rows record illustrative DDI inputs (RT-04) and are not evidence.
 
 ## How to use this register
 
@@ -34,6 +34,27 @@
 | E-09 | Topic: environmental and ethical considerations | Environmental and ethical assessment (chapter to be confirmed in the PRD) | pending | (none) | (none) | 2026-11-27 |
 | E-10 | Topic: strategic implications for consumers and businesses | Decision-making (`ch:decision-making`) / Conclusion | pending | (none) | (none) | 2026-11-27 |
 
+### Illustrative DDI inputs (RT-04)
+
+These rows are **not evidence**. They record that every DDI input in V2 is an illustrative value chosen by the authors. Source of every row: `data/scenarios/ddi_illustrative.json`, with the basis of each input ordering in `data/scenarios/README.md`. Used in `chapters/06-ddi.tex` (`sec:ddi-illustrative`).
+
+| ID | Claim | Chapter / section | Evidence status | Source key | Verified by | Date |
+|---|---|---|---|---|---|---|
+| ILL-C1 | C1 purchase cost: price index per alternative (`baseline_inputs.*.C1`) | DDI (`sec:ddi-illustrative`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-C2 | C2 physical quality: residual quality level per alternative | DDI (`sec:ddi-illustrative`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-C3 | C3 certification ladder level per alternative | DDI (`sec:ddi-illustrative`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-C4 | C4 footprint score, evidence grade, and default v° | DDI (`sec:ddi-c4`, `sec:ddi-illustrative`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-C5 | C5 audience acceptance share per alternative | DDI (`sec:ddi-illustrative`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-C6 | C6 pessimistic retention ratio per alternative | DDI (`sec:ddi-illustrative`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-AG | Normalization anchors (C1–C6) and the C3 gate | DDI (`sec:ddi-normalization`, `sec:ddi-gates`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-W | Weight profiles (six profiles, `tab:ddi-profiles`) | DDI (`sec:ddi-profiles`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-S1 | Scenario S1: continued lab-grown price decline | DDI (`sec:ddi-v2-scenarios`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-S2 | Scenario S2: lab-grown price stabilization | DDI (`sec:ddi-v2-scenarios`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-S3 | Scenario S3: traceability becomes the norm, gate L2 | DDI (`sec:ddi-v2-scenarios`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-S4 | Scenario S4: fixed-budget framing and its conversion rule | DDI (`sec:ddi-v2-scenarios`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-S5 | Scenario S5: natural resale weakens | DDI (`sec:ddi-v2-scenarios`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+| ILL-S6 | Scenario S6: audience acceptance converges | DDI (`sec:ddi-v2-scenarios`) | illustrative | `ddi_illustrative.json`; README | (not applicable) | 2026-11-28 |
+
 Chapter assignments follow the current files in `chapters/`. Update them when the full PRD fixes the final report architecture.
 
 ## Notes
@@ -41,6 +62,7 @@ Chapter assignments follow the current files in `chapters/`. Update them when th
 | ID | Notes (excerpt location, unit/year/geography/method, COI, disagreements) |
 |---|---|
 | (none yet) | |
+| E-09 | 2026-11-28 web session: WebFetch denied, so 0 sources verified and no verified-claim rows added. The chapter markers are now numbered E-09.1 to E-09.24. V2 correction cycle (RT-03): E-09.25 (a founding NGO observer's withdrawal from the Kimberley Process) and E-09.26 (specific regulator warning letters on environmental claims) were split off as event-specific markers; E-09.18 now covers regulator guidance only. Twelve candidates (existence only) and the rejected sources are in `docs/research/verified/environment.md`. The commissioned footprint studies (Trucost/DPA for the mining side, Sphera statement hosted by Pandora for lab-grown) are COI. |
 
 ## Status summary
 
@@ -49,5 +71,5 @@ Chapter assignments follow the current files in `chapters/`. Update them when th
 | verified | 0 |
 | pending | 10 |
 | assumption | 0 |
-| illustrative | 0 |
+| illustrative | 14 |
 | open question | 0 |

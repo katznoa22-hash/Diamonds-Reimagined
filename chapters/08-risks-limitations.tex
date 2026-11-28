@@ -1,4 +1,4 @@
-%% chapters/08-risks-limitations.tex: V1 draft
+%% chapters/08-risks-limitations.tex: V2 draft
 \chapter{Risk Analysis and Limitations}
 \label{ch:risks}
 
@@ -29,10 +29,12 @@ with the mitigation planned for later versions.
   \item[Fast-moving prices.] Price evidence for laboratory-grown diamonds may become
         outdated quickly\needsource{evidence of rapid price change in laboratory-grown
         diamonds}.
-        \emph{Mitigation:} every price figure carries its date and geography; V2
-        analyses trends and scenarios rather than point forecasts.
-  \item[Draft without verified sources.] This V1 draft was written without external
-        research access, so its factual statements are provisional.
+        \emph{Mitigation:} every price figure carries its date and geography, and
+        the DDI uses hypothetical scenarios rather than point forecasts
+        (\cref{sec:ddi-v2-scenarios}). A sourced trend analysis is still outstanding.
+  \item[Draft without verified sources.] This V2 draft still contains no verified
+        source: web searches were possible, but sources could not be opened and
+        checked, so its factual statements remain provisional.
         \emph{Mitigation:} every such statement is marked \emph{[source pending]},
         the description of each marker is written to the build log, and the open
         claims are tracked by research topic in the evidence register. V4 must
@@ -47,6 +49,15 @@ with the mitigation planned for later versions.
         mistaken for a recommendation.
         \emph{Mitigation:} weights are always labelled as illustrative or elicited, and
         sensitivity analysis shows how rankings change across weight profiles.
+  \item[Illustrative inputs mistaken for findings.] The V2 evaluation
+        (\cref{sec:ddi-illustrative}) runs on raw inputs chosen by the authors, not on
+        market data. Its rankings follow from that input design, so a reader could
+        mistake a demonstration of the method for a result about diamonds.
+        \emph{Mitigation:} the inputs, the figures and the text are labelled as
+        illustrative; the basis of each input ordering and the inputs that drive the
+        leading alternatives are disclosed in \filepath{data/scenarios/README.md}; and
+        sourced inputs are to replace them in a separate data file as evidence is
+        verified.
   \item[Compensation effects.] In a weighted sum, a very low score on one criterion can
         be offset by high scores elsewhere, which may be unacceptable for some
         criteria, for example missing certification.
@@ -55,7 +66,7 @@ with the mitigation planned for later versions.
   \item[Normalization artefacts.] Rescaling choices can change rankings, including
         rank reversal when an alternative is added or removed\needsource{rank reversal
         in multi-criteria decision methods}.
-        \emph{Mitigation:} compare normalization methods in V2 and report rank stability.
+        \emph{Mitigation:} compare normalization methods in V3 and report rank stability.
   \item[Double counting.] Cost, resale value and economic uncertainty are related, and
         counting the same effect twice would inflate its influence.
         \emph{Mitigation:} explicit criterion definitions and the double-counting
@@ -75,8 +86,9 @@ when its inputs change. It doesn't produce a one-time verdict.
 The DDI is a structured decision aid. It is not investment advice, and it is not a
 certification of any specific stone. Users can misuse it by treating scores as
 objective truths or by applying a profile that doesn't reflect their priorities. The
-validation design (\cref{ch:validation}) includes tests of whether users understand the
-output correctly.
+validation design (\cref{ch:validation}) includes a user study that would test whether
+users interpret the output as intended. The study has not been run, so whether users
+understand the output is not yet known.
 
 \section{Limitations by Design}
 \label{sec:limitations}
@@ -89,6 +101,6 @@ output correctly.
         outside the main scope, except where they inform the analysis.
   \item Cultural and personal meanings of diamonds enter the DDI in two ways: through
         the decision-maker's weights, and through the acceptance by the relevant
-        audience that the consumer-preference criterion ($C_5$) measures. They are acknowledged as legitimate but cannot
+        audience that the audience-acceptance criterion ($C_5$) measures. They are acknowledged as legitimate but cannot
         be fully quantified.
 \end{itemize}

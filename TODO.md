@@ -38,7 +38,11 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [ ] WP5 class v0.5: accessible colours (taupe 3.60:1 and champagne 2.91:1 fail 4.5:1), text block, headings, `final` option (Avital)
 - [ ] WP6 condense to 30–36 pages; write *Evidence Base and Critical Review* (both)
 - [ ] WP7 committee decisions on OQ1–OQ3 (both)
-- [ ] **Before building elicitation forms: rename C5 "Consumer preferences" to "Audience acceptance"** everywhere (Detector)
+- [x] Rename C5 to "Audience acceptance" everywhere (V2)
+- [x] DDI implemented in Python with illustrative scenarios, sensitivity, robustness (V2, WP3)
+- [ ] **A20: allow WebFetch, then verify the candidate sources** in `docs/research/verified/*.md` and replace `\needsource` markers
+- [ ] **A21: install `proposals/v2/tests/test_ddi.py`** as `tests/test_ddi.py`
+- [ ] Wire `references/economics.bib`, `environment.bib`, `methods.bib` into `main.tex` once they contain verified entries
 - [ ] Fix the remaining `\filepath` overfull line (ch1:65-66) in the class (WP5)
 - [ ] V1 QA residues: ch6:60 C4 grade wording; 3 older unmarked claims (ch3:159-160, ch3:324, ch4:156-158); H2/H6 references; a1 figure label spacing; Table 6.1 float placement
 - [ ] Move the "V2 plan" and "Critical Review Agenda" sections out of the chapters into PLAN and the search plan once resolved (Detector M7)

@@ -1,264 +1,207 @@
-%% chapters/04-environment-ethics.tex: Environmental and Ethical Assessment (V1 draft)
-%% Evidence status: external research access was blocked during V1 and
-%% references/references.bib is empty. Every substantive factual claim carries
-%% \needsource{...}. No footprint figure is stated; V2 adds verified evidence.
+%% chapters/04-environment-ethics.tex: Environmental and Ethical Assessment (V2)
+%% Evidence status (2026-11-28): the V2 environment research session could run
+%% web searches but WebFetch was denied, so no source could be opened and
+%% verified (source-verification-protocol.md section 4). Search snippets only
+%% establish that candidate sources exist; see
+%% docs/research/verified/environment.md. Every substantive claim therefore
+%% still carries \needsource{E-09.x: ...}. No footprint figure is stated.
+%% RT-03 (V2): event-specific claims carry their own markers (E-09.25, E-09.26).
 \chapter{Environmental and Ethical Assessment}
 \label{ch:environment}
 
-Environmental and ethical arguments are central to how both categories of
-diamond are marketed and how buyers justify their choices. They are also the
-part of the debate where claims are hardest to verify. This chapter sets out
-the dimensions of impact, explains why comparisons between the categories are
-contested, reviews certification and traceability in principle, considers the
-social and development effects of mining, and discusses the risk of misleading
-claims. It ends by defining what should count as environmental evidence for
-the Diamond Decision Index (DDI).
-
-Under the evidence policy of \cref{sec:method}, this chapter gives the framework
-for evaluating footprint figures, not the figures themselves.
+Environmental and ethical arguments shape how both categories of diamond are
+marketed and how buyers justify their choices, yet they are the part of the
+debate where claims are hardest to verify. This chapter outlines the
+dimensions of impact, explains why life-cycle comparisons are contested,
+reviews certification, labour and development effects, and disclosure rules,
+and defines what counts as environmental evidence for the Diamond Decision
+Index (DDI). Under the evidence policy of \cref{sec:method}, it gives the
+framework for evaluating footprint figures, not the figures themselves.
 
 \section{Footprint Dimensions}
 \label{sec:footprint-dimensions}
 
-\subsection{Mining}
+The impact of \emph{mining} depends on deposit type and method: open-pit and
+underground kimberlite mining, alluvial recovery, and marine recovery have
+different profiles\needsource{E-09.1: differences in environmental impact
+between kimberlite, alluvial, and marine diamond mining}. The main dimensions
+are land disturbance and the quality of rehabilitation after closure; energy,
+largely diesel and electricity at remote sites\needsource{E-09.2: energy
+sources used at major diamond mines}; water use; greenhouse-gas and local air
+emissions; waste, reflected in the large mass of rock moved per carat
+recovered\needsource{E-09.3: ratio of ore and waste moved per carat
+recovered}; and biodiversity effects in sensitive, including subarctic and
+coastal, ecosystems\needsource{E-09.4: documented biodiversity effects of
+diamond mining in subarctic and coastal ecosystems}.
 
-The environmental effects of diamond mining depend strongly on deposit type
-and method. Open-pit and underground mining of kimberlite, and alluvial and
-marine recovery, have very different profiles\needsource{differences in
-environmental impact between kimberlite, alluvial, and marine diamond
-mining}. The main dimensions are:
-\begin{itemize}
-  \item \emph{land} disturbance, including pits, waste-rock dumps, and
-  processed-kimberlite storage, and the quality of rehabilitation after
-  closure;
-  \item \emph{energy}, mostly diesel for haulage and electricity for
-  processing, often in remote locations with limited grid access\needsource{energy
-  sources used at major diamond mines};
-  \item \emph{water} use and the risk of affecting local water bodies;
-  \item \emph{emissions} of greenhouse gases and local air pollutants;
-  \item \emph{waste}, measured as the very large ratio of material moved to
-  carats recovered\needsource{ratio of ore and waste moved per carat
-  recovered};
-  \item \emph{biodiversity} effects on sensitive ecosystems, including
-  subarctic and coastal ones\needsource{diamond mining in subarctic and coastal
-  ecosystems and its documented biodiversity effects}.
-\end{itemize}
-
-\subsection{Laboratory growth}
-
-The footprint of laboratory growth is dominated by electricity, because HPHT
-presses and CVD reactors run for long periods at high power
-(Chapter~\ref{ch:technology})\needsource{electricity consumption per carat for
-HPHT and CVD gem production}. Its climate effect therefore depends mainly on
-the carbon intensity of the electricity used, which ranges from low for
-predominantly renewable or nuclear supply to high for coal-dominated
-grids\needsource{geographic distribution of laboratory-grown production and the
-carbon intensity of the corresponding grids}. Further dimensions are the
-manufacture of equipment, process gases such as methane and hydrogen in CVD,
-metal solvents and consumables in HPHT, cooling water, and the
-facility\needsource{material and gas inputs of CVD and HPHT growth}. Land use
-is expected to be small compared with mining, but it is not zero once
-electricity generation is included\needsource{land use of laboratory growth,
-including electricity generation, compared with diamond mining}.
+The footprint of \emph{laboratory growth} is expected to be dominated by
+electricity, because HPHT presses and CVD reactors run for long periods at high
+power (\cref{ch:technology})\needsource{E-09.5: electricity consumption per
+carat for HPHT and CVD gem production}. Its climate effect then depends mainly
+on the carbon intensity of the electricity used, which differs widely between
+grids\needsource{E-09.6: location of laboratory-grown production and the
+carbon intensity of the corresponding grids}. Process gases, metal solvents,
+consumables, cooling water, and equipment manufacture add further
+burdens\needsource{E-09.7: material and gas inputs of CVD and HPHT growth},
+and land use is small but not zero once electricity generation is
+included\needsource{E-09.8: land use of laboratory growth, including
+electricity generation, compared with mining}.
 
 \begin{ivorybox}{Key point}
 For laboratory-grown diamonds the decisive variable is likely to be the
-electricity source rather than the growth technology\needsource{life-cycle
-evidence that the electricity source, more than HPHT versus CVD, determines the
-climate footprint of laboratory growth}. A general statement that laboratory-grown
-diamonds are better or worse for the climate is not meaningful without
-specifying where and how they were made.
+electricity source rather than the growth technology\needsource{E-09.9:
+life-cycle evidence that the electricity source, more than HPHT versus CVD,
+determines the climate footprint of laboratory growth}. A general statement
+that one category is better for the climate is not meaningful without saying
+where and how the stone was made.
 \end{ivorybox}
 
 \section{Why Life-Cycle Comparisons Are Contested}
 \label{sec:lca-boundaries}
 
-Life-cycle assessment (LCA) estimates the environmental impact of a product
-across defined stages. Comparisons of mined and laboratory-grown diamonds
-disagree for reasons that can be identified in advance:
-\begin{enumerate}
-  \item \emph{System boundary.} Some studies cover only extraction or growth;
-  others include cutting, polishing, transport, retail, and end of life.
-  Including or excluding mine exploration, closure, and rehabilitation, or
-  reactor manufacture, can change the result.
-  \item \emph{Functional unit.} Results per carat of rough, per polished
-  carat, or per finished piece are not interchangeable, because yield from
-  rough to polished differs.
-  \item \emph{Allocation.} Mines can produce industrial diamonds and
-  by-products alongside gems, and growers can produce industrial material.
-  How impacts are divided among co-products is a methodological choice.
-  \item \emph{Electricity assumptions.} Average-grid, marginal-grid, and
-  contracted renewable electricity give very different results for growth.
-  \item \emph{Impact categories.} A study that reports only carbon dioxide can
-  rank the categories differently from one that also reports land, water,
-  and biodiversity effects.
-  \item \emph{Sponsorship and review.} Studies commissioned by an interested
-  party, or not independently reviewed against LCA standards, require
-  additional scrutiny\needsource{existence of commissioned LCA studies on
-  diamonds and whether they were critically reviewed}.
-\end{enumerate}
-Because of these choices, the report will not compare headline footprint
-numbers from different studies directly. Comparisons will be made only where
-boundaries, functional units, and electricity assumptions are reported and
-compatible.
+\Cref{fig:lca-boundaries} shows the structural reason. The two products have
+different upstream stages, and a study can draw its boundary at different points
+in each chain. Two footprint figures are comparable only when the boundaries,
+functional units and energy assumptions behind them match.
 
-\section{Certification and Traceability}
+\ivoryfigure[0.95\linewidth]{lca-boundaries}{Life-cycle stages of mined and laboratory-grown gem diamonds, with two example system boundaries. Code-generated conceptual illustration: it contains no footprint data and does not reproduce any specific study.}{fig:lca-boundaries}
+
+Life-cycle assessment (LCA) estimates impact across defined stages of a
+product's life. Published comparisons of mined and laboratory-grown diamonds
+are reported to give widely different results, and several of the most cited
+figures come from studies commissioned by one side of the
+market\needsource{E-09.10: existence of industry-commissioned footprint
+studies for mined and for laboratory-grown diamonds, their funders, and
+whether they were critically reviewed}. Six methodological choices explain
+most of the disagreement:
+\begin{enumerate}
+  \item \emph{System boundary}: extraction or growth only, or also cutting,
+  transport, retail, exploration, mine closure, and reactor manufacture;
+  \item \emph{functional unit}: per rough carat, per polished carat, or per
+  finished piece, which are not interchangeable because yields differ;
+  \item \emph{allocation} of impacts between gem and industrial co-products;
+  \item \emph{electricity assumption}: average grid, marginal grid, or
+  contracted renewable supply;
+  \item \emph{impact categories}: carbon only, or also land, water, and
+  biodiversity, which can change the ranking;
+  \item \emph{sponsorship and review}: whether the funder benefits from the
+  result and whether the study was reviewed against LCA standards.
+\end{enumerate}
+The report therefore does not compare headline footprint numbers across
+studies. A comparison is made only where boundaries, functional units, and
+electricity assumptions are stated and compatible. No such pair of verified
+studies was available at V2.
+
+\section{Certification, Traceability, and Disclosure}
 \label{sec:certification-traceability}
 
-\subsection{The Kimberley Process}
+The Kimberley Process Certification Scheme requires participating states to
+certify shipments of rough diamonds, with the aim of excluding rough used by
+rebel movements to finance conflict against legitimate
+governments\needsource{E-09.11: official Kimberley Process definition of
+conflict diamonds and its certification mechanism}. Its scope is the main
+ground of criticism. The definition does not cover abuses by state actors,
+labour conditions, or environmental harm; certification works at the level of
+national shipments, not individual stones; and enforcement relies on
+participating governments\needsource{E-09.12: documented NGO and academic
+critiques of the scope and enforcement of the Kimberley Process}. A founding NGO
+observer has publicly withdrawn from the scheme over these
+issues\needsource{E-09.25: the withdrawal of a founding NGO observer from the
+Kimberley Process, with the organization, the date, and its stated reasons}. The scheme
+concerns rough natural diamonds and gives no assurance for polished or
+laboratory-grown stones\needsource{E-09.13: scope of the Kimberley Process
+with respect to polished and laboratory-grown diamonds}.
 
-The Kimberley Process Certification Scheme was established to stop the trade
-in rough diamonds used to finance armed conflict against governments, by
-requiring participating states to certify shipments of
-rough\needsource{founding purpose, participants, and operating mechanism of
-the Kimberley Process}. Its scope is the main ground of criticism. The
-definition of conflict diamonds is reported to be narrow and not to cover
-human-rights abuses by state actors, labour conditions, or environmental
-harm. Certification applies at the level of national shipments rather than
-individual stones, and enforcement relies on participating
-governments\needsource{published critiques of the scope and enforcement of the
-Kimberley Process, including by civil-society organisations}. The scheme also
-concerns rough natural diamonds and does not provide assurance for
-laboratory-grown stones\needsource{scope of the Kimberley Process with respect
-to laboratory-grown diamonds}.
+Stone-level provenance relies on chain-of-custody documentation, laser
+inscription of a report number, digital registries including distributed
+ledgers\needsource{E-09.14: current use of laser inscription and digital
+provenance registries in the diamond trade}, and scientific origin
+determination, which is still a research area for natural
+diamonds\needsource{E-09.15: state of scientific methods for determining the
+geographic origin of natural diamonds}. All share one weakness: a registry
+proves that a record exists, not that the data entered at the first step are
+true. Third-party sustainability certifications for laboratory-grown stones
+are reported to exist\needsource{E-09.16: existence, criteria, and auditing of
+sustainability certifications for laboratory-grown diamonds}; their criteria
+and independence must be examined before they count as evidence.
 
-\subsection{Provenance technologies}
-
-Beyond country-level certification, several approaches aim to trace
-individual stones:
-\begin{itemize}
-  \item chain-of-custody documentation and industry codes of conduct;
-  \item physical marking, such as laser inscription of a grading-report number
-  on the girdle;
-  \item digital registries, including distributed-ledger systems, that record
-  a stone's movements\needsource{current use of laser inscription and
-  digital provenance registries in the diamond trade};
-  \item scientific origin determination from trace elements or inclusions,
-  which is still a research area for natural diamonds\needsource{state of
-  scientific methods for determining the geographic origin of natural
-  diamonds}.
-\end{itemize}
-These approaches share a weakness: a record is only as reliable as the data
-entered at the first step. A digital registry proves that a record exists, not
-that the information in it is true. For laboratory-grown diamonds, producers
-can document energy sources and facility data, and some third-party
-sustainability certifications are reported to exist\needsource{existence,
-criteria, and auditing of sustainability certifications for laboratory-grown
-diamonds}. Their criteria and independence must be examined before they are
-treated as evidence.
+Disclosure rules matter as much as certification. Consumer-protection
+guidance in some markets addresses how laboratory-grown stones must be
+identified and which qualifying terms may be used\needsource{E-09.17: current
+wording of the US FTC Jewelry Guides (16 CFR Part 23) on qualifying terms such
+as ``laboratory-grown'' and ``synthetic''}.
+Terms such as ``eco-friendly'', ``sustainable'', or ``conflict-free'' are often
+undefined and cannot be checked at the point of sale\needsource{E-09.18:
+regulator guidance on environmental claims in diamond marketing}, and
+regulators have reportedly warned sellers about unqualified environmental
+claims\needsource{E-09.26: specific regulator warning letters to diamond
+sellers about unqualified environmental claims, with the regulator, the date,
+and the recipients}. Greenwashing risk is highest when
+a claim is absolute rather than specific, relies on offsets, rests on unaudited
+seller data, or stresses one attribute (no mining) while ignoring another (the
+electricity source).
 
 \section{Labour, Communities, and Development}
 \label{sec:labour-development}
 
-Natural diamond mining ranges from large industrial operations to artisanal
-and small-scale mining. These sectors raise different ethical
-questions\needsource{relative importance of industrial and artisanal diamond
-mining and its geographic distribution}. Industrial mining raises issues of
+Natural diamond mining ranges from large industrial operations to artisanal and
+small-scale mining\needsource{E-09.19: relative importance and geography of
+industrial and artisanal diamond mining}. Industrial mining raises questions of
 occupational safety, relations with indigenous and local communities, and
-benefits after mine closure. Artisanal mining is associated with informal
-labour, low and unstable incomes, safety hazards, and in some places child
-labour, alongside its role as a source of livelihood\needsource{documented
-labour conditions in artisanal diamond mining}.
+benefits after closure. Artisanal mining is associated with informal labour,
+low and unstable incomes, and safety hazards, alongside its role as a
+livelihood\needsource{E-09.20: documented labour conditions and livelihood role
+of artisanal diamond mining}.
 
-At the national level, some producing countries are reported to depend
-heavily on diamond revenues for exports, government income, and
-employment\needsource{share of diamond revenues in exports and public revenue
-of major producing countries}. For these countries, a lasting fall in demand
-for natural diamonds would be a development shock, and not only a change in
-consumer taste. Laboratory growth creates employment too, but in different
-places and with different skills\needsource{location and skill profile of
-employment in laboratory-grown diamond production}. The ethical comparison therefore involves a
-distributional question: who gains and who loses when demand shifts between
-categories. An argument that laboratory-grown diamonds are ``ethical'' because
-they avoid mining has to deal with this effect on mining-dependent economies.
-Equally, an argument that natural diamonds ``support development'' depends on
-how revenues are actually governed and shared.
+Some producing countries depend heavily on diamond revenues for exports and
+public finance\needsource{E-09.21: share of diamonds in exports and government
+revenue of major producing countries, with reference year}, so a lasting fall
+in demand for natural stones would be a development shock, not only a change
+in taste. Laboratory growth also creates jobs, but in different places and
+with different skills\needsource{E-09.22: location and skill profile of
+employment in laboratory-grown production}. The ethical comparison is
+therefore distributional. The claim that laboratory-grown stones are
+``ethical'' because they avoid mining must address mining-dependent economies,
+and the claim that natural stones ``support development'' depends on how
+revenues are governed and shared\needsource{E-09.23: evidence on how diamond
+revenues are governed and shared in producing countries}.
 
 \begin{ivorybox}{Open question}
 How should the DDI weigh effects on third parties, such as mining communities
 or producing-country budgets, that the buyer does not experience directly?
-V1 assesses ethical provenance, including labour conditions, under
+The DDI assesses ethical provenance, including labour conditions, under
 certification and traceability ($C_3$, \cref{sec:ddi-c3}), because it is only as
-credible as the chain of custody behind it. Whether effects on third parties need
-a separate treatment remains open, and the AI expert committee flags this as a
-design choice to revisit in V2.
+credible as the chain of custody behind it. Whether third-party effects need a
+separate criterion remains a design choice to revisit.
 \end{ivorybox}
-
-\section{Marketing Claims and Greenwashing Risk}
-\label{sec:greenwashing}
-
-Both categories are marketed with environmental and ethical claims, such as
-``sustainable'', ``eco-friendly'', ``conflict-free'', ``carbon-neutral'', and
-``responsibly sourced''. These terms are often not defined precisely, and
-buyers generally cannot verify them at the point of sale\needsource{evidence on
-how environmental and ethical terms are defined in diamond marketing and whether
-buyers can verify them}. Greenwashing risk is highest when a
-claim is:
-\begin{itemize}
-  \item absolute rather than comparative and specific;
-  \item based on offsets rather than on reduced emissions;
-  \item supported only by the seller's own unaudited data;
-  \item about a single attribute, such as the absence of mining, while ignoring
-  others, such as the electricity source.
-\end{itemize}
-
-Consumer-protection authorities have issued guidance on how diamonds may be
-described, including the requirement that laboratory-grown stones be clearly
-identified as such and the restriction of unqualified terms to natural
-stones\needsource{current consumer-protection guidance on diamond terminology
-in major markets, including qualifying terms for laboratory-grown stones}.
-Guidance on environmental marketing claims in general may also
-apply\needsource{applicable general guidance on environmental marketing
-claims}. The report will cite the specific rules in force only after
-verification, because such guidance is revised over time and differs between
-jurisdictions.
 
 \section{What Counts as Environmental Evidence for the DDI}
 \label{sec:environmental-evidence}
 
-For the DDI, the environmental criterion should measure the \emph{quality of
-evidence} available for a specific stone or supplier, not a general belief
-about one category. The following hierarchy is proposed as a working basis
-for V2:
+The environmental criterion measures the \emph{quality of evidence} available
+for a specific stone or supplier, not a belief about a category. Evidence is
+ranked in five levels:
 \begin{enumerate}
   \item stone- or facility-specific data, independently audited, with stated
-  LCA boundaries, functional unit, and electricity source;
-  \item supplier-level data that are independently certified but not specific
-  to the stone;
+  LCA boundary, functional unit, and electricity source;
+  \item supplier-level data, independently certified but not stone-specific;
   \item supplier self-declarations with a documented method;
   \item category averages from peer-reviewed or independently reviewed
   studies, used only as a fallback;
   \item unsupported marketing claims, which receive no credit.
 \end{enumerate}
-For scoring, the five levels map onto the evidence grade $e$ of $C_4$
-(\cref{sec:ddi-c4}): level~1 corresponds to $e=3$, level~2 to $e=2$, levels~3
-and~4 to $e=1$, and level~5 to $e=0$. Placing category averages at $e=1$ is a V1
-judgment: they come from reviewed studies, but they say nothing about the
-specific stone.
-This design rewards verifiable disclosure on both sides of the market and
-avoids building a conclusion into the index. A laboratory-grown stone with an
+These levels map onto the evidence grade $e$ of $C_4$ (\cref{sec:ddi-c4}):
+level~1 corresponds to $e=3$, level~2 to $e=2$, levels~3 and~4 to $e=1$, and
+level~5 to $e=0$. Category averages sit at $e=1$ because, although reviewed,
+they say nothing about the specific stone. The design rewards verifiable
+disclosure on both sides of the market: a laboratory-grown stone with an
 audited renewable-electricity record and a natural stone with audited
 chain-of-custody and rehabilitation data can both score well. Labour and
-community considerations are not scored here: the DDI assesses ethical
-provenance under $C_3$ (\cref{sec:ddi-c3}), and whether effects on third parties
-need a separate treatment is the open question of \cref{sec:labour-development}.
+community effects are not scored here but under ethical provenance ($C_3$,
+\cref{sec:ddi-c3}).
 
-\section{Critical Review Agenda}
-\label{sec:environment-review-agenda}
-
-\begin{enumerate}
-  \item For every footprint study: record the sponsor, the review status, the
-  system boundary, the functional unit, the electricity assumption, and the
-  impact categories before using any number.
-  \item Seek independent academic LCA work as well as industry-commissioned
-  studies, and report disagreement openly.
-  \item For the Kimberley Process, separate its formal mandate from claims made
-  about it in marketing.
-  \item For sustainability certifications, examine the criteria, the auditing
-  body, and the independence of the certifier.
-  \item For development impacts, prefer data from public statistical and
-  international institutions over producer communications, and record the
-  year of each figure.
-  \item Verify the current wording of terminology guidance in each
-  jurisdiction discussed, with the date of the version cited.
-\end{enumerate}
+Before any footprint figure enters the report, its funder, review status,
+system boundary, functional unit, electricity assumption, and impact categories
+are recorded, and independent studies are sought alongside commissioned
+ones\needsource{E-09.24: at least one independent, peer-reviewed LCA of gem
+diamond production to triangulate commissioned studies}.

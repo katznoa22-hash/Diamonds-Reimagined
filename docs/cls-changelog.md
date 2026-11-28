@@ -2,6 +2,9 @@
 
 The `qa-cls-version` skill checks that the newest entry here matches `\ProvidesClass` and `\DiamondsClassVersion` in `diamonds.cls`, and the version line in `output/main.log`.
 
+## v0.4.1 (2026/11/28)
+- **Float placement (Detector M4):** figures were stranded on half-empty float pages. The class now sets `\topfraction` 0.85, `\bottomfraction` 0.6, `\textfraction` 0.12, `\floatpagefraction` 0.75, `topnumber` 3, `bottomnumber` 2 and `totalnumber` 5, so more and larger floats fit on text pages and a float page must be at least three-quarters full. Chapters are unchanged. (v0.5 is reserved for the design work.)
+
 ## v0.4 (2026/11/27)
 - **Evidence status:** `\needsource{…}` prints a discreet "[source pending]" marker. The count is reported as a class warning at the end of the run, and V4 must have none.
 - **`ivorybox`** callout environment (champagne frame, pearl fill) for definitions, assumptions, and key points.

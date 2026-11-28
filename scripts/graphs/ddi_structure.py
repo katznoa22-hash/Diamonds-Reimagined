@@ -19,10 +19,11 @@ ROOT = Path(__file__).resolve().parents[2]
 ALTERNATIVES = [r"$a_1$  Natural" + "\nstandard documentation",
                 r"$a_2$  Natural" + "\nenhanced traceability",
                 r"$a_3$  Laboratory-grown" + "\nHPHT",
-                r"$a_4$  Laboratory-grown" + "\nCVD"]
+                r"$a_4$  Laboratory-grown" + "\nCVD",
+                r"$a_5$  Laboratory-grown" + "\nverified traceability"]
 # Short lines so every label fits inside its 1.78-unit criterion box.
 CRITERIA = ["Purchase\ncost", "Physical\nquality", "Certification\n& traceability",
-            "Environmental\nevidence", "Consumer\npreferences", "Economic\nuncertainty\n& resale"]
+            "Environmental\nevidence", "Audience\nacceptance", "Economic\nuncertainty\n& resale"]
 
 # Layout (data units; 1 unit is about 38 pt). Full-width boxes span the whole criteria row,
 # so every vertical arrow from a criterion or an alternative lands on them.
@@ -30,8 +31,9 @@ CRIT_W, CRIT_STEP, CRIT_X0 = 1.78, 1.94, 1.15
 CRIT_XS = [CRIT_X0 + i * CRIT_STEP for i in range(6)]
 FULL_W = (CRIT_XS[-1] - CRIT_XS[0]) + CRIT_W          # 11.48: left edge of C1 to right edge of C6
 ALT_GAP = 0.18
-ALT_W = (FULL_W - 3 * ALT_GAP) / 4
-ALT_XS = [6 - FULL_W / 2 + ALT_W / 2 + i * (ALT_W + ALT_GAP) for i in range(4)]
+N_ALT = len(ALTERNATIVES)
+ALT_W = (FULL_W - (N_ALT - 1) * ALT_GAP) / N_ALT
+ALT_XS = [6 - FULL_W / 2 + ALT_W / 2 + i * (ALT_W + ALT_GAP) for i in range(N_ALT)]
 
 
 def box(ax, x, y, w, h, text, fill, edge, size=8.5, weight="normal", color=None):
@@ -73,7 +75,8 @@ def main():
     ax.text(6, 3.72, r"indicators  $\rightarrow$  normalized scores (0–1)", ha="center", va="center",
             fontsize=7.6, color=PALETTE["taupe"], style="italic", zorder=4,
             bbox=dict(boxstyle="square,pad=0.15", facecolor=PALETTE["ivory"], edgecolor="none"))
-    box(ax, 6, w_y, FULL_W, w_h, "Stakeholder weight profile (elicited input, not an established fact)",
+    box(ax, 6, w_y, FULL_W, w_h,
+        "Stakeholder weight profile (elicited or illustrative input, never an established fact)",
         PALETTE["pearl"], PALETTE["taupe"], size=8)
     for x in CRIT_XS:
         arrow(ax, x, crit_y - crit_h / 2, x, w_y + w_h / 2)
@@ -84,7 +87,7 @@ def main():
         "white", PALETTE["champagne"], size=8, weight="bold")
     arrow(ax, 6, w_y - w_h / 2, 6, agg_y + agg_h / 2)
     sens_y, sens_h = 0.75, 0.55
-    box(ax, 6, sens_y, FULL_W, sens_h, "Sensitivity and rank-stability analysis (V2)", PALETTE["ivory"],
+    box(ax, 6, sens_y, FULL_W, sens_h, "Sensitivity and rank-stability analysis", PALETTE["ivory"],
         PALETTE["taupe"], size=7.8, color=PALETTE["taupe"])
     arrow(ax, 6, agg_y - agg_h / 2, 6, sens_y + sens_h / 2)
 

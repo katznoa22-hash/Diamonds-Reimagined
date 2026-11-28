@@ -10,9 +10,9 @@
 %%
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
-\def\DiamondsClassDate{2026/11/27}
-\def\DiamondsClassVersion{0.4}
-\ProvidesClass{diamonds}[2026/11/27 v0.4 Ivory Elegance report class]
+\def\DiamondsClassDate{2026/11/28}
+\def\DiamondsClassVersion{0.4.1}
+\ProvidesClass{diamonds}[2026/11/28 v0.4.1 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
@@ -201,6 +201,17 @@
   \def\UrlBreaks{\do\/\do\.\do\-\do\_}\def\UrlBigBreaks{}}
 
 % ---------- Figures ----------
+% Float placement (v0.4.1): LaTeX's defaults (topfraction .7, textfraction .2,
+% floatpagefraction .5, topnumber 2, totalnumber 3) let a large figure that just
+% misses a text page end up alone on a half-empty float page. These values allow
+% more and larger floats on text pages and require float pages to be fuller.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 % \ivoryfigure[<width>]{<file in figures/ or graphs/>}{<caption>}{<label>}
 \newcommand{\ivoryfigure}[4][0.85\linewidth]{%
   \begin{figure}[htbp]\centering

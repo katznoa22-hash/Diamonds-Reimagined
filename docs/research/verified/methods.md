@@ -1,0 +1,37 @@
+# Verified Sources: Decision-Science Methodology (V2)
+
+- **Owner:** Decision Science specialist (V2)
+- **Session date:** 2026-11-28
+- **Protocol:** `docs/research/source-verification-protocol.md` (binding with `CLAUDE.md` rules 1-3)
+
+## Status: 0 verified sources
+
+The session tried to verify sources with **WebFetch**. Permission was **denied** ("Claude Code is running in don't ask mode"), on the first two attempts:
+
+- `https://doi.org/10.1016/0377-2217(90)90057-I`
+- `https://doi.org/10.1006/obhd.1995.1048`
+
+Following `CLAUDE.md` (never work around a block) and protocol §4 (a source counts as verified only if its landing page or full text was opened), the session did **not** use any other route: no `curl`, no fetch subagent, and no search snippets. So no source is verified. **No** `references/methods.bib` entries were created, because protocol §4.4 forbids taking metadata from memory or from an AI summary. Every methodology `\needsource{}` marker in chapters 05-08 stays in place.
+
+## Candidate leads (NOT verified, NOT citable)
+
+The leads below come from the assistant's **memory** only. Authors, titles, venues, pages, and DOIs are **unchecked** and may be wrong (protocol §7: AI output is never evidence). They tell a verifier where to start looking. They are not records. Don't copy any of them into a `.bib` file until the source has been opened and checked under protocol §4.
+
+| Marker topic (chapter:line at 2026-11-28) | Candidate lead (unverified) | What to confirm |
+|---|---|---|
+| Rank reversal from set-dependent normalization (06:88; 08:56) | Belton and Gear, a short note on a shortcoming of Saaty's AHP, *Omega*, 1983. A literature review of rank reversal in MCDM (for example in *Pesquisa Operacional*, around 2018). | That adding or removing an alternative can reverse the ranks of the others, and the role normalization plays in that. |
+| Weights are meaningful only relative to value-scale ranges (06:100) | Keeney and Raiffa, *Decisions with Multiple Objectives* (Wiley 1976; Cambridge University Press reissue 1993). Belton and Stewart, *Multiple Criteria Decision Analysis: An Integrated Approach* (Kluwer/Springer, 2002). | That weights in an additive value model are scaling constants tied to the ranges of the value scales. |
+| Preferential independence for additive value models (06:118) | Keeney and Raiffa (as above). | The definition of mutual preferential independence as the condition for an additive value function. |
+| Swing weighting and range sensitivity (06:144) | von Winterfeldt and Edwards, *Decision Analysis and Behavioral Research* (Cambridge University Press, 1986). Edwards and Barron, "SMARTS and SMARTER", *Organizational Behavior and Human Decision Processes*, 1994. Fischer, "Range sensitivity of attribute weights in multiattribute value models", *OBHDP*, 1995. | The swing-weighting procedure, and the evidence that elicited weights are, or should be, sensitive to attribute ranges. |
+| AHP, consistency ratio, rank-reversal critiques (06:145; 07:30) | Saaty, "How to make a decision: the analytic hierarchy process", *European Journal of Operational Research*, 1990. Belton and Gear (1983). | The consistency ratio, the conventional threshold of about 0.10, and the documented rank-reversal critique. |
+| SMAA and rank acceptability indices (06:240) | Lahdelma, Hokkanen, and Salminen, "SMAA: stochastic multiobjective acceptability analysis", *EJOR*, 1998. Tervonen and Figueira, a survey of SMAA methods, *Journal of Multi-Criteria Decision Analysis*, 2008. | The definition of the rank acceptability index as the share of the weight space giving an alternative rank r. |
+| Validating MCDA models without a ground-truth ranking (07:7) | Belton and Stewart (2002), on "requisite" models and validation. | That MCDA models are validated by process, face validity, and sensitivity rather than against a true ranking. |
+| Weight-elicitation biases (no marker yet) | Weber and Borcherding, "Behavioral influences on weight judgments in multiattribute decision making", *EJOR*, 1993. | Documented biases such as range insensitivity and the splitting effect. |
+
+## Per-source records
+
+None. Add one block per source here only after it has been verified, using the fields from protocol §4: key, full citation, DOI/URL, access date, claim confirmed, location (page, section, or equation), verbatim quote of at most 25 words, tier, COI, verified by, and agent-run record.
+
+## Rejected sources
+
+None were assessed, because no source could be opened.
