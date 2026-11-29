@@ -7,16 +7,19 @@
 %%   screen (default)  ivory page background
 %%   print             white background, for printing
 %%   draft             passed to the report class (shows overfull boxes)
+%%   final             release build: \todo and pending \needsource markers are errors (v0.5)
 %%
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
-\def\DiamondsClassDate{2026/11/28}
-\def\DiamondsClassVersion{0.4.1}
-\ProvidesClass{diamonds}[2026/11/28 v0.4.1 Ivory Elegance report class]
+\def\DiamondsClassDate{2026/11/29}
+\def\DiamondsClassVersion{0.5.0}
+\ProvidesClass{diamonds}[2026/11/29 v0.5.0 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
 \newif\if@ivoryscreen \@ivoryscreentrue
+\newif\if@ivoryfinal \@ivoryfinalfalse
+\DeclareOption{final}{\@ivoryfinaltrue\PassOptionsToClass{final}{report}}
 \DeclareOption{print}{\@ivoryscreenfalse}
 \DeclareOption{screen}{\@ivoryscreentrue}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{report}}
@@ -34,7 +37,9 @@
 \fi
 
 % ---------- Core packages ----------
-\RequirePackage[margin=2.6cm,top=3cm,bottom=3cm,headheight=14pt]{geometry}
+% Text block (v0.5, VQ6): 13 cm at 11 pt Pagella gives about 75-80 characters
+% per line (target 60-80); the vertical margins are reduced to keep the page count.
+\RequirePackage[a4paper,textwidth=13cm,hcentering,top=2.5cm,bottom=2.7cm,headheight=14pt]{geometry}
 \RequirePackage{fontspec}
 \RequirePackage[dvipsnames,table]{xcolor}
 \RequirePackage{amsmath}   % before cleveref and unicode-math (load-order requirements)
@@ -82,8 +87,11 @@
 % ---------- Palette: Ivory Elegance ----------
 \definecolor{ivory}{HTML}{FBF8F0}      % page
 \definecolor{ink}{HTML}{2B2A28}        % body text
-\definecolor{champagne}{HTML}{B08D57}  % accent (headings, rules)
-\definecolor{taupe}{HTML}{8A8178}      % secondary text
+% v0.5 (VQ2): every text colour reaches at least 4.5:1 against ivory, white and
+% pearl boxes (WCAG 2.x). The light champagne is kept for rules and borders only.
+\definecolor{champagne}{HTML}{B08D57}  % decorative accent: rules, borders (not text)
+\definecolor{champagnetext}{HTML}{7D6235} % accent text: 5.39:1 on ivory, 4.64:1 on pearl
+\definecolor{taupe}{HTML}{6B635B}      % secondary text: 5.56:1 on ivory, 4.79:1 on pearl
 \definecolor{pearl}{HTML}{EDE7DA}      % boxes, table rules
 
 \if@ivoryscreen \pagecolor{ivory} \fi
@@ -120,32 +128,34 @@
 % ---------- Headings ----------
 \titleformat{\chapter}[display]
   {\normalfont\sffamily\color{ink}}
-  {\color{champagne}\large\scshape Chapter \thechapter}
+  {\color{champagnetext}\large\scshape Chapter \thechapter}
   {6pt}
   {\Huge\rmfamily}
   [\vspace{4pt}{\color{champagne}\titlerule[0.6pt]}]
-\titlespacing*{\chapter}{0pt}{20pt}{28pt}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
 \titleformat{\section}
-  {\normalfont\Large\rmfamily\color{ink}}{\color{champagne}\thesection}{0.8em}{}
+  {\normalfont\Large\rmfamily\color{ink}}{\color{champagnetext}\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.6ex minus 0.3ex}{1.2ex plus 0.2ex}
 \titleformat{\subsection}
   {\normalfont\large\sffamily\color{taupe}}{\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{2ex plus 0.5ex minus 0.2ex}{0.8ex plus 0.2ex}
 
 % ---------- Header / footer ----------
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{taupe}\scshape Diamonds Reimagined}
 \fancyhead[R]{\small\sffamily\color{taupe}\nouppercase{\leftmark}}
-\fancyfoot[C]{\small\sffamily\color{champagne}\thepage}
+\fancyfoot[C]{\small\sffamily\color{champagnetext}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{{\color{pearl}\hrule height\headrulewidth width\headwidth}}
 \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
-  \fancyfoot[C]{\small\sffamily\color{champagne}\thepage}}
+  \fancyfoot[C]{\small\sffamily\color{champagnetext}\thepage}}
 
 % ---------- Captions, lists, links ----------
-\captionsetup{font={small,sf},labelfont={color=champagne,bf},labelsep=period}
+\captionsetup{font={small,sf},labelfont={color=champagnetext,bf},labelsep=period}
 \setlist{itemsep=2pt,topsep=4pt}
-\hypersetup{colorlinks=true,linkcolor=champagne!80!black,
-  citecolor=champagne!80!black,urlcolor=taupe}
+\hypersetup{colorlinks=true,linkcolor=champagnetext,
+  citecolor=champagnetext,urlcolor=taupe}
 
 % ---------- Metadata ----------
 \newcommand{\@subtitle}{}
@@ -161,7 +171,7 @@
     \if@ivoryscreen \pagecolor{ivory} \fi
     \centering
     % Banner: full text-width champagne band with course and team identity
-    \noindent\colorbox{champagne}{\parbox{\dimexpr\textwidth-2\fboxsep}{%
+    \noindent\colorbox{champagnetext}{\parbox{\dimexpr\textwidth-2\fboxsep}{%
       \centering\vspace{5pt}{\small\sffamily\color{ivory}\scshape
       \@course\enspace\textperiodcentered\enspace\@team}\vspace{5pt}}}\par
     \vspace*{0.18\textheight}
@@ -173,7 +183,7 @@
     \vspace{18pt}
     {\color{champagne}\rule{0.35\textwidth}{0.6pt}\par}
     \vfill
-    {\large\def\and{\unskip\enspace{\color{champagne}\textperiodcentered}\enspace}\@author\par}
+    {\large\def\and{\unskip\enspace{\color{champagnetext}\textperiodcentered}\enspace}\@author\par}
     \vspace{6pt}
     {\sffamily\color{taupe}\@team\par}
     {\sffamily\color{taupe}\@course\par}
@@ -234,14 +244,18 @@
   \diamonds@srcmark{[source}\hskip 0.2em plus 0.1em minus 0.05em\relax
   \diamonds@srcmark{pending]}}
 \AtEndDocument{\ifnum\value{needsource}>0
-  \ClassWarningNoLine{diamonds}{\arabic{needsource} claim(s) await verified sources (\string\needsource)}\fi}
+  \if@ivoryfinal
+    \ClassError{diamonds}{\arabic{needsource} claim(s) await verified sources (\string\needsource)}{The final option requires every claim to carry a verified citation.}%
+  \else
+    \ClassWarningNoLine{diamonds}{\arabic{needsource} claim(s) await verified sources (\string\needsource)}%
+  \fi\fi}
 
 % \begin{ivorybox}{<label>} ... \end{ivorybox}: callout for definitions,
 % assumptions and key points (short content; does not break across pages).
 \newenvironment{ivorybox}[1]
   {\par\medskip\noindent\begin{lrbox}{\@tempboxa}%
    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
-   \small{\sffamily\bfseries\color{champagne}\MakeUppercase{#1}}\par\smallskip}
+   \small{\sffamily\bfseries\color{champagnetext}\MakeUppercase{#1}}\par\smallskip}
   {\end{minipage}\end{lrbox}%
    \fcolorbox{champagne}{pearl!40}{\usebox{\@tempboxa}}\par\medskip}
 
@@ -249,6 +263,7 @@
 % \todo{...} prints a visible marker. A final build must contain none
 % (tests/test_structure.py can enforce this with FINAL=1).
 \newcommand{\todo}[1]{%
+  \if@ivoryfinal\ClassError{diamonds}{\string\todo\space placeholder in a final build}{Remove every \string\todo\space before a release build.}\fi
   \par\noindent\fcolorbox{champagne}{pearl}{%
     \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
       \small\sffamily\color{taupe}\textbf{To do:} #1}}\par}

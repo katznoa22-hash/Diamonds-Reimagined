@@ -2,6 +2,13 @@
 
 The `qa-cls-version` skill checks that the newest entry here matches `\ProvidesClass` and `\DiamondsClassVersion` in `diamonds.cls`, and the version line in `output/main.log`.
 
+## v0.5.0 (2026/11/29)
+- **Accessible colours (VQ2):** new `champagnetext` (#7D6235) for all coloured text (chapter label, section numbers, page numbers, caption labels, box titles, links, title-page banner). `taupe` darkened from #8A8178 to #6B635B. WCAG contrast: 5.39:1 and 5.56:1 on ivory, 4.64:1 and 4.79:1 on pearl (computed with the WCAG 2.x formula). The light `champagne` (#B08D57, 2.91:1) remains for rules and borders only.
+- **Text block (VQ6):** text width 13 cm, horizontally centred, for about 75–80 characters per line at 11 pt; top and bottom margins reduced to 2.5 cm and 2.7 cm.
+- **Heading hierarchy:** tighter, explicit spacing for chapter, section, and subsection headings.
+- **`final` option:** a release build stops with an error if any `\todo` or pending `\needsource` remains (for V4).
+- Design work package WP5 (allocation changed to Noa, prompt 13).
+
 ## v0.4.1 (2026/11/28)
 - **Float placement (Detector M4):** figures were stranded on half-empty float pages. The class now sets `\topfraction` 0.85, `\bottomfraction` 0.6, `\textfraction` 0.12, `\floatpagefraction` 0.75, `topnumber` 3, `bottomnumber` 2 and `totalnumber` 5, so more and larger floats fit on text pages and a float page must be at least three-quarters full. Chapters are unchanged. (v0.5 is reserved for the design work.)
 

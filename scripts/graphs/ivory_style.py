@@ -9,8 +9,9 @@ OUTPUTS = []   # style module only; it produces no graph itself (qa-img)
 PALETTE = {
     "ivory": "#FBF8F0",      # page background
     "ink": "#2B2A28",        # charcoal text
-    "champagne": "#B08D57",  # accent
-    "taupe": "#8A8178",      # secondary text
+    "champagne": "#B08D57",  # decorative accent: fills, rules (not text)
+    "champagnetext": "#7D6235",  # accent text, 5.39:1 on ivory (class v0.5, VQ2)
+    "taupe": "#6B635B",      # secondary text, 5.56:1 on ivory (class v0.5, VQ2)
     "pearl": "#EDE7DA",      # fills, rules
 }
 

@@ -112,7 +112,7 @@ Readers: course lecturer and examiners. Modelled decision-makers: consumers (eng
 Coloured diamonds, industrial diamond and simulants (except as context); individual-stone appraisal; investment advice.
 
 ## 8. Open questions (owned by the committee)
-- **OQ1:** should ethical and social provenance be a separate seventh criterion, or stay within C3? (Economics and decision science disagree.)
-- **OQ2:** a business criterion C7 (availability, lead time, supplier risk) for the retailer and jeweller profiles?
-- **OQ3:** where exactly C3 (certification) ends and C4 (environmental evidence) begins, so the same evidence isn't counted twice.
+- **OQ1:** should ethical and social provenance be a separate seventh criterion, or stay within C3? (Economics and decision science disagree.) **Resolved in V2 (D79):** stays within C3 (`sec:ddi-design-decisions`).
+- **OQ2:** a business criterion C7 (availability, lead time, supplier risk) for the retailer and jeweller profiles? **Resolved in V2 (D80):** no C7; business profiles reinterpret C1/C5/C6, availability is a gate where decisive.
+- **OQ3:** where exactly C3 (certification) ends and C4 (environmental evidence) begins, so the same evidence isn't counted twice. **Resolved in V2 (D81):** one channel per evidence item; identity, origin, custody and social conditions in C3, footprint data and its evidence grade in C4.
 - **OQ4:** does the 25-page minimum count front matter? Working assumption: arabic-numbered pages only.

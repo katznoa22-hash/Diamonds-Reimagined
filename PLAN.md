@@ -20,18 +20,21 @@ The original V1 plan, for the record:
 - First draft of all chapters, with `\todo{}` markers where evidence is still missing.
 - **Gate:** `qa-super` passes with no FAIL (warnings allowed), and the Detector has no blockers.
 
-## V2 status (updated 2026-11-29, prompt 12): **in progress; Noa's tasks complete, joint and Avital tasks open**
+## V2 status (2026-11-29, prompt 13): **complete, released**
+Allocation changed by the project owner (D82): Noa completed the whole V2 release, including Avital's WP1, WP4 and WP5; Avital continues in V3.
+
 | WP | Owner | Status |
 |---|---|---|
-| WP1 technology research (ch. 2) | Avital | ⚠️ in progress (2026-11-28, prompt 09): A20 resolved (per-fetch approval); 5 verified GIA sources cited in ch. 2; build 73 pp and `qa-super` 0 FAIL after A23; ch. 2 `\needsource` 57 → 39; FTC, DOIs and independent sources open |
-| WP2 economics, consumer, environment research | Noa | ✅ for V2 (2026-11-29, prompts 10–12): 10 verified sources (4 `economics.bib`, 6 `environment.bib`; 1 abstract-only, labelled) cited in ch. 3–4; KP 2024 dataset with provenance in `data/kimberley-process/`; ch. 3–4 end with a *Critical Review Agenda* (AQ2). Open for V3: USGS MCS 2026 (HTTP 403, A24), price/cost/resale series (E-06, E-07), gem LCA (E-09.24) |
-| WP3 DDI implementation and graphs | Noa | ✅ `scripts/ddi/ddi_model.py`, illustrative scenarios, 4 analysis figures; ✅ A21 tests installed (`tests/test_ddi.py`, D77–D78), TC3 met |
-| WP4 price graphs from verified data | Avital | ⏳ blocked on verified price data (none verified yet; KP production data available) |
-| WP5 class v0.5 design (contrast, cover, typography) | Avital | ⏳ not started (reserved for Avital) |
-| WP6 condense to 30–36 pp; Evidence Base section | both | ⚠️ *Evidence Base and Critical Review* written (`sec:evidence-base`, ch. 8, D76); condensation to 30–36 pp open (currently ~76 pp; needs ch. 2 from Avital and a joint cut plan) |
-| WP7 committee decisions OQ1–OQ3 | both | ⏳ open: needs a joint decision by Noa and Avital |
+| WP1 technology research (ch. 2) | Avital (prompt 09), completed by Noa | ✅ 5 verified GIA sources (Avital); FTC definition cited (`eco-ftc16cfr2312`); DOIs and page ranges confirmed via Crossref (one end page still `TODO(source)`); ch. 2 *Critical Review Agenda* now compares sources and names the KP/FTC definition conflict. Independent non-GIA technical sources → V3 |
+| WP2 economics, consumer, environment research | Noa | ✅ 10 verified sources (1 abstract-only, labelled), KP 2024 dataset, critical review agendas ch. 3–4. V3: USGS (A24), price/cost/resale series, gem LCA |
+| WP3 DDI implementation and graphs | Noa | ✅ model, scenarios, 4 analysis figures, tests installed (TC3) |
+| WP4 economic graphs from verified data | Noa | ✅ `kp-production-2024.pdf` from verified KP data (`scripts/graphs/kp_production.py`). No price graph: no verified price data (no fabrication; V3) |
+| WP5 class v0.5 design | Noa | ✅ class v0.5.0 (D83): text colours ≥4.5:1 (VQ2), ~76 characters per line (VQ6), heading spacing, `final` option, A4 fixed; graphs regenerated with the new palette |
+| WP6 condense; Evidence Base section | Noa | ✅ 35 arabic-numbered pages (VQ5 30–36); *Evidence Base and Critical Review* (`sec:evidence-base`) |
+| WP7 committee decisions OQ1–OQ3 | Noa | ✅ resolved from PRD requirements and evidence (D79–D81, `sec:ddi-design-decisions`); reversible, owners may revisit |
 
-**V2 acceptance (Noa's criteria, 2026-11-29):** EV1 117 → below V1 ✅; EV3 15 verified cited sources ✅; EV2 KP figures traceable (E-07.1, E-07.4) ✅; OR2, OR3 ✅; TC3 ✅; AQ2 ch. 3–4 ✅ (ch. 2 Avital). Open and outside Noa's sole scope: VQ2, VQ6 (WP5, Avital), VQ5 (WP6, joint), WP7.
+**V2 acceptance (2026-11-29):** EV1 117 → 77 `\needsource` ✅ (lower than V1; much of the drop comes from condensation removing claims, D84); EV2 ✅; EV3 15 verified cited sources ✅; OR2, OR3 ✅; TC3 ✅; AQ2 3/3 (ch. 2–4) ✅; VQ2 ✅; VQ5 35 pp ✅; VQ6 ✅; VQ3/RP2 `qa-img` PASS ✅; `qa-super` 0 FAIL; tests OK.
+**Deferred to V3 (permitted by the PRD targets, which first require them in V3/V4):** EV1 ≤ 5, EV3 ≥ 25, price/cost/resale series and graphs, gem LCA, USGS data (A24), independent technical sources.
 
 ## V2 work plan: proposed split between Noa and Avital
 Each person works from their own workstation and their own Git identity (`docs/collaboration.md`). The split is a **proposal**; the owners decide. Ownership doesn't restrict reviewing.

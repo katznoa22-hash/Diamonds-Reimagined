@@ -31,15 +31,15 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [ ] **Source collection and verification: blocked (no web access), moved to V2 (A19)**
 
 ## V2 (next): see the work packages in `PLAN.md`
-- [ ] WP1 research for technology and grading (Avital): **in progress, 2026-11-28.** 5 GIA *Gems & Gemology* sources verified; ch. 2 cites them (7 register rows). Open: FTC 16 CFR 23.12, page ranges/DOIs (S2–S5), independent non-GIA sources, remaining ch. 2 `\needsource` markers (mining, 4Cs, inscription, N aggregation, Si defect, screening error rates)
+- [x] WP1 research for technology and grading (Avital; completed by Noa 2026-11-29, D82): FTC cited, DOIs/pages via Crossref. V3: independent sources, remaining ch. 2 markers. Was:: **in progress, 2026-11-28.** 5 GIA *Gems & Gemology* sources verified; ch. 2 cites them (7 register rows). Open: FTC 16 CFR 23.12, page ranges/DOIs (S2–S5), independent non-GIA sources, remaining ch. 2 `\needsource` markers (mining, 4Cs, inscription, N aggregation, Si defect, screening error rates)
 - [x] A23: `colortbl` installed on Avital's workstation; build 73 pp, `qa-super` 0 FAIL / 17 WARN (2026-11-28)
 - [x] A22: guard audit regression test installed (`tests/test_guard_audit.py`)
 - [x] WP2 research for economics, consumers, and environment, plus datasets (Noa, 2026-11-29): 10 verified sources, KP dataset, critical review agendas ch. 3–4. V3: USGS (A24), price/cost/resale series, gem LCA
-- [ ] WP3 DDI implementation, scenarios, sensitivity analysis (Noa)
-- [ ] WP4 economic graphs from verified data (Avital)
-- [ ] WP5 class v0.5: accessible colours (taupe 3.60:1 and champagne 2.91:1 fail 4.5:1), text block, headings, `final` option (Avital)
-- [ ] WP6 condense to 30–36 pages; write *Evidence Base and Critical Review* (both)
-- [ ] WP7 committee decisions on OQ1–OQ3 (both)
+- [x] WP3 DDI implementation, scenarios, sensitivity analysis (Noa)
+- [x] WP4 economic graphs from verified data (Noa, 2026-11-29): KP production graph; price graphs → V3 (no verified price data)
+- [x] WP5 class v0.5 (Noa, 2026-11-29, v0.5.0): accessible colours (taupe 3.60:1 and champagne 2.91:1 fail 4.5:1), text block, headings, `final` option (Avital)
+- [x] WP6 condense to 30–36 pages (35 pp); *Evidence Base and Critical Review* (Noa, 2026-11-29)
+- [x] WP7 OQ1–OQ3 resolved (D79–D81, 2026-11-29)
 - [x] Rename C5 to "Audience acceptance" everywhere (V2)
 - [x] DDI implemented in Python with illustrative scenarios, sensitivity, robustness (V2, WP3)
 - [x] A20 resolved (D72): WebFetch approved per fetch. Still to do for WP2 (Noa): verify the candidate sources in `docs/research/verified/*.md` and replace `\needsource` markers
@@ -47,6 +47,6 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [x] Wire `references/economics.bib`, `environment.bib` into `main.tex` (2026-11-29); `methods.bib` doesn't exist yet
 - [x] *Evidence Base and Critical Review* section (`sec:evidence-base`, ch. 8, 2026-11-29)
 - [x] V1 QA residues: ch6 C4 grade wording aligned with ch4 levels; H2 now referenced (2026-11-29)
-- [ ] Fix the remaining `\filepath` overfull line (ch1:65-66) in the class (WP5)
+- [x] Overfull lines: 0 in the V2 build (2026-11-29)
 - [ ] V1 QA residues: ch6:60 C4 grade wording; 3 older unmarked claims (ch3:159-160, ch3:324, ch4:156-158); H2/H6 references; a1 figure label spacing; Table 6.1 float placement
 - [ ] Move the "V2 plan" and "Critical Review Agenda" sections out of the chapters into PLAN and the search plan once resolved (Detector M7)

@@ -1,71 +1,105 @@
 %% chapters/05-alternatives.tex: decision context and alternatives (V2, Decision Science expert)
+%% V2 WP6 (2026-11-29, prompt 13): condensed to the page budget.
 \chapter{Decision Context and Alternatives}
 \label{ch:alternatives}
 
-This chapter turns the technical and economic picture of the preceding chapters into a decision problem: who decides, what they choose between, on what basis, and why the answer cannot be reduced to a single verdict that one type of diamond is ``better''. The formal instrument built on this framing, the Diamond Decision Index (DDI), is developed in Chapter~\ref{ch:ddi}.
+This chapter turns the preceding chapters into a decision problem: who decides,
+what they choose between, on what basis, and why the answer cannot be reduced
+to a single verdict that one type of diamond is ``better''.
 
 \section{Structure of the Decision Problem}
 \label{sec:alt-structure}
 
-Every decision in this report has five elements: a \emph{decision-maker} with a purpose, a set of \emph{alternatives}, the \emph{criteria} on which they are judged, the decision-maker's \emph{preferences} over those criteria, and the \emph{context} in which the choice is made. The first three can in principle be described from evidence. Preferences cannot: they belong to the decision-maker. A report can inform a decision without pretending to make it.
+Every decision has five elements: a decision-maker with a purpose, a set of
+alternatives, the criteria on which they are judged, the decision-maker's
+preferences over those criteria, and the context. The first three can be
+described from evidence; preferences belong to the decision-maker.
 
 \begin{ivorybox}{Definition}
-A \emph{decision instance} is a tuple $(d, A, C, \mathbf{w}, s)$, where $d$ is the decision-maker and their purpose, $A$ the set of alternatives, $C$ the set of criteria, $\mathbf{w}$ the vector of criterion weights, and $s$ the market and information context (scenario).
+A \emph{decision instance} is a tuple $(d, A, C, \mathbf{w}, s)$: the
+decision-maker and purpose $d$, the alternatives $A$, the criteria $C$, the
+criterion weights $\mathbf{w}$, and the market and information context
+(scenario) $s$.
 \end{ivorybox}
 
-\subsection{The unit of comparison}
 \label{sec:alt-unit}
-
-A comparison is only meaningful when it holds something fixed. The default is a \emph{fixed-specification} framing: polished stones of the same carat-weight band, colour band, clarity band and cut grade, as stated on a grading report, so that cost differences reflect origin and documentation rather than size or grade. The complementary \emph{fixed-budget} framing (``what can I get for this amount?'') is treated as a scenario (Section~\ref{sec:ddi-v2-scenarios}), because mixing the two framings in one score would count the same price difference twice, once as cost and once as quality.
+\paragraph{Unit of comparison.} The default is a \emph{fixed-specification}
+framing: polished stones of the same carat, colour, clarity, and cut bands as
+stated on a grading report, so that cost differences reflect origin and
+documentation rather than size or grade. The \emph{fixed-budget} framing
+(``what can I get for this amount?'') is treated as a scenario
+(\cref{sec:ddi-v2-scenarios}), because mixing the two in one score would count
+the same price difference twice.
 
 \section{Stakeholder Classes}
 \label{sec:alt-stakeholders}
-
-\subsection{Consumers}
 \label{sec:alt-consumers}
 
-The consumer buys one or a few stones for personal use, for one of three archetypal purposes:
-\begin{enumerate}[label=(\alph*)]
-  \item \textbf{Engagement or commitment ring:} infrequent, socially charged, and often judged by others, so symbolic meaning and the recipient's reaction can weigh as heavily as price.
-  \item \textbf{Gift or fashion jewellery:} appeal is mainly aesthetic, so cost and visual quality dominate and value retention is secondary.
-  \item \textbf{Investment-motivated purchase:} the buyer expects value to be retained, so resale uncertainty, secondary-market liquidity and credible documentation become primary.
-\end{enumerate}
-These are archetypes, not measured segments. A real buyer may combine them, which is why the DDI represents purpose through weights rather than separate models.
+Consumers buy one or a few stones for one of three archetypal purposes: an
+\textbf{engagement ring}, which is socially charged, so symbolic meaning and the
+recipient's reaction weigh heavily; a \textbf{gift or fashion piece}, where cost
+and appearance dominate; and an \textbf{investment-motivated purchase}, where
+resale uncertainty and documentation become primary. These are archetypes, not
+measured segments, so the DDI represents purpose through weights rather than
+separate models.
 
-\subsection{Business decision-makers}
 \label{sec:alt-business}
-
-Business decisions are repeated, made on behalf of a customer base whose preferences must be anticipated, and carry inventory and reputational risk. Two archetypes are considered. In a \textbf{retailer assortment decision}, cost means wholesale acquisition cost, acceptance means expected customer demand, and resale risk becomes inventory value risk. In a \textbf{jeweller's sourcing strategy}, certification and traceability carry particular weight, because the jeweller's own claims depend on them. For both, the DDI scores each category at a representative matched specification, or a specific offer from its own documentation. It does not compute an optimal assortment mix, which is a portfolio problem outside the scope of the report.
+Business decisions are repeated, made for a customer base, and carry inventory
+and reputational risk. In a \textbf{retailer assortment decision}, cost means
+wholesale cost, acceptance means expected demand, and resale risk becomes
+inventory value risk. In a \textbf{jeweller's sourcing strategy}, certification
+and traceability carry particular weight. The DDI scores each category at a
+representative specification; an optimal assortment mix is a portfolio problem
+outside the report's scope.
 
 \section{The Alternatives}
 \label{sec:alt-set}
 
-The baseline alternative set is $A = \{a_1, a_2, a_3, a_4, a_5\}$:
-\begin{description}[style=nextline]
-  \item[$a_1$: Natural, standard documentation.] A mined diamond with a conventional grading report and limited or no verified information about origin or chain of custody.
-  \item[$a_2$: Natural, enhanced traceability.] A mined diamond whose origin and chain of custody are documented beyond the grading report, for example through a provenance programme. Physically it is the same kind of stone as $a_1$. Only the attached information differs.
-  \item[$a_3$: Laboratory-grown, HPHT.] A diamond grown by the high-pressure, high-temperature process (Chapter~\ref{ch:technology}), with a grading report identifying it as laboratory-grown.
-  \item[$a_4$: Laboratory-grown, CVD.] A diamond grown by chemical vapour deposition (Chapter~\ref{ch:technology}), with a grading report identifying it as laboratory-grown.
-  \item[$a_5$: Laboratory-grown, verified traceability.] A laboratory-grown diamond whose producer and chain of custody are independently verified, and whose environmental disclosure is independently verified. Physically it is the same kind of stone as $a_3$ or $a_4$. Only the attached information differs.
-\end{description}
-$a_2$ tests a central hypothesis: that part of the perceived difference between natural and laboratory-grown stones concerns \emph{information} rather than the stone itself. $a_5$ makes this test symmetric. Without it, only the natural side could gain from better information, and any advantage of $a_2$ would be confounded with the category. HPHT and CVD are kept separate, although buyers may not distinguish them, so that the analysis can show whether the growth method matters for any criterion. If the two tie for every profile, they can be merged without loss.
+The baseline set is $A = \{a_1, \dots, a_5\}$: $a_1$, a natural diamond with a
+conventional grading report; $a_2$, a natural diamond whose origin and chain of
+custody are documented beyond the report; $a_3$ and $a_4$, laboratory-grown
+diamonds produced by HPHT and CVD respectively (\cref{ch:technology}), each with
+a report identifying it as laboratory-grown; and $a_5$, a laboratory-grown
+diamond whose producer, chain of custody, and environmental disclosure are
+independently verified. $a_2$ and $a_5$ are physically the same kind of stone
+as $a_1$ and $a_3$/$a_4$; only the attached information differs. Together they
+test a central hypothesis symmetrically: that part of the perceived difference
+between the categories concerns \emph{information} rather than the stone. HPHT
+and CVD are kept separate so that the analysis can show whether the growth
+method matters; if they tie for every profile, they can be merged.
 
 \section{Why the Attributes Trade Off}
 \label{sec:alt-tradeoffs}
-
-An alternative \emph{dominates} another if it is at least as good on every criterion and strictly better on at least one. When dominance holds, no weighting question arises. On the evidence of Chapters~\ref{ch:technology} and~\ref{ch:economics}, we expect no alternative to dominate, for four structural reasons, which still have to be confirmed with sourced data.
-\begin{itemize}
-  \item \textbf{Scarcity cuts both ways.} Geological scarcity supports both the higher price of natural diamonds and their symbolic and resale appeal\needsource{evidence that natural diamonds trade at a premium to laboratory-grown stones of comparable specification, and that scarcity is a driver of that premium}.
-  \item \textbf{Reproducibility cuts both ways.} Industrial production makes laboratory-grown stones cheaper, and it is also why their prices may keep falling as capacity grows\needsource{evidence on the price trajectory of laboratory-grown diamonds and its relation to production capacity and cost}: what helps at purchase can hurt at resale.
-  \item \textbf{Environmental comparisons are not one-dimensional.} Mining involves land disturbance and community effects (Section~\ref{sec:footprint-dimensions}). Synthesis is energy-intensive, with a footprint that depends on the electricity source\needsource{energy intensity of HPHT and CVD synthesis and the dependence of its footprint on the electricity source}. Neither category is uniformly better\needsource{life-cycle or footprint evidence comparing mined and laboratory-grown diamonds across impact categories}.
-  \item \textbf{Information and physical quality are separate.} At a fixed grade, natural and laboratory-grown stones may be physically comparable\needsource{gemological evidence that laboratory-grown and natural diamonds of the same grade have equivalent physical and optical properties}, yet differ greatly in what is documented about their origin.
-\end{itemize}
-
-\section{Why No Single ``Better'' Answer Exists}
 \label{sec:alt-no-single-answer}
 
-Without dominance, a ranking requires a statement of how much a gain on one criterion is worth relative to a loss on another. That is a value judgment, and it legitimately differs between people: an investment-motivated buyer and a price-focused gift buyer can reason correctly from the same facts and reach opposite conclusions. In addition, the facts themselves are moving (Chapters~\ref{ch:technology} and~\ref{ch:economics})\needsource{evidence of recent rapid change in laboratory-grown prices, production technology, grading practices and traceability infrastructure}, and several criteria are measured with substantial uncertainty, so even a fixed weighting may not determine a unique ranking.
+An alternative \emph{dominates} another if it is at least as good on every
+criterion and strictly better on one. We expect no dominance, for four
+structural reasons still to be confirmed with sourced data:
+\begin{itemize}
+  \item \textbf{Scarcity cuts both ways}: it supports both the higher price of
+  natural stones and their symbolic and resale appeal\needsource{evidence that
+  scarcity drives a natural-stone premium at comparable specification}.
+  \item \textbf{Reproducibility cuts both ways}: industrial production makes
+  laboratory-grown stones cheaper and is also why their prices may keep
+  falling\needsource{price trajectory of laboratory-grown diamonds and its
+  relation to capacity and cost}, so what helps at purchase can hurt at resale.
+  \item \textbf{Environmental comparisons are not one-dimensional}: mining
+  disturbs land and communities (\cref{sec:footprint-dimensions}), while
+  synthesis is energy-intensive with a footprint that depends on the electricity
+  source (\cref{ch:environment}); neither category is uniformly
+  better\needsource{life-cycle evidence comparing mined and laboratory-grown gem
+  diamonds across impact categories}.
+  \item \textbf{Information and physical quality are separate}: the two
+  categories share many gemmological and physical
+  properties~\cite{eatonmagana2024update}, yet differ greatly in what is
+  documented about their origin.
+\end{itemize}
+Without dominance, a ranking requires a value judgment about how much a gain on
+one criterion is worth against a loss on another, and that judgment
+legitimately differs between people.
 
 \begin{ivorybox}{Key point}
-The report does not answer ``which diamond is better?''. It answers: \emph{for a decision-maker with stated priorities, under stated market conditions, which alternative scores highest, and how robust is that conclusion?} The DDI (Chapter~\ref{ch:ddi}) is the instrument, and Chapter~\ref{ch:validation} describes how it is tested.
+The report does not answer ``which diamond is better?''. It answers: \emph{for a
+decision-maker with stated priorities, under stated market conditions, which
+alternative scores highest, and how robust is that conclusion?}
 \end{ivorybox}
