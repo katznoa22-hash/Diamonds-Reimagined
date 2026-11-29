@@ -16,18 +16,18 @@ Readers: course lecturer and examiners. Modelled decision-makers: consumers (eng
 
 ## 3. Official requirements (lecturer)
 
-| ID | Requirement | Status at V1 |
-|---|---|---|
-| R1 | English, ≥ 25 substantive pages | Draft is 78 pages; it must be **condensed** to the page budget (Q4) |
-| R2 | LuaLaTeX with MiKTeX | ✅ `LuaHBTeX 1.24.0` |
-| R3 | Custom reusable CLS | ✅ `diamonds.cls` v0.4 |
-| R4 | Modular `main.tex` + chapters | ✅ 10 chapter files |
-| R5 | IEEE bibliography | ✅ configured; 0 cited sources so far (research blocked) |
-| R6 | Banner, footer, tables, figures, original Python graphs | ⚠️ 1 code-generated figure, 4 tables; data graphs come in V2 |
-| R7 | PRD, PLAN, TODO, README | ✅ |
-| R8–R11 | Multi-agent collaboration, Detector/Fixer, Red Team, incidents | ✅ in use (`docs/agent-runs/`, `incidents/`) |
-| R12 | Numbered prompts, Skill files | ✅ prompts 01–07, 8 QA skills |
-| R13 | Reproducible compilation | ⚠️ inputs tracked (qa-infra); clean-clone check pending (A12) |
+| ID | Requirement | Status at V1 | Status at V4 (2026-11-29) |
+|---|---|---|---|
+| R1 | English, ≥ 25 substantive pages | Draft is 78 pages; it must be **condensed** to the page budget (Q4) | ✅ 36 arabic-numbered pages (VQ5 30–36), English only |
+| R2 | LuaLaTeX with MiKTeX | ✅ `LuaHBTeX 1.24.0` | ✅ LuaHBTeX 1.25.7 (MiKTeX 26.5) |
+| R3 | Custom reusable CLS | ✅ `diamonds.cls` v0.4 | ✅ v0.6.0 (`docs/cls-changelog.md`) |
+| R4 | Modular `main.tex` + chapters | ✅ 10 chapter files | ✅ 10 chapter files (00–09) |
+| R5 | IEEE bibliography | ✅ configured; 0 cited sources so far (research blocked) | ✅ IEEE; 30 verified cited sources |
+| R6 | Banner, footer, tables, figures, original Python graphs | ⚠️ 1 code-generated figure, 4 tables; data graphs come in V2 | ✅ 8 code-generated figures plus the cover emblem, all from `scripts/graphs/` (`qa-img`) |
+| R7 | PRD, PLAN, TODO, README | ✅ | ✅ |
+| R8–R11 | Multi-agent collaboration, Detector/Fixer, Red Team, incidents | ✅ in use (`docs/agent-runs/`, `incidents/`) | ✅ six incidents, all resolved or accepted; Red Team at every gate |
+| R12 | Numbered prompts, Skill files | ✅ prompts 01–07, 8 QA skills | ✅ prompts 01–17, 8 QA skills |
+| R13 | Reproducible compilation | ⚠️ inputs tracked (qa-infra); clean-clone check pending (A12) | ✅ clean clone verified at `73a80e6` (D96); V4 re-run: see PLAN |
 
 ## 4. Report architecture (committee-adapted)
 

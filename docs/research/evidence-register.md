@@ -45,6 +45,11 @@
 | E-04.5 | Type reflects history; B aggregates from A centres; HPHT treatment and irradiation of natural diamonds; SiV identification of CVD | `sec:diamond-types`, `sec:post-growth`, `sec:cvd` | verified | `breeding2009type`, `eatonmagana2016cvd` | V3 orchestrator (PDFs) | 2026-11-29 |
 | E-05.2 | 4Cs definition | `sec:grading` | verified (GIA, COI) | `gia2026fourcs` | V3 web session | 2026-11-29 |
 | E-08.3 | UK poll (n=2,079, Apr 2025) reports more interest among younger adults (qualitative use only; figures not used, EV6) | `sec:consumer-preferences` | verified (Tier 5 poll, illustration only) | `yougov2025labgrown` | V3 web session | 2026-11-29 |
+| E-06.1 | Growing capacity in small units (press 1,200–2,400 ct/yr; reactor $200k–600k); mine example $500M for 51 % of 4.5 Mct/yr; up-front capex per annualised carat lower for mining ($217) than HPHT ($500–833) and CVD ($549–1,648) | `sec:value-chain` | verified | `zhdanov2024capex` | V4 web session (PMC) | 2026-11-29 |
+| E-07.5 | De Beers 75–80 % of world rough sales for most of the 20th century; ~40 % by value, 29 % by volume in 2012 | `sec:value-chain` | verified | `shor2014auctions` | V4 web session | 2026-11-29 |
+| E-07.6 | Main lab-grown suppliers Chinese and Indian; <1 Mct (~2015) to an expected 25 Mct for jewellery (2025); wholesale prices −90 % since 2019; retail gross margins ~80 % (IMF citing analyst Zimnisky) | `sec:value-chain`, `sec:price-dynamics` | verified (Tier 4 relaying Tier 5; attributed) | `imf2025botswana` | V4 orchestrator (IMF PDF) | 2026-11-29 |
+| E-03.3 | Non-GIA confirmation: brown as-grown CVD, HPHT treatment, lamellar vs ring-like growth, 737 nm not conclusive (8 + 8 samples; producer co-author) | `sec:cvd` | verified | `lu2021cvd` | V4 web session (PMC) | 2026-11-29 |
+| E-05.3 | Assure Program: third-party tests; zero false-positive rate in 14 of 32 instruments (2019) and 15 of 18 (2025) | `sec:identification` | verified (COI: natural side) | `gia2025converge` | V4 web session | 2026-11-29 |
 | A1-A8 | Economic working assumptions (tab:economic-assumptions) | `ch:economics` | assumption | (none) | V3 (D90) | 2026-11-29 |
 | E-05.1 | Screening by type; UV-transparent / no-N stones referred; DiamondView, FTIR, PL, strain; no rapid tool identifies all lab-grown; some devices pass simulants | `sec:identification`, `sec:properties` | verified | `eatonmagana2016cvd`, `eatonmagana2017hpht`, `eatonmagana2024update` | WP1 web session | 2026-11-28 |
 | E-06 | Topic: manufacturing economics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
@@ -105,7 +110,7 @@ Chapter assignments follow the current files in `chapters/`. Update them when th
 
 | Status | Count |
 |---|---|
-| verified | V2: 18 rows from 15 sources; V3: E-04.3, M-01 to M-04, E-01.2, E-02.2, E-04.4, E-04.5, E-05.2, E-08.3 (10 sources added). 25 distinct cited sources in total; abstract-level only for `eco-keech2020materialism`, `lahdelma2001smaa2`, `saaty1994decide`; see `docs/research/verified/*.md` |
+| verified | V2: 18 rows from 15 sources; V3: E-04.3, M-01 to M-04, E-01.2, E-02.2, E-04.4, E-04.5, E-05.2, E-08.3 (10 sources added). 25 distinct cited sources in total; abstract-level only for `eco-keech2020materialism`, `lahdelma2001smaa2`, `saaty1994decide`; see `docs/research/verified/*.md` V4: E-06.1, E-07.5, E-07.6, E-03.3, E-05.3 (5 sources added; 30 distinct cited sources) |
 | pending | 10 topic parents (no `\needsource` marker remains in the chapters, V3) |
 | assumption | 8 (A1-A8) |
 | illustrative | 14 |

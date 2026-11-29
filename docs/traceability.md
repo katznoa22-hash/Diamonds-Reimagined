@@ -1,5 +1,7 @@
 # Traceability: Requirements → Implementation → Verification
 
+> **V4 gate check (2026-11-29, prompt 17):** every row below was re-verified for the final version: the tests it names pass in the full suite (`py -m unittest discover -s tests`: OK, 1 skipped), `check_repo.py --all` passes, `qa-infra` passes, and the configuration rows are unchanged since their recorded evidence. The clean-clone build is recorded in `docs/agent-runs/2026-11-29-clean-clone.md`.
+
 **Key:**
 - P1, P2, P3 refer to `prompts/01-…`, `02-…`, and `03-…`.
 - **Tests** are in `tests/`.

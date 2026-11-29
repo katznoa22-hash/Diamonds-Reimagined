@@ -12,8 +12,8 @@
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
 \def\DiamondsClassDate{2026/11/29}
-\def\DiamondsClassVersion{0.5.0}
-\ProvidesClass{diamonds}[2026/11/29 v0.5.0 Ivory Elegance report class]
+\def\DiamondsClassVersion{0.6.0}
+\ProvidesClass{diamonds}[2026/11/29 v0.6.0 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
@@ -164,6 +164,10 @@
 \newcommand{\course}[1]{\renewcommand{\@course}{#1}}
 \newcommand{\@team}{}
 \newcommand{\team}[1]{\renewcommand{\@team}{#1}}
+% Optional cover emblem (v0.6): \coverimage{<file in figures/ or graphs/>}; empty = none
+\newcommand{\@coverimage}{}
+\newcommand{\coverimage}[1]{\renewcommand{\@coverimage}{#1}}
+\newcommand{\diamonds@coveremblem}[1]{\includegraphics[width=0.3\textwidth]{#1}}
 
 % ---------- Title page ----------
 \renewcommand{\maketitle}{%
@@ -182,6 +186,9 @@
     {\Large\sffamily\color{taupe}\@subtitle\par}
     \vspace{18pt}
     {\color{champagne}\rule{0.35\textwidth}{0.6pt}\par}
+    \ifx\@coverimage\@empty\else
+      \vfill{\diamonds@coveremblem{\@coverimage}\par}%
+    \fi
     \vfill
     {\large\def\and{\unskip\enspace{\color{champagnetext}\textperiodcentered}\enspace}\@author\par}
     \vspace{6pt}

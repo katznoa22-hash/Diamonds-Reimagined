@@ -83,6 +83,19 @@ Each person works from their own workstation and their own Git identity (`docs/c
 - Submission package, final commit, and push to the approved remote.
 - **Gate:** every row in `docs/traceability.md` is verified.
 
+### V4 status (2026-11-29, Avital, prompt 17)
+| Criterion | Result |
+|---|---|
+| `qa-typeset`: no overfull boxes, no undefined references, ≥ 25 pages | ✅ 0 overfull, 0 undefined, 36 arabic-numbered / 40 total pages |
+| No `\todo{}` (`--final`) | ✅ `qa-super --final` 0 FAIL (14 WARN: long lines in protected files) |
+| PRD EV1 = 0, EV3 ≥ 30, EV7, EV8, EV10 | ✅ 0 markers; 30 verified cited sources; FTC years and GIA pages added; Red Team spot checks; AI-assistance disclosure (ch. 1) |
+| VQ1, VQ5, TC1, TC2 | ✅ 0 overfull; 36 pages; `--final` 0 FAIL; 0 undefined references or reruns |
+| Clean-clone reproducible build (RP1/R13) | ✅ at `73a80e6` (D96); see the V4 agent run for the V4 commit |
+| `docs/traceability.md` rows | ✅ re-verified by the passing test suite and `check_repo` (V4 note in the file) |
+| Visual refinement | ✅ class v0.6.0 cover emblem; Figure 2.1 (HPHT vs CVD); merged Table 3.1 |
+| Submission package | ✅ `output/main.pdf` built from the final commit via `safe-push` |
+| Remaining human items | A24 (USGS download), A28 (QA proposal), A15 and optional items |
+
 ## Working rules (all versions)
 - Detector → Fixer → Detector re-check for every change. The orchestrator commits.
 - Prompts saved verbatim in `prompts/`; decisions in `docs/decisions.md`; deferred approvals in `docs/approval-queue.md`.

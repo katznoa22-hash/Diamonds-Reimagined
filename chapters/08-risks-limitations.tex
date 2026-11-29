@@ -5,35 +5,36 @@
 This chapter collects the risks that could undermine the report's conclusions or the
 Diamond Decision Index (DDI), and states the limitations that remain by design. They are
 grouped as evidence risks, model risks, market risks and use risks. Each one is paired
-with the mitigation planned for later versions.
+with its mitigation, applied in this report or recommended for future work.
 
 \section{Evidence Base and Critical Review}
 \label{sec:evidence-base}
 
-At the V2 stage the report cites fifteen sources that were opened and checked
-claim by claim under the project's verification protocol. Each verified claim
-is recorded, with its location in the source and the level of reading, in the
-evidence register. \Cref{tab:evidence-base} groups the sources by kind.
+The final report cites thirty sources that were opened and checked claim by
+claim under the project's verification protocol; three were read at abstract
+level. Each verified claim is recorded, with its location in the source and the
+level of reading, in the evidence register. \Cref{tab:evidence-base} groups the
+sources by kind.
 
-\begin{ivorytable}{Verified sources at V2, by kind}{tab:evidence-base}{L{0.36\linewidth}cL{0.46\linewidth}}
+\begin{ivorytable}{Verified cited sources in the final report, by kind}{tab:evidence-base}{L{0.36\linewidth}cL{0.46\linewidth}}
 Kind of source & Count & Used for \\
 \midrule
-Gemmological journal (one laboratory publisher) & 5 & Formation, growth methods, diamond types, identification (\cref{ch:technology}) \\
-Regulation and regulator statements (US) & 4 & Definition of diamond, disclosure terms, environmental claims (\cref{ch:economics,ch:environment}) \\
-Intergovernmental documents and statistics & 3 & Kimberley Process scope and data; IMF assessment of Botswana \\
-Peer-reviewed academic studies & 2 & Consumer response (abstract only); life-cycle assessment of diamond film \\
-Non-governmental organization statement & 1 & Critique of the Kimberley Process \\
+Laboratory publisher (GIA journal and web pages) & 9 & Formation, growth, types, identification, 4Cs, simulants, rough sales, screening \\
+Peer-reviewed academic studies & 9 & Materials science, CVD features, capital cost, LCA of film, consumers, MCDA methods \\
+Government and intergovernmental & 5 & Kimberley Process scope and data; IMF on Botswana; UK MCDA manual \\
+Regulation and regulator statements (US) & 4 & Definition of diamond, disclosure, environmental claims \\
+Academic report, NGO statement, commercial poll & 3 & Mining impacts; Kimberley Process critique; segment illustration \\
 \end{ivorytable}
 
-Three weaknesses follow from this profile. First, the technology chapter rests
-on a single publisher, a laboratory that grades both natural and
-laboratory-grown stones; its technical findings are used, and its statements
-about market shares are attributed to it. Second, only two sources are
-independent peer-reviewed studies, and neither measures the gem market
-directly: one was read at abstract level only, and the other assesses diamond
-film rather than gem stones. Third, no verified source yet provides a price,
-cost, margin, or resale series, or a life-cycle assessment of gem production,
-so the economic hypotheses remain untested and no footprint figure is stated.
+Three weaknesses follow from this profile. First, nine sources come from a
+laboratory that grades both natural and laboratory-grown stones; its technical
+findings are used and its market statements attributed, and non-GIA studies
+(one co-authored with a CVD producer) now corroborate the core materials science and CVD
+practice~\cite{may2000thinfilms,may2025newhope,lu2021cvd}. Second, market
+figures come only from an IMF report that relays one industry analyst and from
+historical sales shares, so no matched price, cost, margin, or resale series has
+been verified. Third, no life-cycle assessment of gem production was verified,
+so no gem footprint figure is stated.
 Each thematic chapter ends with a critical review agenda that names these gaps
 (\cref{sec:technology-review-agenda,sec:economics-review,sec:environment-review}); the report states
 mechanisms where the evidence does not yet support magnitudes.
@@ -62,13 +63,12 @@ mechanisms where the evidence does not yet support magnitudes.
         \emph{Mitigation:} every price figure carries its date and geography, and
         the DDI uses hypothetical scenarios rather than point forecasts
         (\cref{sec:ddi-v2-scenarios}). A sourced trend analysis is still outstanding.
-  \item[Incomplete verification.] V2 cites fifteen verified sources, but many
-        factual statements still await one and remain provisional
-        (\cref{sec:evidence-base}).
-        \emph{Mitigation:} every such statement is marked \emph{[source pending]},
-        the description of each marker is written to the build log, and the open
-        claims are tracked by research topic in the evidence register. V4 must
-        contain no pending markers.
+  \item[Incomplete verification.] Some premises could not be verified and are
+        stated as labelled assumptions (\cref{tab:economic-assumptions}) or as the
+        authors' framework (\cref{ch:environment}).
+        \emph{Mitigation:} no claim is asserted as fact without a citation, no
+        pending-source marker remains, and the open premises are tracked in the
+        evidence register.
 \end{description}
 
 \section{Model Risks}
@@ -96,7 +96,7 @@ mechanisms where the evidence does not yet support magnitudes.
   \item[Normalization artefacts.] Rescaling choices can change rankings, including
         rank reversal when an alternative is added or
         removed~\cite{aires2018rankreversal}.
-        \emph{Mitigation:} compare normalization methods in V3 and report rank stability.
+        \emph{Mitigation:} target-based normalization; comparing it with min--max normalization and reporting rank stability is recommended future work.
   \item[Double counting.] Cost, resale value and economic uncertainty are related, and
         counting the same effect twice would inflate its influence.
         \emph{Mitigation:} explicit criterion definitions and the double-counting
