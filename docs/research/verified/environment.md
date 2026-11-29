@@ -4,7 +4,32 @@
 - **Access date:** 2026-11-28
 - **Tools:** WebSearch **available**. WebFetch **denied** (the permission mode rejected the first call, an eCFR request for 16 CFR Part 23). Following `CLAUDE.md`, the block was not worked around: no curl, no proxy agent, no rephrased fetch.
 - **Result:** **0 verified sources.** Under `source-verification-protocol.md` §4 and §7, a search-result snippet, or the search tool's own summary of it, only shows that a candidate source probably exists. It is not a check of the claim. Nothing below has `verified` status, no quote is recorded as verbatim, and no entry was added to `references/environment.bib`.
+- **Update 2026-11-29 (prompt 11): 6 verified sources**, see the next section. The 2026-11-28 result above is kept as history.
 - **Footprint CSV:** not created. No figure was verified, and the candidate figures (see C1–C3) come from commissioned studies with different functional units, boundaries and electricity assumptions, so they aren't comparable as reported.
+
+## Verified 2026-11-29 (WP2 session, prompt 11)
+
+Fetched via the `web-fetch` agent (per-fetch approval, D72). Where the agent could not extract PDF text, the saved PDF was read page by page in the main session. **Level** distinguishes full-text reading from abstract-only reading.
+
+| Key | Candidate | Level | Verbatim excerpt (≤25 words) and location | Supports |
+|---|---|---|---|---|
+| `env-kpcs2002core` | C8 | Full text, pp. 1–3 | "CONFLICT DIAMONDS means rough diamonds used by rebel movements or their allies to finance conflict aimed at undermining legitimate governments" (Sec. I); "DIAMOND means a natural mineral" (Sec. I) | E-09.11, E-09.13 |
+| `env-globalwitness2011kp` | C9 | Full press release | "Global Witness today announced that it has left the Kimberley Process"; "official Observer in the Kimberley Process since 2003" | E-09.25 |
+| `env-ftc2019letters` | C7 | Full press release (the letters PDF was **not** read) | "Several letters also note that the companies have advertised their jewelry as "eco-friendly," "eco-conscious," or "sustainable,"" | E-09.26 |
+| `env-ftc16cfr2604` | new | Full section text (eCFR API) | "marketers should not make unqualified general environmental benefit claims" (§ 260.4(b)) | E-09.18 (partial) |
+| `env-imf2024botswana` | C10 | Full press release | "Growth is expected to slow further to 1 percent in 2024 primarily because of a diamond market contraction." | E-09.21 (partial) |
+| `env-furberg2024lca` | C4 | Full text (open-access version of record via Chalmers), p. 365 abstract read in the PDF | "electricity and substrate for diamond film production"; "by 62−71% by sourcing wind or solar instead of global average electricity" | E-09.9 (indirect; film, not gem) |
+
+### Not usable or blocked (2026-11-29)
+
+| Candidate | Status |
+|---|---|
+| C5 Furberg et al. 2019 | SETAC Europe **poster**; the abstract gives no results on electricity dominance. Not cited. |
+| C11 Maconachie and Conteh, "Stuck in transition? …" (Dec. 2024) | Manuscript read (p. 1); venue and peer-review status not shown. Not cited until the published version is confirmed. |
+| ACS page for C4 | HTTP 403; the open-access Chalmers copy was used instead (same version of record). |
+| kimberleyprocess.com core-document page | HTTP 404. |
+| C1, C2 (commissioned footprint studies) | Not opened this session (COI; lower priority than independent LCAs). |
+| C12 (GIA/Tracr) | Not opened this session. |
 
 ## How to complete verification (next session or a human)
 

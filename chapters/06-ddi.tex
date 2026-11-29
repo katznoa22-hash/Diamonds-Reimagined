@@ -54,7 +54,7 @@ $C_3$ is the natural candidate for a minimum-requirement gate (Section~\ref{sec:
 \subsection{\texorpdfstring{$C_4$}{C4}: Environmental evidence}
 \label{sec:ddi-c4}
 
-Environmental performance \emph{as supported by evidence}. Disclosed energy use, emissions and land disturbance per carat are normalized to a footprint score $\tilde{v}_4(a)$, which is paired with an evidence grade $e \in \{0,1,2,3\}$ (none, self-declared, third-party reviewed, independently verified life-cycle assessment) and shrunk toward a default $v_4^{\circ}$ as the evidence weakens, but never toward a value better than the claim itself:
+Environmental performance \emph{as supported by evidence}. Disclosed energy use, emissions and land disturbance per carat are normalized to a footprint score $\tilde{v}_4(a)$, which is paired with an evidence grade $e \in \{0,1,2,3\}$ (unsupported claims only; a documented self-declaration or a reviewed category average; independently certified supplier-level data; independently audited stone- or facility-specific data), following the evidence levels of \cref{sec:environmental-evidence} and shrunk toward a default $v_4^{\circ}$ as the evidence weakens, but never toward a value better than the claim itself:
 \begin{equation}
   v_4(a) = \frac{e(a)}{3}\, \tilde{v}_4(a) + \left(1 - \frac{e(a)}{3}\right) \min\{\tilde{v}_4(a),\, v_4^{\circ}\}.
   \label{eq:ddi-c4}

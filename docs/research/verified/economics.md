@@ -2,9 +2,30 @@
 
 - **Session:** V2 economics and market research specialist, 2026-11-28
 - **Protocol:** `docs/research/source-verification-protocol.md` §4
-- **Result:** **0 verified sources.**
+- **Result (2026-11-28):** 0 verified sources. **Update 2026-11-29 (prompt 10): 4 verified sources**, see below.
 
-## Why nothing is verified
+## Verified 2026-11-29 (WP2 session, prompt 10)
+
+Fetched through the `web-fetch` agent (per-fetch approval, D72). Claims checked against the text that was actually retrieved.
+
+| Key | Source | What was read | Verbatim excerpt (≤25 words) and location | Supports |
+|---|---|---|---|---|
+| `eco-kp2024summary` | Kimberley Process, *Annual Global Summary: 2024 Production, Imports, Exports and KPC Counts* | Full single-page table (PDF rendered) | Totals row: "107,903,013.87" cts, "$9,533,237,234.07" production; imports "288,691,882.65" cts. India imports "114,308,772.21". Dated "10/14/2026". | E-07.1, E-07.4 |
+| `eco-ftc16cfr2312` | 16 CFR § 23.12 (eCFR renderer API) | Full section | (a) diamond is "a mineral consisting essentially of pure carbon crystallized in the isometric system"; (c)(3) disclosure must convey "that the product is not a mined stone" | E-09.17, E-04 (definition) |
+| `eco-ftc2018guides` | FTC, final rule, 83 FR 40665–40675 (16 Aug. 2018) | HTML full text | "Based on changes in the market" (Diamond Definition); lab-created products with "essentially the same optical, physical, and chemical properties as mined diamonds" | E-09.17 |
+| `eco-keech2020materialism` | Keech, Morrin, Podoshen, *J. Consumer Marketing* 37(5):579–590, 2020, doi:10.1108/JCM-09-2018-2876 | Publisher abstract only (paywall) | "a positioning strategy stressing product ethicality is more effective for low materialism consumers" | E-08.1 |
+
+### Still blocked or not usable (2026-11-29)
+
+| Candidate | Status |
+|---|---|
+| USGS MCS 2026 Diamond (industrial) and Gemstones PDFs | HTTP 403 for automated fetch. **Needs a human** to download and check (or provide the PDFs locally). |
+| Huang, Wang, Zhang, "Comparative analysis and price modelling of natural and lab-grown diamonds", *Int. J. Electronic Marketing and Retailing* 18(5), 2026, Inderscience; DOIs 10.1504/ijemr.2026.155557 (pp. 1–25) and 10.1504/ijemr.2026.10079465 (both listed by Crossref) | Metadata confirmed via Crossref; landing pages returned empty, abstract and findings **not read**. Not cited. Strongest peer-reviewed lead for E-07 price gap. |
+| Fisher and Lee, arXiv:2312.11496 (2023) | Opened. Abstract does not cover lab-grown pricing or resale (a search summary had claimed so). Preprint; rejected for E-07. |
+| Schraffl et al., SIM 2025 proceedings | Not opened this session. |
+| "Product differentiation as a mediator…", Learning Gate (EAST journal) | Not opened; publisher peer-review quality must be checked before use. |
+
+## Why nothing was verified on 2026-11-28
 
 `WebSearch` worked in this session, but every `WebFetch` call was **denied** by the permission system ("don't ask" mode). Under `CLAUDE.md`, a denied operation is recorded and never worked around, so no other fetch route (a fetch subagent, `curl`, or a browser) was used.
 

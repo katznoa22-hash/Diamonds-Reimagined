@@ -222,8 +222,12 @@ class TestScenarioData(unittest.TestCase):
         a4, a5 = self.spec["baseline_inputs"]["a4"], self.spec["baseline_inputs"]["a5"]
         self.assertEqual(a5["C3"], 4)
         self.assertEqual(a5["C4_evidence_grade"], 3)
+        # V2 Detector N1 (data/scenarios/README.md): a5 carries the same relative
+        # traceability premium over a4 as a2 over a1, so C1 differs by that ratio.
+        a1, a2 = self.spec["baseline_inputs"]["a1"], self.spec["baseline_inputs"]["a2"]
+        self.assertAlmostEqual(a5["C1"] / a4["C1"], a2["C1"] / a1["C1"], places=9)
         for k in a4:
-            if k not in ("C3", "C4_evidence_grade"):
+            if k not in ("C1", "C3", "C4_evidence_grade"):
                 self.assertEqual(a5[k], a4[k], k)
 
     def test_s3_stricter_gate_excludes_a1(self):

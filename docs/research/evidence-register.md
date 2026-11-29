@@ -37,8 +37,19 @@
 | E-05.1 | Screening by type; UV-transparent / no-N stones referred; DiamondView, FTIR, PL, strain; no rapid tool identifies all lab-grown; some devices pass simulants | `sec:identification`, `sec:properties` | verified | `eatonmagana2016cvd`, `eatonmagana2017hpht`, `eatonmagana2024update` | WP1 web session | 2026-11-28 |
 | E-06 | Topic: manufacturing economics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
 | E-07 | Topic: market structure and price dynamics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
+| E-07.1 | Natural rough production 2024: 107.9 M ct world total; Russia ≈35 %, Russia + Botswana + Angola + Canada ≈77 % of volume | `sec:value-chain` | verified | `eco-kp2024summary` | WP2 web session (tool-logged; PDF table read) | 2026-11-29 |
+| E-07.4 | India recorded ≈114.3 M ct rough imports in 2024, ≈40 % of 288.7 M ct recorded KP imports | `sec:value-chain` | verified | `eco-kp2024summary` | WP2 web session (PDF table read) | 2026-11-29 |
 | E-08 | Topic: consumer preferences and perceived value | Economics / Decision-making | pending | (none) | (none) | 2026-11-27 |
+| E-08.1 | Ethical positioning of luxury lab-grown products works better for low-materialism consumers, less (may backfire) for high-materialism consumers; three experiments | `sec:consumer-preferences` | verified (abstract) | `eco-keech2020materialism` | WP2 web session (publisher abstract) | 2026-11-29 |
+| E-09.17 | US FTC Guides: diamond defined without origin; "cultured" allowed only with disclosure (e.g. "laboratory-grown") that the stone is not mined; "natural" removed from definition in 2018 | `ch:environment` (disclosure) ; `sec:consumer-preferences` | verified | `eco-ftc16cfr2312`, `eco-ftc2018guides` | WP2 web session (eCFR API + Federal Register) | 2026-11-29 |
 | E-09 | Topic: environmental and ethical considerations | Environmental and ethical assessment (chapter to be confirmed in the PRD) | pending | (none) | (none) | 2026-11-27 |
+| E-09.9a | MW-CVD diamond *film* (not gem): electricity and substrate dominate impacts; wind/solar instead of global average electricity cuts GWP 62–71 %, raises mineral resource scarcity 57–73 % | `ch:environment` (lab-growth footprint) | verified (full text, p. 365) | `env-furberg2024lca` | WP2 web session (open-access PDF read) | 2026-11-29 |
+| E-09.11 | KP: certification scheme for rough diamonds to exclude conflict diamonds; definition of conflict diamonds; certificate per shipment | `ch:environment` (KP) | verified (full text, pp. 1–3) | `env-kpcs2002core` | WP2 web session (PDF read) | 2026-11-29 |
+| E-09.13 | KP definitions apply to rough diamonds; "DIAMOND means a natural mineral" | `ch:environment` (KP) | verified (full text, p. 3) | `env-kpcs2002core` | WP2 web session (PDF read) | 2026-11-29 |
+| E-09.18a | Green Guides: marketers should not make unqualified general environmental benefit claims | `ch:environment` (disclosure) | verified (regulation text) | `env-ftc16cfr2604` | WP2 web session (eCFR API) | 2026-11-29 |
+| E-09.21a | IMF: Botswana growth to slow to 1 % in 2024 "primarily because of a diamond market contraction"; cheaper lab-grown diamonds listed as a risk | `ch:environment` (producing countries) | verified (press release text) | `env-imf2024botswana` | WP2 web session | 2026-11-29 |
+| E-09.25 | Global Witness left the KP (2 Dec 2011); observer since 2003; reasons | `ch:environment` (KP) | verified (press release text) | `env-globalwitness2011kp` | WP2 web session | 2026-11-29 |
+| E-09.26 | FTC staff sent eight letters (Apr 2019) to marketers of simulated/lab-created diamond jewellery; several noted "eco-friendly", "eco-conscious", "sustainable" claims | `ch:environment` (disclosure) | verified (press release text; letters themselves not read) | `env-ftc2019letters` | WP2 web session | 2026-11-29 |
 | E-10 | Topic: strategic implications for consumers and businesses | Decision-making (`ch:decision-making`) / Conclusion | pending | (none) | (none) | 2026-11-27 |
 
 ### Illustrative DDI inputs (RT-04)
@@ -69,13 +80,20 @@ Chapter assignments follow the current files in `chapters/`. Update them when th
 | ID | Notes (excerpt location, unit/year/geography/method, COI, disagreements) |
 |---|---|
 | (none yet) | |
+| E-07.1, E-07.4 | KP *Annual Global Summary 2024*, single-page table, report dated 10/14/2026. Unit: carats; year 2024; natural rough as reported by KP participants; country-level only (not firm-level, so E-07.3 on producing firms stays pending). Shares computed by the authors from the printed volumes: Russia 37,322,793.87 / 107,903,013.87; top four 82,800,066 / 107,903,013.87; India imports 114,308,772.21 / 288,691,882.65. Imports include re-imports through trading hubs, so the India share indicates, but does not measure, cutting concentration. |
+| E-09.9a | Scope caveat: diamond film for coatings/semiconductors (functional unit 1 cm² film), not gem production; used only as indirect evidence, so E-09.9 and E-09.24 stay pending. Open access CC-BY 4.0, read via the Chalmers repository copy of the version of record. |
+| E-09.11, E-09.13 | WTO-hosted copy of the KPCS core document; adoption date not printed on pp. 1–3 (year from file name, `% TODO(source)` in the bib). |
+| E-09.21a | IMF press release gives mineral revenue (not diamond-specific) as % of GDP: 13.3 (2022), 7.4 (2023), 5.8 (2024 proj.). Diamond share of exports/revenue not shown, so E-09.21 stays pending. |
+| E-09.25 | NGO primary statement of its own position (Tier 6 for the event). The source says "official Observer since 2003", not "founding member". |
+| E-08.1 | Only the publisher abstract was read (full text paywalled). Experimental, three studies; product category is "luxury lab-grown (synthetic) products", not diamonds only. |
+| E-09.17 | eCFR fetched via the renderer API (the HTML page redirected to a captcha host). The "up to date as of" date was not shown in the fetched content. FR 83(159): 40665–40675, 16 Aug. 2018: "Based on changes in the market" (Diamond Definition section). |
 | E-09 | 2026-11-28 web session: WebFetch denied, so 0 sources verified and no verified-claim rows added. The chapter markers are now numbered E-09.1 to E-09.24. V2 correction cycle (RT-03): E-09.25 (a founding NGO observer's withdrawal from the Kimberley Process) and E-09.26 (specific regulator warning letters on environmental claims) were split off as event-specific markers; E-09.18 now covers regulator guidance only. Twelve candidates (existence only) and the rejected sources are in `docs/research/verified/environment.md`. The commissioned footprint studies (Trucost/DPA for the mining side, Sphera statement hosted by Pandora for lab-grown) are COI. |
 
 ## Status summary
 
 | Status | Count |
 |---|---|
-| verified | 7 (E-01.1 to E-05.1, WP1; see `docs/research/verified/technology.md`) |
+| verified | 18 rows (E-01.1 to E-05.1, WP1; E-07.1, E-07.4, E-08.1, E-09.17, E-09.9a, E-09.11, E-09.13, E-09.18a, E-09.21a, E-09.25, E-09.26, WP2) from 15 distinct sources (5 WP1, 4 economics, 6 environment). Verification level: full text or full regulation/press-release text for 14; publisher abstract only for 1 (`eco-keech2020materialism`); see `docs/research/verified/*.md` |
 | pending | 10 |
 | assumption | 0 |
 | illustrative | 14 |

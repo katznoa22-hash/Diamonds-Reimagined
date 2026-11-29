@@ -20,16 +20,18 @@ The original V1 plan, for the record:
 - First draft of all chapters, with `\todo{}` markers where evidence is still missing.
 - **Gate:** `qa-super` passes with no FAIL (warnings allowed), and the Detector has no blockers.
 
-## V2 status (2026-11-28, prompt 08): **in progress, not complete**
+## V2 status (updated 2026-11-29, prompt 12): **in progress; Noa's tasks complete, joint and Avital tasks open**
 | WP | Owner | Status |
 |---|---|---|
 | WP1 technology research (ch. 2) | Avital | ⚠️ in progress (2026-11-28, prompt 09): A20 resolved (per-fetch approval); 5 verified GIA sources cited in ch. 2; build 73 pp and `qa-super` 0 FAIL after A23; ch. 2 `\needsource` 57 → 39; FTC, DOIs and independent sources open |
-| WP2 economics, consumer, environment research | Noa | ⚠️ ch. 3–4 condensed (12→5, 8→4 pp); **0 verified sources** (WebFetch denied, A20); candidate sources logged in `docs/research/verified/` |
-| WP3 DDI implementation and graphs | Noa | ✅ `scripts/ddi/ddi_model.py`, illustrative scenarios, 4 analysis figures; ⚠️ tests staged, not installed (A21) |
-| WP4 price graphs from verified data | Avital | ⏳ blocked on verified data |
+| WP2 economics, consumer, environment research | Noa | ✅ for V2 (2026-11-29, prompts 10–12): 10 verified sources (4 `economics.bib`, 6 `environment.bib`; 1 abstract-only, labelled) cited in ch. 3–4; KP 2024 dataset with provenance in `data/kimberley-process/`; ch. 3–4 end with a *Critical Review Agenda* (AQ2). Open for V3: USGS MCS 2026 (HTTP 403, A24), price/cost/resale series (E-06, E-07), gem LCA (E-09.24) |
+| WP3 DDI implementation and graphs | Noa | ✅ `scripts/ddi/ddi_model.py`, illustrative scenarios, 4 analysis figures; ✅ A21 tests installed (`tests/test_ddi.py`, D77–D78), TC3 met |
+| WP4 price graphs from verified data | Avital | ⏳ blocked on verified price data (none verified yet; KP production data available) |
 | WP5 class v0.5 design (contrast, cover, typography) | Avital | ⏳ not started (reserved for Avital) |
-| WP6 condense to 30–36 pp; Evidence Base section | both | ⚠️ 77 → 66 pp; ch. 2 (Avital) and the Evidence Base section are still open |
-| WP7 committee decisions OQ1–OQ3 | both | ⏳ open |
+| WP6 condense to 30–36 pp; Evidence Base section | both | ⚠️ *Evidence Base and Critical Review* written (`sec:evidence-base`, ch. 8, D76); condensation to 30–36 pp open (currently ~76 pp; needs ch. 2 from Avital and a joint cut plan) |
+| WP7 committee decisions OQ1–OQ3 | both | ⏳ open: needs a joint decision by Noa and Avital |
+
+**V2 acceptance (Noa's criteria, 2026-11-29):** EV1 117 → below V1 ✅; EV3 15 verified cited sources ✅; EV2 KP figures traceable (E-07.1, E-07.4) ✅; OR2, OR3 ✅; TC3 ✅; AQ2 ch. 3–4 ✅ (ch. 2 Avital). Open and outside Noa's sole scope: VQ2, VQ6 (WP5, Avital), VQ5 (WP6, joint), WP7.
 
 ## V2 work plan: proposed split between Noa and Avital
 Each person works from their own workstation and their own Git identity (`docs/collaboration.md`). The split is a **proposal**; the owners decide. Ownership doesn't restrict reviewing.
