@@ -86,7 +86,7 @@ def decision_matrix(spec):
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
     cb.set_label("DDI (0–1)", fontsize=7)
-    cb.ax.tick_params(labelsize=6.5)
+    cb.ax.tick_params(labelsize=7.0)
     illustrative_tag(fig, TAG)
     save(fig, OUTPUTS[0])
 
@@ -116,11 +116,11 @@ def scenarios(spec):
                 ax.bar(x, 0.10, width, fill=False, edgecolor=PALETTE["taupe"], linewidth=0.5, ls=":")
                 ax.text(x, 0.05, "×", ha="center", va="center", fontsize=7, color=PALETTE["ink"])
         ax.set_title(p, fontsize=7.5)
-        ax.set_xticks(range(len(names)), names, fontsize=6.5)
+        ax.set_xticks(range(len(names)), names, fontsize=7.0)
         ax.set_ylim(0, 1)
-        ax.tick_params(labelsize=6.5)
+        ax.tick_params(labelsize=7.0)
     axes[0].set_ylabel("DDI", fontsize=7.5)
-    fig.legend(handles=legend_handles(alts), loc="upper center", ncol=len(alts), fontsize=6.3, frameon=False,
+    fig.legend(handles=legend_handles(alts), loc="upper center", ncol=len(alts), fontsize=7.0, frameon=False,
                bbox_to_anchor=(0.5, 1.08))
     # Footnote generated from the data: name each exclusion that actually occurs, or say nothing.
     notes = []
@@ -130,7 +130,7 @@ def scenarios(spec):
             notes.append(f"{s}: {ALT_SHORT[a]} fails the {gate_text(spec, k, thresholds[k])} gate")
     if notes:
         place_below(fig, "× = excluded by a gate (not scored, not zero). " + "; ".join(notes) + ".",
-                    ha="center", fontsize=6.3, color=PALETTE["taupe"])
+                    ha="center", fontsize=7.0, color=PALETTE["taupe"])
     illustrative_tag(fig, TAG)
     save(fig, OUTPUTS[1])
 
@@ -162,7 +162,7 @@ def tornado(spec):
         ax.barh(i, hi, color=PALETTE["champagne"], height=0.55)
     ax.axvline(0, color=PALETTE["ink"], lw=0.7)
     ax.axvline(-base, color=PALETTE["ink"], lw=0.7, ls=":")
-    ax.text(-base, -0.75, "ranking flips here ", fontsize=6.5, color=PALETTE["ink"], va="center",
+    ax.text(-base, -0.75, "ranking flips here ", fontsize=7.0, color=PALETTE["ink"], va="center",
             ha="right" if base > 0 else "left")
     ax.set_ylim(-1.1, len(order) - 0.4)
     ax.set_yticks(range(len(order)), labels, fontsize=7)
@@ -173,7 +173,7 @@ def tornado(spec):
     else:
         title = f"{p}: weight of each criterion −{pts} (grey) / +{pts} (gold) points"
     ax.set_title(title, fontsize=7.5)
-    ax.tick_params(labelsize=6.5)
+    ax.tick_params(labelsize=7.0)
     illustrative_tag(fig, TAG)
     save(fig, OUTPUTS[2])
 
@@ -192,19 +192,19 @@ def robustness(spec):
             ax.barh(i, share, left=left, height=0.6, **bar_style(a))
             if share >= 0.04:
                 ax.text(left + share / 2, i, f"{share:.0%}", ha="center", va="center",
-                        fontsize=6.3 if share >= 0.08 else 5.6, color=ALT_TEXT.get(a, PALETTE["ink"]))
+                        fontsize=7.0 if share >= 0.08 else 6.2, color=ALT_TEXT.get(a, PALETTE["ink"]))
             left += share
         ax.text(1.02, i, "  ".join(f"{GROUP_SHORT.get(g, g)} {pooled[g]:.0%}" for g in groups),
-                ha="left", va="center", fontsize=6.3, color=PALETTE["ink"], clip_on=False)
-    ax.text(1.02, len(profiles) - 0.45, "Pooled first rank", ha="left", va="center", fontsize=6.3,
+                ha="left", va="center", fontsize=7.0, color=PALETTE["ink"], clip_on=False)
+    ax.text(1.02, len(profiles) - 0.45, "Pooled first rank", ha="left", va="center", fontsize=7.0,
             color=PALETTE["taupe"], style="italic", clip_on=False)
     ax.set_yticks(range(len(profiles)), profiles, fontsize=7)
     ax.set_xlim(0, 1)
     ax.set_xlabel(f"Share of {dn.ACC_N:,} weight samples (Dirichlet around the profile) in which the alternative "
-                  "ranks first", fontsize=6.8)
-    ax.legend(handles=legend_handles(alts), loc="upper center", ncol=len(alts), fontsize=6.3, frameon=False,
+                  "ranks first", fontsize=7.2)
+    ax.legend(handles=legend_handles(alts), loc="upper center", ncol=len(alts), fontsize=7.0, frameon=False,
               bbox_to_anchor=(0.5, 1.15))
-    ax.tick_params(labelsize=6.5)
+    ax.tick_params(labelsize=7.0)
     illustrative_tag(fig, TAG)
     save(fig, OUTPUTS[3])
 

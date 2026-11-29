@@ -45,7 +45,7 @@ def main():
     ax.tick_params(axis="x", labelsize=7.2)
     fig.tight_layout()
     place_below(fig, "Source: Kimberley Process, Annual Global Summary 2024. Shares of the printed total "
-                f"({TOTAL_CT / 1e6:.1f} Mct).", fontsize=6.3, color=PALETTE["taupe"])
+                f"({TOTAL_CT / 1e6:.1f} Mct).", fontsize=7.0, color=PALETTE["taupe"])
     fig.savefig(ROOT / "graphs" / OUTPUTS[0], bbox_inches="tight")
 
 

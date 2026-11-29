@@ -16,7 +16,7 @@ from matplotlib.patches import Ellipse, FancyBboxPatch, Polygon, Rectangle  # no
 OUTPUTS = ["growth-methods.pdf"]
 ROOT = Path(__file__).resolve().parents[2]
 P = PALETTE
-FS = 6.4
+FS = 6.9
 
 
 def arrow(ax, xy, xytext, color=None, lw=0.8):
@@ -29,7 +29,7 @@ def label(ax, x, y, text, ha="left", color=None, **kw):
 
 
 def hpht(ax):
-    ax.set_title("HPHT: diamond-stable conditions in a press", fontsize=7.6, color=P["champagnetext"])
+    ax.set_title("HPHT: diamond-stable conditions in a press", fontsize=8.0, color=P["champagnetext"])
     arrow(ax, (1.5, 3.0), (1.5, 3.5), color=P["ink"], lw=1.4)
     arrow(ax, (1.5, 0.6), (1.5, 0.1), color=P["ink"], lw=1.4)
     label(ax, 1.5, 3.72, "high pressure applied by the press", ha="center", color=P["taupe"])
@@ -50,7 +50,7 @@ def hpht(ax):
 
 
 def cvd(ax):
-    ax.set_title("CVD: growth from a gas below 1 atm", fontsize=7.6, color=P["champagnetext"])
+    ax.set_title("CVD: growth from a gas below 1 atm", fontsize=8.0, color=P["champagnetext"])
     ax.add_patch(FancyBboxPatch((0.3, 0.55), 2.6, 2.75, boxstyle="round,pad=0.02,rounding_size=0.1",
                                 facecolor=P["ivory"], edgecolor=P["taupe"], lw=0.9))
     label(ax, 2.8, 3.1, "vacuum chamber", ha="right", color=P["taupe"])

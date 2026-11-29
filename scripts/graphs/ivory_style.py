@@ -59,7 +59,7 @@ def place_below(fig, text, ha="right", pad_in=0.06, **style):
     return fig.text(x, (bbox.y0 - pad_in) / h, text, ha=ha, va="top", **style)
 
 
-def illustrative_tag(fig, text, pad_in=0.06, fontsize=6.3):
+def illustrative_tag(fig, text, pad_in=0.06, fontsize=6.8):
     """Status tag (e.g. "Illustrative inputs - not market data") right-aligned below all content.
 
     Call it LAST, after every axes, legend, colorbar and footnote is in place (RT-12, M5).

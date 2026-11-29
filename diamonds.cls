@@ -12,8 +12,8 @@
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
 \def\DiamondsClassDate{2026/11/29}
-\def\DiamondsClassVersion{0.6.0}
-\ProvidesClass{diamonds}[2026/11/29 v0.6.0 Ivory Elegance report class]
+\def\DiamondsClassVersion{0.6.1}
+\ProvidesClass{diamonds}[2026/11/29 v0.6.1 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
@@ -130,7 +130,7 @@
   {\normalfont\sffamily\color{ink}}
   {\color{champagnetext}\large\scshape Chapter \thechapter}
   {6pt}
-  {\Huge\rmfamily}
+  {\Huge\rmfamily\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}% v0.6.1: break titles between words
   [\vspace{4pt}{\color{champagne}\titlerule[0.6pt]}]
 \titlespacing*{\chapter}{0pt}{0pt}{18pt}
 \titleformat{\section}
