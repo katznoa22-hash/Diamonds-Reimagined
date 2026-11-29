@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | resolved in the working tree; history decision pending (A25) |
+| Status | **closed: accepted risk** (owners' decision 2026-11-29, prompt 16; A25 closed, D94) |
 | Severity | high |
 | Detected by | red-team (V3 review, RT3-02) |
 | Detected at | 2026-11-29 |
@@ -34,6 +34,7 @@ Red Team RT3-02: "The search pattern itself contains two local usernames and an 
 ## Resolution
 - The pattern is redacted in the working tree (V3 commit).
 - **Not done:** removing it from Git history would require rewriting published history, which the project rules forbid without an owner decision. Queued as **A25** for the affected owners.
+- **Owners' decision (2026-11-29, prompt 16):** "We accept the existing Git history and the visibility of our personal email addresses and historical Windows usernames." The history is kept complete with both contributors' attribution; no rewrite, no force-push, no visibility change. The pattern stays in snapshots `2487d61` to `ea10773` of the audit document; it is absent from the current tree since `cb435ff`. The related commit-metadata exposure (personal email addresses on all commits) is accepted under A16 (D95).
 
 ## Prevention
 - [ ] Test added in `tests/`: not applicable (fragments cannot be matched reliably); the related home-path gap is staged in `proposals/v3/check_repo-home-path.md` (A27)

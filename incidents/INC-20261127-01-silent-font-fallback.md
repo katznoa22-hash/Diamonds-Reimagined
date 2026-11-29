@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | resolved (fix in the working tree; not yet committed) |
+| Status | resolved (fix committed in `2538a08`, class v0.3; status line updated 2026-11-29. Originally: fix in the working tree; not yet committed) |
 | Severity | medium (the deliverable used the wrong typefaces while the docs said otherwise; no data loss, nothing published) |
 | Detected by | detector (finding F4, prompt 04) |
 | Detected at | 2026-11-27, between 12:24:34 (Detector build start) and 12:28:18 (first Fixer command). Exact time unknown. |

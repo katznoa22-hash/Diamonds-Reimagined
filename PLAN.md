@@ -68,8 +68,9 @@ Each person works from their own workstation and their own Git identity (`docs/c
 | Item | Status |
 |---|---|
 | Red Team review at `ea10773` | ✅ verdict "ready with fixes"; RT3-01 to RT3-14 (`docs/agent-runs/2026-11-29-v3-red-team.md`) |
-| High findings → incidents | ✅ INC-20261129-01 (personal identifiers; history decision A25), INC-20261129-02 (tornado text; resolved) |
-| Corrections (reproducibility rule) | ✅ RT3-01 generator macros; RT3-04/05/07/08/09/10/11/12/13 text; RT3-06 non-GIA source; RT3-03 proposal (A27); RT3-14 partly (superseded chapter files and FTC years left) |
+| High findings → incidents | ✅ INC-20261129-01 (personal identifiers; **closed as accepted risk**, A25, D94), INC-20261129-02 (tornado text; resolved). Every incident is resolved or accepted, so the V3 gate is formally complete |
+| Corrections (reproducibility rule) | ✅ RT3-01 generator macros; RT3-04/05/07/08/09/10/11/12/13 text; RT3-06 non-GIA source; RT3-03 applied (A27, D92); RT3-14 partly (stubs removed, A17; FTC year fields left) |
+| Privacy and reproducibility decisions | ✅ A16 closed (email configuration retained, D95); A12 clean-clone build verified at `73a80e6` (R13/RP1, D96) |
 | EV1 `\needsource` ≤ 5 | ✅ 77 → 0 (unverifiable claims stated as labelled assumptions A1–A8 or as the authors' framework, D90) |
 | EV3 verified cited sources ≥ 25 | ✅ 25 (10 added in V3; 3 at abstract level; YouGov qualitative only, EV6); A26 via open-access alternatives (D91); A24 USGS still blocked (HTTP 403) |
 | Build / QA | ✅ LuaLaTeX, 35 arabic / 39 total pages (VQ5; 40-page target); `qa-super` 0 FAIL; IEEE smoke test built; tests OK |

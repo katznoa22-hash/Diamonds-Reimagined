@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | resolved (fix in the working tree; not yet committed) |
+| Status | resolved (fix committed in `2538a08`, class v0.3; status line updated 2026-11-29. Originally: fix in the working tree; not yet committed) |
 | Severity | medium (build broken; caught by the orchestrator's rebuild before any commit or push) |
 | Detected by | orchestrator rebuild (step 3 of the delegation chain) |
 | Detected at | 2026-11-27, build started 12:30:38 (time of failure within the run: unknown) |

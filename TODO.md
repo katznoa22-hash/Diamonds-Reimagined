@@ -12,7 +12,7 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 
 ## Open, needs a human
 - [ ] **A15:** let the Fixer build (`pwsh` allow rule). Until then the orchestrator rebuilds after each Fixer change.
-- [ ] **A12:** clean-clone reproducibility (if it wasn't permitted in prompt 05; see the evidence file)
+- [x] A12: clean-clone reproducibility verified at `73a80e6` (2026-11-29, D96)
 - [ ] **A2 / A3:** one shared private repository for Noa and Avital → `.claude/approved-remote.json`; add Avital
 - [ ] Avital's workstation: follow `docs/workstation-setup.md`
 - [ ] Optional: A5, A6, A8, A9, A10, A13
@@ -51,7 +51,7 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [ ] V1 QA residues: ch6:60 C4 grade wording; 3 older unmarked claims (ch3:159-160, ch3:324, ch4:156-158); H2/H6 references; a1 figure label spacing; Table 6.1 float placement
 ## V3 (Avital, 2026-11-29; see PLAN "V3 status")
 - [x] Red Team review (RT3-01…14) and fixes; incidents INC-20261129-01/02
-- [ ] **A25:** owners decide on history rewrite for the redacted identifiers
+- [x] A25 closed as an accepted privacy risk; A16 closed, email configuration retained (2026-11-29, D94–D95)
 - [x] A26 via open-access alternatives (D91)
 - [x] A27 applied (D92)
 - [x] EV1 0 markers; EV3 25 verified cited sources (V3)
