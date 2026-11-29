@@ -55,7 +55,8 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [x] A26 via open-access alternatives (D91)
 - [x] A27 applied (D92)
 - [x] EV1 0 markers; EV3 25 verified cited sources (V3)
-- [ ] A17 (approved): a human removes the two superseded stubs; FTC entries' year fields
+- [x] A17: superseded stubs removed by Avital (2026-11-29)
+- [ ] FTC entries' year fields
 - [ ] V4: verify or drop assumptions A1–A8 and the "not verified" table cells; USGS data (A24); gem-specific LCA; price series (H1–H6)
 - [ ] Nitrogen aggregation and SiV markers: Ashfold et al. 2020 (DOI 10.1021/acs.chemrev.9b00518) full text needed
 

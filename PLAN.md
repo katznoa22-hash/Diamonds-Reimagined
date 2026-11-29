@@ -73,7 +73,7 @@ Each person works from their own workstation and their own Git identity (`docs/c
 | EV1 `\needsource` ≤ 5 | ✅ 77 → 0 (unverifiable claims stated as labelled assumptions A1–A8 or as the authors' framework, D90) |
 | EV3 verified cited sources ≥ 25 | ✅ 25 (10 added in V3; 3 at abstract level; YouGov qualitative only, EV6); A26 via open-access alternatives (D91); A24 USGS still blocked (HTTP 403) |
 | Build / QA | ✅ LuaLaTeX, 35 arabic / 39 total pages (VQ5; 40-page target); `qa-super` 0 FAIL; IEEE smoke test built; tests OK |
-| A27 / A17 | ✅ A27 applied (D92); A17 approved, stub removal left to a human (guard blocks deletions) |
+| A27 / A17 | ✅ A27 applied (D92); A17 done: stubs removed by Avital |
 
 ## V4: Final professional report and submission
 - Final typesetting pass (`qa-typeset`: no overfull boxes, no undefined references, ≥ 25 pages).
