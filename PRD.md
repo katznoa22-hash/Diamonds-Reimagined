@@ -27,7 +27,7 @@ Readers: course lecturer and examiners. Modelled decision-makers: consumers (eng
 | R7 | PRD, PLAN, TODO, README | ✅ | ✅ |
 | R8–R11 | Multi-agent collaboration, Detector/Fixer, Red Team, incidents | ✅ in use (`docs/agent-runs/`, `incidents/`) | ✅ six incidents, all resolved or accepted; Red Team at every gate |
 | R12 | Numbered prompts, Skill files | ✅ prompts 01–07, 8 QA skills | ✅ prompts 01–17, 8 QA skills |
-| R13 | Reproducible compilation | ⚠️ inputs tracked (qa-infra); clean-clone check pending (A12) | ✅ clean clone verified at `73a80e6` (D96); V4 re-run: see PLAN |
+| R13 | Reproducible compilation | ⚠️ inputs tracked (qa-infra); clean-clone check pending (A12) | ✅ clean clone verified at `73a80e6` (D96) and at the V4 commit `a59d9da` |
 
 ## 4. Report architecture (committee-adapted)
 
