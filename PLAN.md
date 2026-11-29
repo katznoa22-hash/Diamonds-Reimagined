@@ -64,6 +64,16 @@ Each person works from their own workstation and their own Git identity (`docs/c
 - Corrections follow the **reproducibility rule**: fix the responsible Skill or CLS, regenerate, then run regression tests.
 - **Gate:** Red Team verdict `ready` or `ready with fixes`, and every incident is resolved or accepted.
 
+### V3 status (2026-11-29, Avital, prompt 14): **in progress**
+| Item | Status |
+|---|---|
+| Red Team review at `ea10773` | ✅ verdict "ready with fixes"; RT3-01 to RT3-14 (`docs/agent-runs/2026-11-29-v3-red-team.md`) |
+| High findings → incidents | ✅ INC-20261129-01 (personal identifiers; history decision A25), INC-20261129-02 (tornado text; resolved) |
+| Corrections (reproducibility rule) | ✅ RT3-01 generator macros; RT3-04/05/07/08/09/10/11/12/13 text; RT3-06 non-GIA source; RT3-03 proposal (A27); RT3-14 partly (superseded chapter files and FTC years left) |
+| EV1 `\needsource` ≤ 5 | ⚠️ 77 → 64 |
+| EV3 verified cited sources ≥ 25 | ⚠️ 15 → 17 (`may2000thinfilms`, `aires2018rankreversal`); methods sources need library access (A26); price/cost series (A24) |
+| Build / QA | ✅ LuaLaTeX, `qa-super` 0 FAIL; tests OK |
+
 ## V4: Final professional report and submission
 - Final typesetting pass (`qa-typeset`: no overfull boxes, no undefined references, ≥ 25 pages).
 - No `\todo{}` left (`FINAL=1` test).

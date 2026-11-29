@@ -49,4 +49,13 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 - [x] V1 QA residues: ch6 C4 grade wording aligned with ch4 levels; H2 now referenced (2026-11-29)
 - [x] Overfull lines: 0 in the V2 build (2026-11-29)
 - [ ] V1 QA residues: ch6:60 C4 grade wording; 3 older unmarked claims (ch3:159-160, ch3:324, ch4:156-158); H2/H6 references; a1 figure label spacing; Table 6.1 float placement
+## V3 (Avital, 2026-11-29; see PLAN "V3 status")
+- [x] Red Team review (RT3-01…14) and fixes; incidents INC-20261129-01/02
+- [ ] **A25:** owners decide on history rewrite for the redacted identifiers
+- [ ] **A26:** human verification of paywalled methods sources (ch. 6–7 markers)
+- [ ] **A27:** apply `proposals/v3/check_repo-home-path.md`
+- [ ] EV1: 64 → ≤ 5 `\needsource`; EV3: 17 → ≥ 25 verified sources (ch. 3–4 need price, cost, LCA, mining sources; A24)
+- [ ] RT3-14 leftovers: remove superseded `chapters/04-decision-making.tex` and `05-conclusion.tex` (owner OK needed: deletes tracked files); FTC entries' year fields
+- [ ] Nitrogen aggregation and SiV markers: Ashfold et al. 2020 (DOI 10.1021/acs.chemrev.9b00518) full text needed
+
 - [ ] Move the "V2 plan" and "Critical Review Agenda" sections out of the chapters into PLAN and the search plan once resolved (Detector M7)

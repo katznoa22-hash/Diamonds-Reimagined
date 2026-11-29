@@ -47,6 +47,24 @@
 | ID techniques: FTIR, PL, DiamondView, strain | S2, S3, S4 | "a combination of features in Fourier-transform infrared absorption (FTIR)" / "spectral features recorded mainly using photoluminescence (PL) spectroscopy" / "the DiamondView fluorescence imaging instrument has been an important diamond identification tool" / "weak, low-order, banded anomalous birefringence" |
 | Screening limits | S4 | "there is no cost-effective or rapid screening tool that can definitively identify all laboratory-grown diamonds" / "some screening devices may not be able to refer simulants, incorrectly passing them as natural" / "Users must understand a screening instrument's scope and limitations" |
 
+## V3 addition (2026-11-29): independent source S6
+
+| ID | Key | Citation (verified fields) | Read |
+|---|---|---|---|
+| S6 | `may2000thinfilms` | P. W. May, "Diamond thin films: a 21st-century material," *Phil. Trans. R. Soc. Lond. A* 358(1766), pp. 473–495, 2000, DOI 10.1098/rsta.2000.0542 (metadata: Crossref) | Author's copy (University of Bristol), pp. 473–476, read by the orchestrator |
+
+Not published by GIA; University of Bristol author. Quotes:
+
+| Claim in ch. 2 | Quote (page) |
+|---|---|
+| Composed solely of carbon; tetrahedral network | "diamond is composed solely of carbon" (p. 473); "a tetrahedrally bonded carbon network results" (p. 474) |
+| Metastability | "at room temperature and pressure, graphite is the thermodynamically stable allotrope of carbon" (pp. 473–474); "diamond is said to be metastable, that is, kinetically stable but not thermodynamically stable" (p. 474) |
+| Properties | "diamond is the hardest known material, has the highest thermal conductivity at room temperature, is transparent over a very wide wavelength range" (p. 473) |
+| HPHT principle | "conditions are needed where diamond is the more stable phase" … "graphite is compressed in a hydraulic press … in the presence of a suitable metal catalyst" (p. 474) |
+| Atomic hydrogen in CVD | "atomic hydrogen during the deposition process would lead to preferential etching of the graphite, rather than diamond" (p. 475); "the precursor gas (usually CH4) is diluted in excess of hydrogen" (p. 475) |
+
+Checked but not usable this session: Ashfold et al., "Nitrogen in Diamond," *Chem. Rev.* 120(12):5745–5794, 2020, DOI 10.1021/acs.chemrev.9b00518 (Crossref metadata only; full text blocked or over the fetch size limit), so nitrogen aggregation and the SiV defect stay marked.
+
 ## Candidates for the next session (not verified)
 
 - FTC Guides, 16 CFR §23.12: use the Federal Register 2018 notice (govinfo) or a human-opened eCFR page.

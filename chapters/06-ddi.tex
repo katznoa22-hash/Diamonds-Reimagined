@@ -104,8 +104,9 @@ which folds the level and the uncertainty of resale value into one number.
 \label{sec:ddi-weighted-sum}
 
 Min--max normalization over the alternative set is \emph{set-dependent}: adding
-an alternative moves the anchors and can reverse the order of two others\needsource{a
-methodological source on rank reversal under set-dependent normalization}. The
+an alternative moves the anchors and can reverse the order of two others. Such
+rank reversal after the addition or removal of an alternative is a documented
+problem of multi-criteria methods~\cite{aires2018rankreversal}. The
 DDI therefore uses \emph{target-based} normalization with a worst-acceptable
 level $L_k$ and an ideal level $U_k$ fixed by the decision-maker. For a benefit
 and a cost criterion respectively,
@@ -192,7 +193,10 @@ probabilities, because no defensible probabilities are available.
 laboratory-grown price would make a stone cheaper today and riskier to hold.
 Three rules prevent double counting: $C_1$ uses only the price at the decision
 date; $C_6$ is the ratio $R^{-}/P$, so the price level cancels; and each
-scenario effect enters through one channel. A net-cost variant combining $C_1$
+scenario states which criteria it changes. Two scenarios change two criteria,
+each through a distinct consequence: $S_1$ lowers today's price ($C_1$) and the
+expected resale ratio ($C_6$), and $S_4$ changes price ($C_1$) and what the
+fixed budget buys ($C_2$). A net-cost variant combining $C_1$
 and $C_6$ is planned as a structural check for the investment-motivated profile.
 
 \paragraph{Resolved open questions (OQ1--OQ3).} The committee left three design
@@ -213,7 +217,9 @@ be non-overlapping and the evidence available:
   enters through one channel: documentation of identity, origin, custody, and
   social conditions belongs to $C_3$; footprint data and the grade of evidence
   behind them belong to $C_4$. A single audit that covers both is split by
-  content, so the same statement is never credited twice.
+  content, so the same statement is never credited twice. Distinct statements
+  from one verification programme still raise both criteria, so $C_3$ and $C_4$
+  can be correlated in practice (see the illustrative results).
 \end{enumerate}
 These are reversible design choices and are recorded in the decision log.
 
@@ -272,6 +278,8 @@ $a$ at rank $r$ is
 following stochastic multicriteria acceptability analysis\needsource{a
 methodological source on stochastic multicriteria acceptability analysis}, with
 $\kappa = 50$, \ddiAccSamples{} samples, a fixed seed, and ties shared equally.
+The concentration $\kappa$ is not varied, so the acceptability shares below are
+conditional on it.
 
 \subsection{Results on the Illustrative Inputs}
 \label{sec:ddi-results}
@@ -294,8 +302,12 @@ against \ddiSustainAThree{} and \ddiRetailAThree{}). These leads follow from the
 input design: $a_2$ has the top $C_3$ level and the highest $C_5$ and $C_6$
 values, $a_5$ the top $C_3$ level and evidence grade, and both carry the same
 relative traceability price premium over their category
-(\filepath{data/scenarios/README.md}). $a_3$ (HPHT) and $a_4$ (CVD) tie exactly
-because their illustrative inputs are identical.
+(\filepath{data/scenarios/README.md}). Because every alternative has the same
+illustrative footprint score, $C_4$ differs here only through the evidence
+grade, so $a_5$'s verified status counts in both $C_3$ and $C_4$; its lead is
+therefore partly built into the inputs and should not be read as a finding.
+$a_3$ (HPHT) and $a_4$ (CVD) tie exactly because their illustrative inputs are
+identical.
 
 \ivoryfigure[0.88\linewidth]{ddi-scenarios}{Illustrative DDI across scenarios $S_0$--$S_6$ for three profiles (illustrative inputs and hypothetical stress cases, not forecasts). A cross marks an alternative excluded by a gate: it is not scored, which is different from a score of zero.}{fig:ddi-scenarios}
 
@@ -312,9 +324,11 @@ narrowly in $S_5$.
 
 \paragraph{Sensitivity and robustness.} For the gift buyer (\cref{fig:ddi-tornado})
 the base gap between \ddiGiftGapLeader{} and \ddiGiftGapRival{} is \ddiGiftGap.
-The $C_1$ weight has the largest effect (\ddiTornadoCOneDown{} at
-\ddiTornadoCOneLowWeight, \ddiTornadoCOneUp{} at \ddiTornadoCOneHighWeight), and
-no 10-point change closes the gap. The break-even weight is $t_1^{\ast} \approx
+The largest swings come from the \ddiTornadoTop{} weight
+(maximum change in the gap \ddiTornadoTopSwing) and the \ddiTornadoSecond{}
+weight (\ddiTornadoSecondSwing); the $C_1$ weight moves the gap by
+\ddiTornadoCOneDown{} at \ddiTornadoCOneLowWeight{} and \ddiTornadoCOneUp{} at
+\ddiTornadoCOneHighWeight, and no 10-point change closes the gap. The break-even weight is $t_1^{\ast} \approx
 \ddiGiftBreakEvenCOne$; it depends on the $C_1$ anchors as well as the
 illustrative prices. In \cref{fig:ddi-robustness}, $a_2$ ranks first in
 \ddiAccSymbolicATwo{}, \ddiAccInvestATwo{}, and \ddiAccJewellerATwo{} of the

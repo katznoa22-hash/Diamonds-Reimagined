@@ -30,7 +30,15 @@ The leads below come from the assistant's **memory** only. Authors, titles, venu
 
 ## Per-source records
 
-None. Add one block per source here only after it has been verified, using the fields from protocol §4: key, full citation, DOI/URL, access date, claim confirmed, location (page, section, or equation), verbatim quote of at most 25 words, tier, COI, verified by, and agent-run record.
+### `aires2018rankreversal` (verified 2026-11-29, V3)
+- **Citation:** R. F. de F. Aires, L. Ferreira, "The Rank Reversal Problem in Multi-Criteria Decision Making: A Literature Review," *Pesquisa Operacional* 38(2):331–362, 2018, DOI 10.1590/0101-7438.2018.038.02.0331 (metadata: Crossref; open access on SciELO).
+- **Claims confirmed (SciELO HTML, ~39 % read verbatim by the web-fetch agent):** "RR refers to a change in the ordering among alternatives previously defined, after the addition or removal of an alternative" (§1); normalization is "the fundamental mathematical reason for the occurrence of rank reversal in the relative measurement mode" (§4.1; AHP-specific).
+- **Tier:** 1–2 (peer-reviewed review). **COI:** none known.
+
+### Checked 2026-11-29, NOT verified (metadata only, from Crossref)
+Saaty 1990 (EJOR 48(1):9–26, DOI 10.1016/0377-2217(90)90057-I); Belton & Gear 1983 (Omega 11(3):228–230, DOI 10.1016/0305-0483(83)90047-6); Lahdelma, Hokkanen & Salminen 1998 (EJOR 106(1):137–143, DOI 10.1016/S0377-2217(97)00163-X); Edwards & Barron 1994 (OBHDP 60(3):306–325, DOI 10.1006/obhd.1994.1087); Fischer 1995 (OBHDP 62(3):252–266, DOI 10.1006/obhd.1995.1048); Keeney & Raiffa (CUP 1993, DOI 10.1017/CBO9781139174084); Belton & Stewart (Springer 2002, DOI 10.1007/978-1-4615-1495-4). Publisher pages returned redirect stubs or login walls, so no claim could be confirmed; a human with library access can verify them (A26).
+
+Add one block per source here only after it has been verified, using the fields from protocol §4: key, full citation, DOI/URL, access date, claim confirmed, location (page, section, or equation), verbatim quote of at most 25 words, tier, COI, verified by, and agent-run record.
 
 ## Rejected sources
 

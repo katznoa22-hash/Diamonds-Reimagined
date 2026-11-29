@@ -21,7 +21,7 @@
 | AWS key | `"AKIA[0-9A-Z]{16}"` | none |
 | Private key header | `"PRIVATE KEY-----"` | `f7f1e6f`: **false positive**. It's the detection regex in `tests/test_structure.py:30` (and `scripts/check_repo.py:23`), not a key. |
 | Email addresses in content | `"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}"` | none |
-| Local username / home path | `"noak1\|katznoa22@\|@gmail\.com\|avitaladler"` | none |
+| Local username / home path | (pattern redacted 2026-11-29: it combined local usernames and email fragments that reconstruct personal addresses; see INC-20261129-01) | none |
 | Deleted files (content that could hide in history) | `git log --all --diff-filter=D --name-only` | none: every file ever added still exists, so the current-tree scan covers its last version, and the `-G` searches cover the earlier ones |
 
 Not run: a generic `X:\Users\…` regex; the command was denied by the permission mode because of its backslashes. The username search above covers the only home path ever used in this project, so the gap is small.

@@ -14,6 +14,8 @@
 %   \ddiGiftBreakEvenCOne       break-even C1 weight for that pair (2 decimals, or "none")
 %   \ddiTornadoCOneDown/Up      change in the gap when w1 is lowered/raised (signed, 3 decimals);
 %                               ...Abs the magnitude; ...LowWeight/HighWeight the w1 values actually used
+%   \ddiTornadoTop/Second       criteria with the largest/second-largest absolute swing in the tornado;
+%                               ...Swing that swing (4 decimals, so near-ties stay visible)
 %   \ddiAccSamples              number of Dirichlet weight samples
 %   \ddiAcc<Profile><Alt>       first-rank acceptability in S0 (percent)
 %   \ddiAcc<Profile><Group>     pooled first-rank acceptability per category (percent)
@@ -72,6 +74,10 @@
 \newcommand{\ddiTornadoCOneUpAbs}{0.092}
 \newcommand{\ddiTornadoCOneLowWeight}{0.25}
 \newcommand{\ddiTornadoCOneHighWeight}{0.45}
+\newcommand{\ddiTornadoTop}{$C_{6}$}
+\newcommand{\ddiTornadoTopSwing}{0.0920}
+\newcommand{\ddiTornadoSecond}{$C_{1}$}
+\newcommand{\ddiTornadoSecondSwing}{0.0915}
 \newcommand{\ddiAccSamples}{4,000}
 \newcommand{\ddiAccGiftAOne}{0\%}
 \newcommand{\ddiAccGiftATwo}{1\%}

@@ -14,7 +14,7 @@ The V1 design was developed with an \emph{AI expert committee} of specialist age
 \section{Internal Consistency Checks}
 \label{sec:val-internal}
 
-The implementation in \filepath{scripts/ddi/ddi_model.py} is to be covered by automated tests, each stated so that a single failing case disproves it:
+The implementation in \filepath{scripts/ddi/ddi_model.py} is covered by automated tests in \filepath{tests/test_ddi.py}, each stated so that a single failing case disproves it; at present the monotonicity check of item~3 is tested for $C_4$ only:
 \begin{enumerate}
   \item \textbf{Range:} every score $v_k(a)$ and every DDI value lies in $[0,1]$.
   \item \textbf{Weight validity:} every weight vector, including the rescaled and sampled vectors of Section~\ref{sec:ddi-v2-sensitivity}, is non-negative and sums to one.
