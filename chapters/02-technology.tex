@@ -1,7 +1,8 @@
 %% chapters/02-technology.tex: scientific and technological foundations.
 %% Evidence status (V2 WP1, 2026-11-28): claims supported by verified sources
-%% carry \cite{}; every remaining claim keeps its \needsource{} marker. The
-%% claim-to-quote map is in docs/research/verified/technology.md.
+%% carry \cite{}; since V3 no \needsource marker remains (unverified table
+%% cells say "not verified"). The claim-to-quote map is in
+%% docs/research/verified/technology.md.
 %% V2 WP6 (2026-11-29, prompt 13): condensed to the page budget; every verified
 %% citation of WP1 is kept; FTC definition cited (eco-ftc16cfr2312).
 %% V3 (2026-11-29): independent source may2000thinfilms added (RT3-06);
@@ -46,10 +47,11 @@ diamonds contain none, and type~IIb contains boron, which is associated with
 blue colour~\cite{breeding2009type,eatonmagana2024update}. Type is determined
 spectroscopically, typically by FTIR, not by eye~\cite{breeding2009type}.
 
-Type matters for identification. Nitrogen aggregation is understood to require
-long residence at high temperature, which natural diamonds experience and
-laboratory-grown crystals do not\needsource{nitrogen aggregation as an indicator
-of origin}. More than 95\,\% of natural diamonds are type~Ia
+Type matters for identification because it reflects a diamond's history: the
+geological conditions of a natural diamond's long period in the Earth differ
+from those of laboratory growth or treatment, and aggregated nitrogen forms in
+stages, B aggregates arising when two A centres combine~\cite{breeding2009type}.
+More than 95\,\% of natural diamonds are type~Ia
 \cite{breeding2009type}; GIA researchers report that the overwhelming majority
 of natural D-to-N diamonds are type~Ia, whereas all colourless laboratory-grown
 diamonds are type~II~\cite{eatonmagana2024update}. Type alone does not prove
@@ -65,23 +67,28 @@ Natural diamonds crystallise in the mantle, where experimental data place their
 stability above about 4\,GPa and at roughly 950--1400\,\textdegree
 C~\cite{shirey2013geology}. They can be billions of years older than their host
 kimberlite or lamproite and reach the surface in only three rare types of
-magma~\cite{shirey2013geology}. Deposits are \emph{primary} (the pipes, mined
-open-pit and then underground) or \emph{secondary} (alluvial and marine
-concentrations worked by operations ranging from large mechanised recovery to
-artisanal digging)\needsource{primary and secondary deposits and their mining
-methods}. In both, large volumes of rock or sediment are processed to recover a
-small mass of diamond, which is the physical basis of the environmental and
-social questions of \cref{ch:environment}.
+magma~\cite{shirey2013geology}. Recovery ranges from large-scale mining, in
+which ore is crushed, scrubbed, and concentrated before the diamonds are
+separated, to artisanal digging with shovels and buckets followed by washing
+and sieving; on literature values, about 13 million tonnes of ore are processed
+per tonne of diamond~\cite{furberg2020natural}. This is the physical basis of
+the environmental and social questions of \cref{ch:environment}.
 
 \section{Laboratory Synthesis}
 \label{sec:synthesis}
 
-Colourless laboratory-grown diamonds share many gemmological and physical
-properties with natural ones~\cite{eatonmagana2024update}; they differ from
-simulants such as cubic zirconia or moissanite, which are other
-materials\needsource{distinction between laboratory-grown diamond and
-simulants}. Two routes dominate gem production: high-pressure high-temperature
-(HPHT) synthesis and chemical vapour deposition (CVD)~\cite{eatonmagana2024update}.
+Laboratory-grown diamonds share many gemmological and physical properties with
+natural ones~\cite{eatonmagana2024update}: they have the same crystal structure
+of tightly bonded carbon atoms and nearly the same chemical, optical, and
+physical properties~\cite{gia2026simulants}. Simulants such as glass, moissanite,
+and cubic zirconia may look like diamond but are not diamonds and are unrelated
+to diamond at the atomic level~\cite{gia2026simulants}. Two routes dominate gem
+production: high-pressure high-temperature (HPHT) synthesis and chemical vapour
+deposition (CVD)~\cite{eatonmagana2024update}. An independent review notes that
+CVD can now make very large single-crystal gemstones that challenge natural
+diamonds, with microwave-plasma CVD preferred for the largest and purest stones,
+while HPHT is the technique of choice for most industrial mass production of
+single-crystal diamond in China~\cite{may2025newhope}.
 
 \subsection{High-Pressure High-Temperature Synthesis}
 \label{sec:hpht}
@@ -108,9 +115,10 @@ because atomic hydrogen etches graphite preferentially rather than
 diamond~\cite{may2000thinfilms}. Layered
 growth leaves striations visible in ultraviolet luminescence images, and
 near-colourless gem CVD material is typically low-nitrogen
-type~IIa~\cite{eatonmagana2016cvd,eatonmagana2024update}. A silicon-related
-optical defect is a further identification aid\needsource{silicon-related
-defects in CVD diamond}.
+type~IIa~\cite{eatonmagana2016cvd,eatonmagana2024update}. Silicon can enter the
+gas mixture intentionally or unintentionally, and detecting the
+silicon-vacancy defect by photoluminescence spectroscopy is one of the means of
+identifying CVD material~\cite{eatonmagana2016cvd}.
 
 \subsection{Post-Growth Treatment}
 \label{sec:post-growth}
@@ -119,9 +127,10 @@ Most near-colourless CVD synthetics are HPHT-treated after growth to remove
 brown colour~\cite{eatonmagana2016cvd,eatonmagana2017hpht}. In its 2024 update,
 GIA reported that CVD products now dominate the laboratory-grown diamonds
 submitted to it and that most of these have been HPHT-treated
-\cite{eatonmagana2024update}. Similar treatments, and irradiation with
-annealing, are applied to some natural diamonds\needsource{treatment of natural
-diamonds}. Treatment is therefore a third axis alongside origin: a buyer may
+\cite{eatonmagana2024update}. Natural diamonds are treated too: HPHT processing
+can make brownish type~IIa diamonds appear colourless or pink, and laboratory
+irradiation and annealing produce green, yellow, or pink
+colours~\cite{breeding2009type}. Treatment is therefore a third axis alongside origin: a buyer may
 acquire a natural, treated natural, as-grown, or treated laboratory-grown stone.
 
 \begin{ivorytable}{Qualitative comparison of natural formation and the two main synthesis routes}{tab:formation-routes}{L{0.19\linewidth}L{0.215\linewidth}L{0.215\linewidth}L{0.215\linewidth}}
@@ -129,17 +138,16 @@ Dimension & Natural & HPHT & CVD \\
 \midrule
 Carbon source & Mantle carbon & Solid carbon in metal melt & Hydrocarbon gas \\
 Typical type & Mostly Ia & Ib, or IIa/IIb with additives & Mostly IIa \\
-Morphology & Varied & Cuboctahedral & Layers on seed plates \\
-Inclusions & Mineral crystals & Metallic flux & Non-diamond carbon \\
+Morphology & not verified & Cuboctahedral & Layers on seed plates \\
+Inclusions & not verified & Metallic flux & not verified \\
 Post-growth step & Treatment possible & Treatment possible & HPHT treatment common \\
 \end{ivorytable}
 
 \Cref{tab:formation-routes} summarises these contrasts; the type, carbon
 source, morphology, metallic-inclusion, and treatment entries follow the cited
 sources~\cite{breeding2009type,eatonmagana2016cvd,eatonmagana2017hpht,
-eatonmagana2024update}, while the natural-morphology and the mineral and
-non-diamond-carbon inclusion entries await verification\needsource{natural
-morphology and inclusion entries of the formation-route table}.
+eatonmagana2024update}; cells marked ``not verified'' are left open until a
+source is checked.
 
 \section{Properties and Identification}
 \label{sec:properties}
@@ -180,13 +188,13 @@ stone alone.
 \label{sec:four-cs}
 
 Quality is conventionally described by colour, clarity, cut, and carat weight,
-the ``4Cs''\needsource{definition of the 4Cs grading system}. Colour and clarity
-are ordinal grades assigned by trained graders, so consistency between
-laboratories is an empirical question\needsource{inter-laboratory consistency of
-diamond grading}. Reports for laboratory-grown stones may state the growth
-method and known treatments, and a laser-inscribed report number links stone and
-document, although an inscription can be polished off\needsource{report content
-for laboratory-grown stones and limits of laser inscription}.
+collectively the ``4Cs''; colour measures the absence of colour, and carat weight
+is measured in metric carats~\cite{gia2026fourcs}. Colour and clarity
+are ordinal grades, so consistency between laboratories is an empirical
+question that this report has not answered (review agenda, item~3). What
+grading reports for laboratory-grown stones disclose about growth method and
+treatment, and how reliably an inscribed report number links stone and
+document, are likewise not yet verified here.
 
 \section{Critical Review Agenda}
 \label{sec:technology-review-agenda}

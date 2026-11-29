@@ -1,65 +1,58 @@
 %% chapters/03-economics.tex: Market and Economic Analysis (V2, condensed)
 %% Evidence status (2026-11-29, V2 WP2): claims checked against verified sources
-%% (references/economics.bib) carry \cite{}; every other factual claim keeps
-%% \needsource{E-xx: ...}. The only market figures are verified KP statistics.
+%% (references/economics.bib) carry \cite{}. The only market figures are verified
+%% KP statistics.
+%% V3 (2026-11-29, D90): claims for which no verified source could be obtained
+%% are stated as labelled working assumptions (A1-A8, tab:economic-assumptions;
+%% register status "assumption") instead of \needsource markers. Nothing is
+%% asserted as fact without a citation.
 \chapter{Market and Economic Analysis}
 \label{ch:economics}
 
 This chapter examines how value is created, captured, and perceived along the
 supply chains of natural and laboratory-grown diamonds. It is organised around
 economic mechanisms and testable hypotheses, because the only verified market
-statistics so far are production and trade volumes (\cref{sec:method}). The analysis feeds
-four criteria of the Diamond Decision Index (DDI): purchase cost, audience
-acceptance, economic uncertainty and resale, and (jointly with
-Chapter~\ref{ch:environment}) environmental evidence. The hypotheses are
-listed in Table~\ref{tab:economic-hypotheses}.
+statistics so far are production and trade volumes (\cref{sec:method}). Where a
+mechanism rests on a premise that no verified source yet supports, the premise
+is stated as a labelled working assumption (A1--A8,
+\cref{tab:economic-assumptions}); assumptions frame the analysis but are not
+findings. The analysis feeds four criteria of the Diamond Decision Index (DDI):
+purchase cost, audience acceptance, economic uncertainty and resale, and
+(jointly with Chapter~\ref{ch:environment}) environmental evidence. The
+hypotheses are listed in Table~\ref{tab:economic-hypotheses}.
 
 \section{Value Chain and Market Structure}
 \label{sec:value-chain}
 
 Both categories pass through the same downstream stages (cutting and
 polishing, grading, wholesale, retail), but they differ in how the rough stone
-is obtained. Natural rough comes from mines that need exploration, long
-development lead times, and large fixed investments\needsource{E-06: typical
-exploration-to-production lead times and capital intensity of diamond mines}.
-Laboratory-grown rough comes from HPHT presses or CVD reactors
-(Chapter~\ref{ch:technology}), and capacity can be added in comparatively
-small, modular increments\needsource{E-06: modular, incremental expansion of
-laboratory-grown production capacity}. Cutting and polishing is labour- and
-skill-intensive. For natural rough, trade flows point to strong geographic
-concentration: India alone recorded imports of about 114~million carats in
-2024, roughly 40\,\% of the rough imports recorded under the Kimberley
-Process~\cite{eco-kp2024summary}. Whether laboratory-grown cutting is equally
-concentrated is not shown by these data\needsource{E-07.2: geographic
-concentration of cutting and polishing for laboratory-grown stones}. If its cost depends on the
-stone rather than on its origin, it becomes a larger share of total cost as
-rough becomes cheaper\needsource{E-06: cutting and polishing cost and its share
-of total cost for each category}. Retail is expected to be where branding,
-design, and service add the most value and where the gap between cost and
-price is widest\needsource{E-07: distribution of value added and margins along
-the diamond value chain}.
+is obtained. Natural rough comes from mines; laboratory-grown rough comes from
+HPHT presses or CVD reactors (Chapter~\ref{ch:technology}). The chapter assumes
+that mines need longer lead times and larger fixed investments, and that
+growing capacity can be added in smaller increments (A1). For natural rough,
+trade flows point to strong geographic concentration of cutting: India alone
+recorded imports of about 114~million carats in 2024, roughly 40\,\% of the
+rough imports recorded under the Kimberley Process~\cite{eco-kp2024summary}.
+These data do not show whether laboratory-grown cutting is equally concentrated.
+If cutting cost depends on the stone rather than on its origin, it becomes a
+larger share of total cost as rough becomes cheaper; the chapter assumes that
+retail is where the gap between cost and price is widest (A2).
 
-The upstream natural market has long been described as an oligopoly of a few
-large mining groups, with producing-country governments as shareholders or
-regulators\needsource{E-07.3: concentration of natural rough supply among
-leading producing firms and state participation}. Production is also
-concentrated by country: in 2024 the Russian Federation, Botswana, Angola, and
-Canada together accounted for about 77\,\% of the 107.9~million carats of
-natural rough recorded under the Kimberley Process, and Russia alone for about
-35\,\%~\cite{eco-kp2024summary} (\cref{fig:kp-production}).
+Production is concentrated by country: in 2024 the Russian Federation,
+Botswana, Angola, and Canada together accounted for about 77\,\% of the
+107.9~million carats of natural rough recorded under the Kimberley Process, and
+Russia alone for about 35\,\%~\cite{eco-kp2024summary}
+(\cref{fig:kp-production}). Concentration among \emph{firms}, and any supply
+management by them, is not shown by these data and is treated as an assumption
+to be tested (A3).
 
-\ivoryfigure[0.8\linewidth]{kp-production-2024}{Natural rough diamond production by country in 2024, in million carats and as a share of the recorded world total. Data: Kimberley Process~\cite{eco-kp2024summary}; code-generated from the published table. Carat shares are not value shares; the same table reports values, which are distributed differently across countries.}{fig:kp-production} Concentration allows supply to be managed,
-for example through inventory or production decisions\needsource{E-07:
-documented instances of supply management by natural diamond producers}. On the
-laboratory-grown side, entry barriers appear lower, and production is reported
-to be expanding across several countries\needsource{E-06: number and geographic
-distribution of laboratory-grown producers and growth of capacity}. Standard
-industrial-organisation reasoning then predicts price competition, rapid
-capacity growth, and margin pressure at the growing stage, unless producers
-differentiate through brand, quality, or certified sustainability. Downstream,
-both categories meet the same fragmented retail sector of chains, independent
-jewellers, and online sellers\needsource{E-07: structure of diamond jewellery
-retail, including the share of online sales}.
+\ivoryfigure[0.8\linewidth]{kp-production-2024}{Natural rough diamond production by country in 2024, in million carats and as a share of the recorded world total. Data: Kimberley Process~\cite{eco-kp2024summary}; code-generated from the published table. Carat shares are not value shares; the same table reports values, which are distributed differently across countries.}{fig:kp-production}
+
+On the laboratory-grown side, the chapter assumes lower entry barriers and
+production in several countries (A4). Standard industrial-organisation
+reasoning would then predict price competition, rapid capacity growth, and
+margin pressure at the growing stage, unless producers differentiate through
+brand, quality, or certified sustainability.
 
 \begin{ivorybox}{Working hypothesis}
 This chapter works from an asymmetry that it states as a hypothesis, not a
@@ -72,73 +65,61 @@ series listed in the review agenda.
 \section{Production Cost Drivers}
 \label{sec:cost-drivers}
 
-Mining unit cost depends on ore grade, stripping ratio, depth, mine age,
-labour, energy, and rehabilitation obligations, and depletion tends to push it
-upward over time\needsource{E-06: determinants of unit cost in diamond mining
-and the effect of depletion}. For laboratory growth the expected drivers are
-reactor capital cost and utilisation; electricity per carat and its price
-(Chapter~\ref{ch:environment}); consumables such as seed plates, gases, and
-metal solvents; gem-quality yield and growth rate per run; and skilled labour
-and post-growth treatment. Their relative weight must come from engineering or
-industry sources\needsource{E-06: cost breakdown of HPHT and CVD gem
-production}.
+The candidate cost drivers are, for mining, ore grade, stripping ratio, depth,
+mine age, labour, energy, and rehabilitation obligations; and for laboratory
+growth, reactor capital cost and utilisation, electricity per carat and its
+price (Chapter~\ref{ch:environment}), consumables, gem-quality yield and growth
+rate, and skilled labour and post-growth treatment. These lists are the
+authors' framework; their relative weights must come from engineering or
+industry data that are not yet verified (A5).
 
 Hypothesis H1 applies a learning-curve model, in which each doubling of
 cumulative production lowers unit cost by a constant fraction, to laboratory
 growth, an industrial and improvable process; the report does not assume that
-the model fits mining, where geology constrains cost. H1 can be tested only with a verified cost series and a defensible
-proxy for cumulative output. Retail prices are not a substitute for cost,
-because they include margins that can change independently.
+the model fits mining, where geology constrains cost. H1 can be tested only with
+a verified cost series and a defensible proxy for cumulative output. Retail
+prices are not a substitute for cost, because they include margins that can
+change independently.
 
 \section{Price Formation and Retail Margins}
 \label{sec:price-dynamics}
 
-The price of natural diamonds rests partly on physical scarcity and partly on
-a long-reinforced cultural narrative of rarity and permanence\needsource{E-07:
-historical role of marketing in establishing diamonds as symbols of commitment
-and rarity}. What matters for price is the flow of supply to the market, which
-concentrated producers can influence, as well as the geological stock.
+The chapter assumes that the price of natural diamonds rests partly on physical
+scarcity and partly on a cultural narrative of rarity and permanence (A6). What
+matters for price is the flow of supply to the market as well as the geological
+stock.
 
 The report hypothesises that natural supply is inelastic in the short run,
 because new mines take time to develop, and that laboratory-grown supply is
 more elastic; neither elasticity has been estimated from verified data. With
-elastic supply and falling costs, competition passes cost reductions
-through to prices, which predicts a downward trend in laboratory-grown prices,
-both absolutely and relative to comparable natural stones\needsource{E-07:
-trend in wholesale and retail prices of laboratory-grown diamonds relative to
-matched natural diamonds, with grade, period, and price definition}. The size,
-timing, and stability of any such trend must be measured, not assumed
-(H2, \cref{tab:economic-hypotheses}).
-Laboratory-grown stones are typically sold at a discount to natural stones of
-the same grade\needsource{E-07: size and evolution of the laboratory-grown
-discount by carat and grade}. Two effects shape the influence of that discount
-on natural prices: \emph{substitution}, where cheaper, physically equivalent
-stones divert demand, and \emph{differentiation}, where natural producers
-reposition around rarity, origin, and heritage. Which dominates probably
-differs by segment, carat size, and region (H3).
+elastic supply and falling costs, competition would pass cost reductions
+through to prices, predicting a downward trend in laboratory-grown prices, both
+absolutely and relative to comparable natural stones. The size, timing, and
+stability of any such trend, and of the discount at which laboratory-grown
+stones sell, must be measured, not assumed (H2, \cref{tab:economic-hypotheses}).
+Two effects would shape the influence of that discount on natural prices:
+\emph{substitution}, where cheaper, physically comparable stones divert demand,
+and \emph{differentiation}, where natural producers reposition around rarity,
+origin, and heritage. Which dominates may differ by segment, carat size, and
+region (H3).
 
 Pass-through is the share of a change in wholesale cost that appears in the
 retail price. If retail prices fall more slowly than wholesale prices, for
-example because of customary budgets for an engagement ring, percentage
-margins on laboratory-grown stones widen for a time\needsource{E-07: evidence
-on wholesale-to-retail pass-through and margins for laboratory-grown diamonds};
-intense online competition works the other way (H6). Retailers also carry
-inventory risk, because stock bought at a higher wholesale price loses value as
-replacement cost falls, which favours short inventory cycles or memo
-arrangements\needsource{E-10: inventory and consignment practices in
-laboratory-grown diamond retail}.
+example because of customary budgets for an engagement ring, percentage margins
+on laboratory-grown stones widen for a time; intense online competition works
+the other way (H6). Retailers also carry inventory risk, because stock bought at
+a higher wholesale price loses value as replacement cost falls, which would
+favour short inventory cycles or consignment (A7).
 
 \section{Resale and Secondary-Market Value}
 \label{sec:resale}
 
 For a consumer, the relevant cost is the purchase price minus the expected
-resale value, together with its uncertainty. Diamonds of either kind are
-widely reported to resell well below their retail price, because the buyer
-pays a retail margin that the secondary market does not repay\needsource{E-07:
-typical resale values of natural diamonds relative to retail purchase price}.
-For laboratory-grown stones a further reason applies: if replacement cost keeps
-falling, a used stone competes with cheaper new production\needsource{E-07:
-existence and depth of a secondary market for laboratory-grown diamonds}.
+resale value, together with its uncertainty. The chapter assumes that diamonds
+of either kind resell below their retail price, because the buyer pays a retail
+margin that the secondary market does not repay, and that for laboratory-grown
+stones a used stone also competes with cheaper new production if replacement
+cost keeps falling (A8).
 
 The comparison therefore depends on the holding horizon and on whether the
 buyer ever intends to sell. For a buyer who never resells, resale value matters
@@ -152,46 +133,45 @@ does not, the criterion can only be bounded by scenarios.
 \section{Audience Acceptance and Perceived Value}
 \label{sec:consumer-preferences}
 
-Diamond jewellery can act as a costly signal whose value depends partly on
-what it costs and on what others believe it cost. Signalling theory predicts
-that when a physically identical product becomes cheap, buyers who seek the
-signal move toward goods whose cost stays visibly high, such as natural or
-branded stones, while buyers who value size, appearance, or budget efficiency
-choose a larger laboratory-grown stone for the same budget\needsource{E-08.2:
-empirical studies of signalling motives in diamond or luxury jewellery
-purchases}. Experimental evidence shows that such motives moderate how
-laboratory-grown products are received: in three experiments, positioning
-luxury lab-grown products on their ethicality was more effective for
-low-materialism consumers and less effective, possibly backfiring, for
-high-materialism consumers~\cite{eco-keech2020materialism}. Consumers may also
-value geological origin independently of physical properties. Because
-laboratory-grown diamonds share many gemmological and physical properties with
-natural ones (Chapter~\ref{ch:technology})~\cite{eatonmagana2024update}, and US guidance has
+Diamond jewellery can act as a costly signal whose value depends partly on what
+it costs and on what others believe it cost. Applied here, signalling reasoning
+suggests that when a physically comparable product becomes cheap, buyers who
+seek the signal may move toward goods whose cost stays visibly high, while
+buyers who value size, appearance, or budget efficiency may choose a larger
+laboratory-grown stone for the same budget; this is a hypothesis (H5), not an
+observed pattern. Experimental evidence shows that such motives moderate how
+laboratory-grown products are received: in three experiments, positioning luxury
+lab-grown products on their ethicality was more effective for low-materialism
+consumers and less effective, possibly backfiring, for high-materialism
+consumers~\cite{eco-keech2020materialism}. Consumers may also value geological
+origin independently of physical properties. Because laboratory-grown diamonds
+share many gemmological and physical properties with natural ones
+(Chapter~\ref{ch:technology})~\cite{eatonmagana2024update}, and US guidance has
 defined a diamond without reference to its origin since
-2018~\cite{eco-ftc2018guides}, the dispute
-about which is ``real'' concerns meaning, not material, and terminology rules
-shape it (Chapter~\ref{ch:environment}).
+2018~\cite{eco-ftc2018guides}, the dispute about which is ``real'' concerns
+meaning, not material, and terminology rules shape it
+(Chapter~\ref{ch:environment}).
 
-Both sides make sustainability claims: laboratory-grown producers stress the
-absence of mining, natural producers stress economic contributions to producing
-regions and the energy demand of growth\needsource{E-09: examples of
-sustainability claims by laboratory-grown and natural diamond producers}.
-Consumers' willingness to pay for such claims, and their ability to verify
-them, are open empirical questions\needsource{E-08: survey or experimental
-evidence on willingness to pay for environmental and ethical attributes of
-diamonds}. Preferences also vary with age, region, income, occasion, and
-attitudes toward technology\needsource{E-08: segment-level evidence on adoption
-of laboratory-grown diamonds} (H5). For the DDI, the audience-acceptance
-criterion ($C_5$) should therefore measure acceptance by the audience that
-matters for the decision, such as the recipient or a retailer's customer base,
-rather than a market average. The decision-maker's own priorities enter
-through the weights (\cref{sec:ddi-c5}).
+Sustainability messages are part of this contest: US regulators have warned
+sellers of laboratory-created diamonds against unqualified ``eco-friendly'' or
+``sustainable'' claims~\cite{env-ftc2019letters}. Consumers' willingness to pay
+for such claims, their ability to verify them, and how preferences vary with
+age, region, income, occasion, and attitudes toward technology are open
+empirical questions (H5). One commercial UK poll reports markedly more interest
+in laboratory-grown diamonds among younger than among older
+adults~\cite{yougov2025labgrown}; as a single commercial source it illustrates
+the segment question but does not establish a pattern, and its figures are not
+used. For the DDI, the audience-acceptance criterion ($C_5$)
+should therefore measure acceptance by the audience that matters for the
+decision, such as the recipient or a retailer's customer base, rather than a
+market average. The decision-maker's own priorities enter through the weights
+(\cref{sec:ddi-c5}).
 
 \section{Strategic Implications}
 \label{sec:strategic-implications}
 
 The mechanisms above suggest the following options. They are reasoned
-implications, not empirical findings.
+implications of the hypotheses and assumptions, not empirical findings.
 \begin{itemize}
   \item \emph{Natural producers} can differentiate on origin, rarity, and
   traceability, and avoid price competition where buyers see the two products
@@ -212,13 +192,14 @@ implications, not empirical findings.
 
 The verified evidence for this chapter is still thin and uneven in kind: an
 intergovernmental statistical table~\cite{eco-kp2024summary}, US regulatory
-texts~\cite{eco-ftc16cfr2312,eco-ftc2018guides}, one peer-reviewed experimental
-study read at abstract level~\cite{eco-keech2020materialism}, and the
-gemmological literature of Chapter~\ref{ch:technology}, which is published by a
-laboratory that grades both categories~\cite{eatonmagana2024update}. None of
-these sources supplies a price, cost, margin, or resale series, so hypotheses
-H1 to H6 remain untested. Three tensions between the sources are already
-visible.
+texts~\cite{eco-ftc16cfr2312,eco-ftc2018guides,env-ftc2019letters}, one
+peer-reviewed experimental study read at abstract
+level~\cite{eco-keech2020materialism}, and the gemmological literature of
+Chapter~\ref{ch:technology}, which is published by a laboratory that grades
+both categories~\cite{eatonmagana2024update}. None of these sources supplies a
+price, cost, margin, or resale series, so hypotheses H1 to H6 remain untested
+and assumptions A1 to A8 unverified. Three tensions between the sources are
+already visible.
 \begin{itemize}
   \item \emph{Legal versus perceived equivalence.} US guidance has defined a
   diamond without reference to its origin since 2018~\cite{eco-ftc2018guides},
@@ -233,16 +214,25 @@ visible.
   about supply management, and recorded imports include re-imports through
   trading hubs, so the Indian import share indicates, but does not measure,
   concentration of cutting.
-  \item \emph{Interested sources.} Most published price and consumer figures
-  found so far come from trade press, industry surveys, or trade associations
-  with a stake in one category; they were screened out as sole evidence
+  \item \emph{Interested sources.} The price and consumer figures found during
+  the search came from trade press, industry surveys, or trade associations with
+  a stake in one category; they were screened out as sole evidence
   (\filepath{docs/research/verified/economics.md}). Until independent series
   are verified, the report states mechanisms, not magnitudes.
 \end{itemize}
 
-The hypotheses that this agenda must test are listed in
-\cref{tab:economic-hypotheses}; each requires a verified series that is not yet
-available.
+\begin{ivorytable}{Working assumptions of the economic analysis (unverified; status ``assumption'' in the evidence register)}{tab:economic-assumptions}{lL{0.52\linewidth}L{0.30\linewidth}}
+ID & Assumption & Evidence required \\
+\midrule
+A1 & Mines need longer lead times and larger fixed investment than growing capacity & Mine development and reactor investment data \\
+A2 & Retail captures the widest cost--price gap; cutting cost is origin-neutral & Value-chain margin data by stage \\
+A3 & Natural rough supply is concentrated among few firms that can manage supply & Firm-level production and sales data \\
+A4 & Laboratory-grown entry barriers are lower and production is spread across countries & Producer census or trade statistics \\
+A5 & The listed cost drivers dominate unit cost in each route & Engineering or audited cost breakdowns \\
+A6 & Natural prices rest partly on a cultural narrative of rarity & Historical marketing and price studies \\
+A7 & Falling replacement cost raises retail inventory risk & Retail inventory and consignment data \\
+A8 & Both categories resell below retail; lab-grown resale also faces cheaper new supply & Secondary-market price observations \\
+\end{ivorytable}
 
 \begin{ivorytable}{Economic hypotheses to be tested}{tab:economic-hypotheses}{lL{0.47\linewidth}L{0.33\linewidth}}
 ID & Hypothesis & Evidence required \\
@@ -251,6 +241,6 @@ H1 & Laboratory-grown unit cost follows a learning curve in cumulative output & 
 H2 & The price ratio of laboratory-grown to natural stones of matched grade has declined over time & Matched-grade wholesale price series for both categories \\
 H3 & The effect of laboratory-grown supply on natural prices differs by segment & Segment-level price and volume data \\
 H4 & Expected resale value is lower and more uncertain for laboratory-grown stones & Secondary-market or buy-back price observations \\
-H5 & Willingness to pay for natural origin varies by consumer segment & Published survey or experimental studies \\
+H5 & Signalling motives and willingness to pay for natural origin vary by consumer segment & Published survey or experimental studies \\
 H6 & Retail margins on laboratory-grown stones widened as wholesale costs fell & Paired wholesale and retail price data \\
 \end{ivorytable}

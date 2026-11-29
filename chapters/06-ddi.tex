@@ -118,8 +118,9 @@ and a cost criterion respectively,
 \end{equation}
 where $\mathrm{clip}(z) = \min\{1, \max\{0, z\}\}$; an ordinal level $\ell$ out
 of $m$ scores $\ell/m$. The anchors are also the ranges over which swing weights
-are elicited\needsource{a methodological source on the range dependence of
-weights in additive value models}, so they are recorded with every result.
+are elicited, and swing weights take account of the range of real-world
+difference between the options~\cite{dclg2009mca}, so the anchors are recorded
+with every result.
 The baseline aggregation is the weighted sum
 \begin{equation}
   \mathrm{DDI}(a \mid \mathbf{w}, s) = \sum_{k=1}^{6} w_k\, v_k(a \mid s),
@@ -127,8 +128,8 @@ The baseline aggregation is the weighted sum
   \label{eq:ddi}
 \end{equation}
 which is transparent and compensatory and requires approximate preferential
-independence of the criteria\needsource{a methodological source on preferential
-independence in additive multi-attribute value models}.
+independence of the criteria: the weighted sum is justified only if all criteria
+are mutually preference independent~\cite{dclg2009mca}.
 
 \subsection{Gates}
 \label{sec:ddi-gates}
@@ -153,7 +154,8 @@ matters a lot''; a gate says ``below this level, nothing else matters''.
 Weights are the decision-maker's statement of priorities; the DDI does not
 estimate them. \emph{Swing weighting}, which asks which criterion the
 decision-maker would most like to move from $L_k$ to $U_k$, is the recommended
-procedure\needsource{a methodological source describing swing weighting};
+procedure; most proponents of multi-criteria decision analysis use
+it~\cite{dclg2009mca};
 pairwise comparison is reserved for the planned expert review
 (\cref{ch:validation}). \Cref{tab:ddi-profiles} defines six profiles whose
 weights were \emph{chosen by the authors to illustrate contrasting priorities};
@@ -275,8 +277,9 @@ $a$ at rank $r$ is
   b_a^{r} = \frac{1}{N} \sum_{n=1}^{N} \mathbf{1}\!\left[\, \mathrm{rank}(a \mid \mathbf{w}^{(n)}) = r \,\right],
   \label{eq:ddi-acceptability}
 \end{equation}
-following stochastic multicriteria acceptability analysis\needsource{a
-methodological source on stochastic multicriteria acceptability analysis}, with
+following stochastic multicriteria acceptability analysis, which explores the
+weight space and, in its SMAA-2 form, considers all ranks rather than only the
+first~\cite{lahdelma2001smaa2}, with
 $\kappa = 50$, \ddiAccSamples{} samples, a fixed seed, and ties shared equally.
 The concentration $\kappa$ is not varied, so the acceptability shares below are
 conditional on it.
@@ -284,7 +287,7 @@ conditional on it.
 \subsection{Results on the Illustrative Inputs}
 \label{sec:ddi-results}
 
-\ivoryfigure[0.85\linewidth]{ddi-decision-matrix}{Illustrative DDI of each alternative for each profile in the baseline scenario $S_0$ (illustrative inputs, not market data). Stars mark the highest value in each row, including ties.}{fig:ddi-matrix}
+\ivoryfigure[0.8\linewidth]{ddi-decision-matrix}{Illustrative DDI of each alternative for each profile in the baseline scenario $S_0$ (illustrative inputs, not market data). Stars mark the highest value in each row, including ties.}{fig:ddi-matrix}
 
 \paragraph{Decision matrix.} In \cref{fig:ddi-matrix} the leader depends on the
 profile. The laboratory-grown alternative with verified traceability leads for
@@ -309,7 +312,7 @@ therefore partly built into the inputs and should not be read as a finding.
 $a_3$ (HPHT) and $a_4$ (CVD) tie exactly because their illustrative inputs are
 identical.
 
-\ivoryfigure[0.88\linewidth]{ddi-scenarios}{Illustrative DDI across scenarios $S_0$--$S_6$ for three profiles (illustrative inputs and hypothetical stress cases, not forecasts). A cross marks an alternative excluded by a gate: it is not scored, which is different from a score of zero.}{fig:ddi-scenarios}
+\ivoryfigure[0.8\linewidth]{ddi-scenarios}{Illustrative DDI across scenarios $S_0$--$S_6$ for three profiles (illustrative inputs and hypothetical stress cases, not forecasts). A cross marks an alternative excluded by a gate: it is not scored, which is different from a score of zero.}{fig:ddi-scenarios}
 
 \paragraph{Scenarios.} In \cref{fig:ddi-scenarios} the gift buyer's leader
 (\ddiGiftSZeroLeader) is the same in every stress case. Its margin is smallest
@@ -320,7 +323,7 @@ symbolic buyer, $a_2$ leads in every scenario except $S_6$, where its $C_5$
 advantage disappears; for the investment buyer, $a_2$ leads in all seven,
 narrowly in $S_5$.
 
-\ivoryfigure[0.85\linewidth]{ddi-tornado}{Illustrative one-at-a-time weight sensitivity for the value-focused gift buyer in $S_0$: change in the DDI gap between \ddiGiftGapLeader{} and \ddiGiftGapRival{} when each weight moves by 10 points (illustrative inputs).}{fig:ddi-tornado}
+\ivoryfigure[0.75\linewidth]{ddi-tornado}{Illustrative one-at-a-time weight sensitivity for the value-focused gift buyer in $S_0$: change in the DDI gap between \ddiGiftGapLeader{} and \ddiGiftGapRival{} when each weight moves by 10 points (illustrative inputs).}{fig:ddi-tornado}
 
 \paragraph{Sensitivity and robustness.} For the gift buyer (\cref{fig:ddi-tornado})
 the base gap between \ddiGiftGapLeader{} and \ddiGiftGapRival{} is \ddiGiftGap.
@@ -334,12 +337,12 @@ illustrative prices. In \cref{fig:ddi-robustness}, $a_2$ ranks first in
 \ddiAccSymbolicATwo{}, \ddiAccInvestATwo{}, and \ddiAccJewellerATwo{} of the
 samples for the symbolic buyer, investment buyer, and jeweller; $a_5$ in
 \ddiAccGiftAFive{}, \ddiAccSustainAFive{}, and \ddiAccRetailAFive{} for the gift
-buyer, sustainability buyer, and retailer. The retailer's ranking is the least
-robust ($a_2$ first in \ddiAccRetailATwo) and depends on the assumed evidence
-asymmetry. $a_1$, $a_3$, and $a_4$ never rank first (\ddiAccGiftAOne,
-\ddiAccGiftAThree{} for the gift buyer).
+buyer, sustainability buyer, and retailer; for the retailer, $a_2$ is first in
+\ddiAccRetailATwo.\label{sec:ddi-v2-reporting} Each result is reported with the
+judgments that produced it (profile, anchors, gates, scenario) and its
+robustness.
 
-\ivoryfigure[0.85\linewidth]{ddi-robustness}{Illustrative first-rank acceptability: share of \ddiAccSamples{} Dirichlet weight samples around each profile in which each alternative ranks first, with tied alternatives sharing the rank (illustrative inputs).}{fig:ddi-robustness}
+\ivoryfigure[0.75\linewidth]{ddi-robustness}{Illustrative first-rank acceptability: share of \ddiAccSamples{} Dirichlet weight samples around each profile in which each alternative ranks first, with tied alternatives sharing the rank (illustrative inputs).}{fig:ddi-robustness}
 
 \begin{ivorybox}{Key point}
 On these illustrative inputs the leading alternative depends on the
@@ -348,8 +351,3 @@ evidence grade) can shift leadership in both directions. This describes the
 method under the authors' input design, not natural or laboratory-grown
 diamonds.
 \end{ivorybox}
-
-\label{sec:ddi-v2-reporting}
-Each DDI result is reported with the judgments that produced it (profile,
-anchors, gates, scenario) and its robustness. The net-cost variant, interval
-inputs, anchor sensitivity, and sourced inputs remain work for V3.

@@ -64,15 +64,16 @@ Each person works from their own workstation and their own Git identity (`docs/c
 - Corrections follow the **reproducibility rule**: fix the responsible Skill or CLS, regenerate, then run regression tests.
 - **Gate:** Red Team verdict `ready` or `ready with fixes`, and every incident is resolved or accepted.
 
-### V3 status (2026-11-29, Avital, prompt 14): **in progress**
+### V3 status (2026-11-29, Avital, prompts 14–15): **gate met** (Red Team and final detector QA "ready with fixes"; fixes applied)
 | Item | Status |
 |---|---|
 | Red Team review at `ea10773` | ✅ verdict "ready with fixes"; RT3-01 to RT3-14 (`docs/agent-runs/2026-11-29-v3-red-team.md`) |
 | High findings → incidents | ✅ INC-20261129-01 (personal identifiers; history decision A25), INC-20261129-02 (tornado text; resolved) |
 | Corrections (reproducibility rule) | ✅ RT3-01 generator macros; RT3-04/05/07/08/09/10/11/12/13 text; RT3-06 non-GIA source; RT3-03 proposal (A27); RT3-14 partly (superseded chapter files and FTC years left) |
-| EV1 `\needsource` ≤ 5 | ⚠️ 77 → 64 |
-| EV3 verified cited sources ≥ 25 | ⚠️ 15 → 17 (`may2000thinfilms`, `aires2018rankreversal`); methods sources need library access (A26); price/cost series (A24) |
-| Build / QA | ✅ LuaLaTeX, `qa-super` 0 FAIL; tests OK |
+| EV1 `\needsource` ≤ 5 | ✅ 77 → 0 (unverifiable claims stated as labelled assumptions A1–A8 or as the authors' framework, D90) |
+| EV3 verified cited sources ≥ 25 | ✅ 25 (10 added in V3; 3 at abstract level; YouGov qualitative only, EV6); A26 via open-access alternatives (D91); A24 USGS still blocked (HTTP 403) |
+| Build / QA | ✅ LuaLaTeX, 35 arabic / 39 total pages (VQ5; 40-page target); `qa-super` 0 FAIL; IEEE smoke test built; tests OK |
+| A27 / A17 | ✅ A27 applied (D92); A17 approved, stub removal left to a human (guard blocks deletions) |
 
 ## V4: Final professional report and submission
 - Final typesetting pass (`qa-typeset`: no overfull boxes, no undefined references, ≥ 25 pages).

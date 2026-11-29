@@ -196,6 +196,18 @@ class TestCheckRepo(unittest.TestCase):
         names = {f[2] for f in check_repo.check([".env", "keys/id_rsa", "x/settings.local.json"], staged=False)}
         self.assertIn("forbidden file type (secret/credential/local config)", names)
 
+    def test_home_path_non_ascii(self):
+        """RT3-03 / A27: non-ASCII usernames are personal home paths; placeholders are not."""
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import check_repo
+        rule = dict(check_repo.CONTENT_RULES)["personal home path"]
+        root = "C:" + "\\" + "Users" + "\\"          # split so this file passes check_repo
+        self.assertTrue(rule.search(root + "אב\\project"))
+        self.assertTrue(rule.search("/c/" + "Users/" + "אב/project"))
+        self.assertTrue(rule.search(root + "someone\\x"))
+        for ok in ("Public\\x", "<user>\\x", "…\\x", "[A-Za-z]+"):
+            self.assertFalse(rule.search(root + ok), ok)
+
 
 class TestSettings(unittest.TestCase):
     def setUp(self):

@@ -10,7 +10,7 @@
 1. **Partial reads.** S2–S5 were read only up to ~51–55 % of the page text (fetch truncation). Claims located in the unread part are **not** verified.
 2. **Single publisher.** All five are in GIA's journal *Gems & Gemology*. GIA grades both natural and laboratory-grown diamonds. Technical findings are used; GIA's statements about its own submissions are attributed to GIA in the text. Independent corroboration is open (Critical Review Agenda, item 10).
 3. **Missing metadata.** Page ranges and DOIs for S2–S5 were not printed on the fetched HTML pages; the bib entries carry `% TODO(source)`. S1 pages (96–111) are confirmed from the PDF.
-4. **Not verified this session:** FTC 16 CFR §23.12 (the eCFR URL redirected to a different host; not followed), nitrogen aggregation kinetics, the CVD silicon (737 nm) and 596/597 nm features, HPHT press types, mining and processing methods, the 4Cs, laser inscription, and screening-instrument error rates.
+4. **Not verified in WP1** (V3 later verified the CVD silicon-vacancy feature, natural-diamond treatment, the 4Cs and simulants; see "V3 final additions"): FTC 16 CFR §23.12 (the eCFR URL redirected to a different host; not followed), nitrogen aggregation kinetics, the CVD silicon (737 nm) and 596/597 nm features, HPHT press types, mining and processing methods, the 4Cs, laser inscription, and screening-instrument error rates.
 
 ## Sources
 
@@ -64,6 +64,19 @@ Not published by GIA; University of Bristol author. Quotes:
 | Atomic hydrogen in CVD | "atomic hydrogen during the deposition process would lead to preferential etching of the graphite, rather than diamond" (p. 475); "the precursor gas (usually CH4) is diluted in excess of hydrogen" (p. 475) |
 
 Checked but not usable this session: Ashfold et al., "Nitrogen in Diamond," *Chem. Rev.* 120(12):5745–5794, 2020, DOI 10.1021/acs.chemrev.9b00518 (Crossref metadata only; full text blocked or over the fetch size limit), so nitrogen aggregation and the SiV defect stay marked.
+
+## V3 final additions (2026-11-29, prompt 15)
+
+| Key | Citation / read | Claim in report | Quote (location) |
+|---|---|---|---|
+| `may2000thinfilms` (further use, ch. 1) | as S6 | Diamonds prized for scarcity; only available as stones or grit | "They were prized for their scarcity for centuries, and still remain a symbol of wealth and prestige to this day" (p. 473); "diamond was only available in the form of stones or grit" (p. 473) |
+| `breeding2009type` (further use, ch. 2) | PDF pp. 98–100, read by the orchestrator | Type reflects history; B aggregates from two A centres; treatment of natural diamonds | "a diamond's type reflects its history, whether in nature or in the laboratory, or both" (p. 99); "This complex grouping is formed when two A centers combine" (p. 99); "HPHT processes may enhance type IIa brownish diamonds to appear colorless or pink" (p. 100); 595 nm band "commonly associated with laboratory irradiation and annealing of diamond to produce green, yellow, or pink colors" (p. 100) |
+| `eatonmagana2016cvd` (further use, ch. 2) | GIA PDF GG-FA16, p. 222 (abstract) and p. 224, pdftotext by the orchestrator | SiV identification; silicon in gas | "by the detection of the silicon-vacancy defect using photoluminescence (PL) spectroscopy" (p. 222); "unless some other type of atom (such as nitrogen or silicon) is intentionally or unintentionally introduced into the gas mixture" (p. 224) |
+| `may2025newhope` | May & Zulkharnay, *Phil. Trans. R. Soc. A* 383(2296):20230382, 2025, DOI 10.1098/rsta.2023.0382, CC BY; PMC12059586 read by the web-fetch agent (first ~25 % verbatim) | CVD gemstones; MWCVD for largest stones; HPHT for mass production in China | "the capability to fabricate very large single-crystal diamond (SCD) gemstones that are now challenging natural diamonds"; "MWCVD is preferred for the largest and purest gemstones" (§3d); "the high-pressure high-temperature (HPHT) method is the technique of choice for the majority of industrial mass production of SCD in China" |
+| `gia2026simulants` | GIA 4Cs site, "Simulants, Moissanite and Lab-Grown Diamonds" (no date; read 2026-11-29 by the web-fetch agent). COI: GIA | Simulants not diamonds; same crystal structure, nearly the same properties | "While simulants may flash and dazzle like a diamond, it is important to know that they are not diamonds"; "completely unrelated to diamonds at the atomic level"; "Common simulants are often created with glass, moissanite and cubic zirconia (CZ)"; "the same crystal structure, consisting of tightly bonded carbon atoms" … "nearly the same chemical, optical and physical properties" |
+| `gia2026fourcs` | GIA FAQ "What are the 4Cs?" (no date; read 2026-11-29). COI: GIA (definition only) | 4Cs definition | "Color, Clarity, Cut and Carat Weight are collectively called the 4Cs of diamond quality."; "Color measures a diamond's absence of color."; "Carat weight is the measurement of how much a diamond weighs in metric carats." |
+
+Not usable: GIA "Identifying Lab-Grown Diamonds" page (timed out twice); Ashfold et al. 2020 (PubMed cookie gate; publisher blocked).
 
 ## Candidates for the next session (not verified)
 

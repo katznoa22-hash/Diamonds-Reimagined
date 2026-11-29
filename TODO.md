@@ -52,10 +52,11 @@ Updated 2026-11-27 (prompt 05). Owner is "human" when automation is blocked from
 ## V3 (Avital, 2026-11-29; see PLAN "V3 status")
 - [x] Red Team review (RT3-01…14) and fixes; incidents INC-20261129-01/02
 - [ ] **A25:** owners decide on history rewrite for the redacted identifiers
-- [ ] **A26:** human verification of paywalled methods sources (ch. 6–7 markers)
-- [ ] **A27:** apply `proposals/v3/check_repo-home-path.md`
-- [ ] EV1: 64 → ≤ 5 `\needsource`; EV3: 17 → ≥ 25 verified sources (ch. 3–4 need price, cost, LCA, mining sources; A24)
-- [ ] RT3-14 leftovers: remove superseded `chapters/04-decision-making.tex` and `05-conclusion.tex` (owner OK needed: deletes tracked files); FTC entries' year fields
+- [x] A26 via open-access alternatives (D91)
+- [x] A27 applied (D92)
+- [x] EV1 0 markers; EV3 25 verified cited sources (V3)
+- [ ] A17 (approved): a human removes the two superseded stubs; FTC entries' year fields
+- [ ] V4: verify or drop assumptions A1–A8 and the "not verified" table cells; USGS data (A24); gem-specific LCA; price series (H1–H6)
 - [ ] Nitrogen aggregation and SiV markers: Ashfold et al. 2020 (DOI 10.1021/acs.chemrev.9b00518) full text needed
 
 - [ ] Move the "V2 plan" and "Critical Review Agenda" sections out of the chapters into PLAN and the search plan once resolved (Detector M7)

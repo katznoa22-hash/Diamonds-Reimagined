@@ -24,7 +24,9 @@ CONTENT_RULES = [
     ("password assignment", re.compile(r"(?i)\b(password|passwd|secret|api_key|token)\s*[:=]\s*['\"][^'\"\s]{8,}['\"]")),
     ("email address", re.compile(r"\b[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com|example\.(com|org))"
                                  r"[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
-    ("personal home path", re.compile(r"(?i)\b[A-Z]:[\\/]+Users[\\/]+(?!Public\b|<)[A-Za-z0-9._-]+|/c/Users/[A-Za-z0-9._-]+")),
+    # Username = any run of non-separator characters, so non-ASCII names are caught too (RT3-03, A27).
+    ("personal home path", re.compile(r"(?i)\b[A-Z]:[\\/]+Users[\\/]+(?!Public\b|<|\[|…|\.\.\.)[^\\/\s\"'`|<>*]+"
+                                      r"|/c/Users/(?!<|\[|…|\.\.\.)[^/\s\"'`|<>*]+")),
 ]
 FORBIDDEN_NAMES = re.compile(
     r"(^|/)(\.env(\..*)?|.*\.(pem|key|pfx|p12|kdbx|ppk)|id_(rsa|ed25519|ecdsa)(\.pub)?|credentials.*\.json"

@@ -44,6 +44,12 @@ These are places to start. The URLs appeared in search results on 2026-11-28. Me
 | E-05 / E-07 | U.S. FTC Jewelry Guides, 16 CFR § 23.12, and the 2018 revision notice in the *Federal Register* 83(159) | https://www.law.cornell.edu/cfr/text/16/23.12 ; https://www.govinfo.gov/content/pkg/FR-2018-08-16/html/2018-17454.htm | 4 | Cite the eCFR or the Federal Register, not the Cornell mirror. Mostly relevant to terminology (`ch:environment`). |
 | E-08 | Schraffl, Mazzù, and Baccelloni, SIM 2025 conference proceedings, pp. 215–220 (purchase intention, lab-grown vs natural) | https://iris.luiss.it/retrieve/fb800c23-a0e1-48fc-9c14-8b36689d7896/SIM-2025-proceedings-final-215-220.pdf | 1–2 (check the peer-review status of the proceedings) | The authorship and page range come from a search summary and are unconfirmed. |
 
+## V3 addition (2026-11-29, prompt 15)
+
+`yougov2025labgrown`: K. Shah, "Who's buying lab-grown diamonds in the UK?", YouGov, 7 May 2025 (read by the web-fetch agent). **Tier 5 commercial poll**; cited only qualitatively as an illustration of H5. Its figures are NOT used in the report (EV6: no figure from Tier 5–6 alone). This supersedes the V2 "Not opened" note for YouGov below. Method (verbatim): "conducted online on 17-22 April 2025", 2,079 UK adults, weighted to ONS estimates. Quotes: "three in ten (29%) say they are likely to purchase a lab-grown diamond in the future"; "Half of 18-24 aged adults (49%) say they'd consider buying lab-grown"; "down to 35% for 35-44s, 20% for 45-54s, and just 17% for over-55s"; "Just 23% of all respondents agree that lab-grown diamonds are better for the environment."
+
+USGS (A24): the MCS 2026 PDFs (pubs.usgs.gov) and all ScienceBase data-release items returned HTTP 403 to automated access; data.gov catalog pages list only XML landing pages. No USGS figure is used.
+
 ## Rejected or deprioritised in screening
 
 | Candidate | Reason |

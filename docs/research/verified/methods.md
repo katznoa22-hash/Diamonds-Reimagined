@@ -35,6 +35,19 @@ The leads below come from the assistant's **memory** only. Authors, titles, venu
 - **Claims confirmed (SciELO HTML, ~39 % read verbatim by the web-fetch agent):** "RR refers to a change in the ordering among alternatives previously defined, after the addition or removal of an alternative" (§1); normalization is "the fundamental mathematical reason for the occurrence of rank reversal in the relative measurement mode" (§4.1; AHP-specific).
 - **Tier:** 1–2 (peer-reviewed review). **COI:** none known.
 
+### `dclg2009mca` (verified 2026-11-29, V3, prompt 15)
+- **Citation:** Department for Communities and Local Government, *Multi-Criteria Analysis: A Manual*, London, Jan. 2009, ISBN 978-1-4098-1023-0; official PDF on GOV.UK, read in full text (pdftotext) by the orchestrator. The PDF names no individual authors.
+- **Quotes:** "this simple arithmetic is only appropriate if the criteria are mutually preference independent" (p. 26); "This condition has to be met if the sum of weighted averages is to be used to combine preference scores across criteria" (p. 37); "Most proponents of MCDA now use the method of 'swing weighting' to elicit weights for the criteria" (p. 64); glossary: swing-weighting judgements "take account of the range of real-world difference in the options on the criteria" (p. 154); "A requisite model is one that is just good enough to resolve the issues at hand" (p. 71); "sufficient in form and content to resolve the issues at hand" (p. 111).
+- **Tier:** 4 (government guidance). No consistency-ratio threshold is given in the manual.
+
+### `lahdelma2001smaa2` (verified 2026-11-29, abstract level)
+- **Citation:** R. Lahdelma, P. Salminen, "SMAA-2: Stochastic Multicriteria Acceptability Analysis for Group Decision Making," *Operations Research* 49(3):444–454, 2001, DOI 10.1287/opre.49.3.444.11220 (Crossref metadata and abstract).
+- **Supported (abstract):** SMAA explores the weight space to describe the valuations that make each alternative preferred; SMAA-2 considers all ranks, not only the first. Quote: "the more holistic SMAA-2 analysis can be used to identify good compromise candidates".
+
+### `saaty1994decide` (verified 2026-11-29, abstract level)
+- **Citation:** T. L. Saaty, "How to Make a Decision: The Analytic Hierarchy Process," *Interfaces* 24(6):19–43, 1994, DOI 10.1287/inte.24.6.19 (Crossref).
+- **Quote (abstract):** "Comparisons must fall in an admissible range of consistency."
+
 ### Checked 2026-11-29, NOT verified (metadata only, from Crossref)
 Saaty 1990 (EJOR 48(1):9–26, DOI 10.1016/0377-2217(90)90057-I); Belton & Gear 1983 (Omega 11(3):228–230, DOI 10.1016/0305-0483(83)90047-6); Lahdelma, Hokkanen & Salminen 1998 (EJOR 106(1):137–143, DOI 10.1016/S0377-2217(97)00163-X); Edwards & Barron 1994 (OBHDP 60(3):306–325, DOI 10.1006/obhd.1994.1087); Fischer 1995 (OBHDP 62(3):252–266, DOI 10.1006/obhd.1995.1048); Keeney & Raiffa (CUP 1993, DOI 10.1017/CBO9781139174084); Belton & Stewart (Springer 2002, DOI 10.1007/978-1-4615-1495-4). Publisher pages returned redirect stubs or login walls, so no claim could be confirmed; a human with library access can verify them (A26).
 

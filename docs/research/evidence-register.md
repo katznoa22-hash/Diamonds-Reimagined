@@ -36,6 +36,16 @@
 | E-04.2 | Colourless lab-grown share many gemmological and physical properties; CVD clarity comparable | `sec:properties` | verified | `eatonmagana2024update`, `eatonmagana2016cvd` | WP1 web session | 2026-11-28 |
 | E-04.3 | Diamond composed solely of carbon, tetrahedral network; metastable (graphite stable at room T and P); hardest, highest thermal conductivity, wide transparency; atomic H etches graphite preferentially in CVD | `sec:what-diamond-is`, `sec:cvd` | verified | `may2000thinfilms` | V3 orchestrator (author's PDF pp. 473–476) | 2026-11-29 |
 | M-01 | Rank reversal after adding/removing an alternative is a documented MCDM problem | `sec:ddi-weighted-sum`, ch. 8 | verified | `aires2018rankreversal` | V3 web session (SciELO) | 2026-11-29 |
+| M-02 | Mutual preference independence required for the weighted sum; swing weighting standard and range-dependent; requisite models | `sec:ddi-weighted-sum`, `sec:ddi-elicitation`, `ch:validation` | verified | `dclg2009mca` | V3 orchestrator (GOV.UK PDF) | 2026-11-29 |
+| M-03 | SMAA explores the weight space; SMAA-2 considers all ranks | `sec:ddi-v2-sensitivity` | verified (abstract) | `lahdelma2001smaa2` | V3 web session (Crossref) | 2026-11-29 |
+| M-04 | AHP comparisons must fall in an admissible range of consistency | `sec:val-face` | verified (abstract) | `saaty1994decide` | V3 web session (Crossref) | 2026-11-29 |
+| E-01.2 | Recovery ranges from large-scale (crushing, scrubbing, separation) to artisanal digging; ~13 Mt ore per t diamond (literature value); energy, tailings, artisanal share ~1/5, 1.3 life days per carat (DALY) | `sec:natural-formation`, `sec:footprint-dimensions`, `sec:labour-development` | verified | `furberg2020natural` | V3 orchestrator (Chalmers PDF) | 2026-11-29 |
+| E-02.2 | CVD makes very large SCD gemstones; MWCVD for largest stones; HPHT for mass production in China | `sec:synthesis` | verified | `may2025newhope` | V3 web session (PMC) | 2026-11-29 |
+| E-04.4 | Simulants are not diamonds; lab-grown same crystal structure, nearly the same properties | `sec:synthesis` | verified (GIA, COI) | `gia2026simulants` | V3 web session | 2026-11-29 |
+| E-04.5 | Type reflects history; B aggregates from A centres; HPHT treatment and irradiation of natural diamonds; SiV identification of CVD | `sec:diamond-types`, `sec:post-growth`, `sec:cvd` | verified | `breeding2009type`, `eatonmagana2016cvd` | V3 orchestrator (PDFs) | 2026-11-29 |
+| E-05.2 | 4Cs definition | `sec:grading` | verified (GIA, COI) | `gia2026fourcs` | V3 web session | 2026-11-29 |
+| E-08.3 | UK poll (n=2,079, Apr 2025) reports more interest among younger adults (qualitative use only; figures not used, EV6) | `sec:consumer-preferences` | verified (Tier 5 poll, illustration only) | `yougov2025labgrown` | V3 web session | 2026-11-29 |
+| A1-A8 | Economic working assumptions (tab:economic-assumptions) | `ch:economics` | assumption | (none) | V3 (D90) | 2026-11-29 |
 | E-05.1 | Screening by type; UV-transparent / no-N stones referred; DiamondView, FTIR, PL, strain; no rapid tool identifies all lab-grown; some devices pass simulants | `sec:identification`, `sec:properties` | verified | `eatonmagana2016cvd`, `eatonmagana2017hpht`, `eatonmagana2024update` | WP1 web session | 2026-11-28 |
 | E-06 | Topic: manufacturing economics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
 | E-07 | Topic: market structure and price dynamics | Economics (`ch:economics`) | pending | (none) | (none) | 2026-11-27 |
@@ -95,8 +105,8 @@ Chapter assignments follow the current files in `chapters/`. Update them when th
 
 | Status | Count |
 |---|---|
-| verified | 18 rows (E-01.1 to E-05.1, WP1; E-07.1, E-07.4, E-08.1, E-09.17, E-09.9a, E-09.11, E-09.13, E-09.18a, E-09.21a, E-09.25, E-09.26, WP2) from 15 distinct sources (5 WP1, 4 economics, 6 environment). Verification level: full text or full regulation/press-release text for 14; publisher abstract only for 1 (`eco-keech2020materialism`); see `docs/research/verified/*.md` |
-| pending | 10 |
-| assumption | 0 |
+| verified | V2: 18 rows from 15 sources; V3: E-04.3, M-01 to M-04, E-01.2, E-02.2, E-04.4, E-04.5, E-05.2, E-08.3 (10 sources added). 25 distinct cited sources in total; abstract-level only for `eco-keech2020materialism`, `lahdelma2001smaa2`, `saaty1994decide`; see `docs/research/verified/*.md` |
+| pending | 10 topic parents (no `\needsource` marker remains in the chapters, V3) |
+| assumption | 8 (A1-A8) |
 | illustrative | 14 |
 | open question | 0 |
