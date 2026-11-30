@@ -27,6 +27,17 @@
 | QA (inside the clone) | `qa-super --final`: `super: 0 FAIL, 14 WARN` |
 | Original repository afterwards | 0 modified files; HEAD `a59d9da` |
 
+## Final submission check (prompt 19, approved; 2026-11-30)
+
+| Step | Result |
+|---|---|
+| Clone of `origin` into a new scratchpad folder `clean-final` | HEAD `725d38c` |
+| Build | `Built output/main.pdf with LuaLaTeX (40 pages, 1 warnings in log, 3 passes)` |
+| SHA-256 of the rebuilt PDF | `250BAB7079F550A90A2A7BF3BE6ADA881E3182A1880CB7113574A471208AE7B2` |
+| SHA-256 of the committed `submission/Diamonds-Reimagined-noavital.pdf` | `250BAB7079F550A90A2A7BF3BE6ADA881E3182A1880CB7113574A471208AE7B2` |
+
+**Byte-identical.** The same hash was also obtained on two different days in the repository, in a copy in another folder, and with the lecturer's plain sequence (`lualatex main.tex`, `biber main`, `lualatex main.tex` twice). Before class v0.6.2, two clean clones differed only in the 64-byte trailer `/ID` (path-derived) and their text was identical.
+
 ## Conclusion
 R13 / RP1 (clean-clone build with one command) is **verified** for commit `73a80e6`. The build depends on the workstation prerequisites in `docs/workstation-setup.md` (MiKTeX with LuaLaTeX and Biber, Python with `requirements.txt`), which were already installed.
 
