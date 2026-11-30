@@ -1,0 +1,6 @@
+# Binary assets: never apply line-ending conversion or text diffs (A30, prompt 22).
+# Protects the published SHA-256 of submission/*.pdf on machines with core.autocrlf.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary

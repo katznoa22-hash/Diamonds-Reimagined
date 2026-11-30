@@ -66,7 +66,22 @@ Byte identity is claimed only for this toolchain (LuaHBTeX 1.24.0, MiKTeX 25.12)
 
 **Line endings (RT-02).** The previously committed PDF was checked out on this workstation, where Git converts text line endings, and it kept its published hash (`250BAB70…`). Git's line-ending conversion skips content it classifies as binary, but that only explains why the hash survived; it was not proven here. The committed blob is to be re-hashed after the commit, and A30 (`*.pdf binary`) remains recommended.
 
-## Human-only step that blocked the closure
+## Closure completed (2026-11-30)
+- Noa copied the PDF by hand: `cp output/main.pdf submission/Diamonds-Reimagined-noavital.pdf`.
+- Its SHA-256 was `CB148314…BDE21F`.
+- `safe-commit` created `d0ab8cd`, and `safe-push` pushed `4ab2dbc..d0ab8cd`. The rebuild inside `safe-push` gave the same hash again.
+
+## Prompt 22: A30 and the byte-identity check
+- `.gitattributes` added: `*.pdf`, `*.png`, `*.jpg` and `*.jpeg` are binary.
+- **Committed PDF = local PDF, byte for byte.** Evidence:
+  - `git ls-files --eol` reports `i/-text w/-text`: Git classifies the stored copy as binary, so no line-ending conversion is applied.
+  - `git diff HEAD` is empty for the file.
+  - The committed blob size (`git cat-file -s`, 1,690,089 bytes) equals the build's output size in `main.log`.
+  - `output/main.pdf` and the submission copy have the same SHA-256.
+- **A29 (page screenshots):** approved, but `py -m pip install --user pymupdf` was denied by the `dontAsk` mode and not worked around.
+- **Multi-agent screenshots:** no authentic terminal screenshots of agent runs exist in the repository or the session records, so none were added. The README links to the written run records instead.
+
+## Human-only step that blocked the closure (resolved above)
 Replacing `submission/Diamonds-Reimagined-noavital.pdf` with the new build needs `Copy-Item`. That is an `ask` rule in `.claude/settings.json`, so it was denied in `dontAsk` mode and not worked around. `safe-push` refuses while tracked files are modified, so the work is split:
 - **Commit A:** documentation, README and README images, prompts and incidents. Committed locally, not pushed.
 - **Commit B, after a human copies the PDF:** report sources, regenerated graphs, the submission PDF, and `SUBMISSION.md` with its hash. Then `safe-push` pushes A and B together.
