@@ -20,9 +20,11 @@ Updated 2026-11-29 (prompt 17, V4). Owner is "human" when automation is blocked 
 - [x] EV3 30 verified cited sources; EV7 hygiene (FTC years, GIA 2024 pages); EV10 disclosure; EV8 Red Team spot check
 - [x] Visual refinement: class v0.6.0 cover emblem; Figure 2.1 growth routes; Table 2.1 removed, Tables 3.1/3.2 merged; 36 numbered pages
 - [x] Stale status text in ch. 0, 8, 9 updated
+- [x] Editorial polish (prompt 18): class v0.6.1, figure labels, Figures 4.1 and 5.1, disclosure
+- [x] Submission closure (prompt 19): `submission/` PDF, `SUBMISSION.md`, README, lecturer compliance matrix, byte-reproducible PDF (class v0.6.2)
 
 ## Open, needs a human
-- [ ] **A24:** download the USGS MCS 2026 Diamond and Gemstones files into `data/usgs/` with `SOURCE.md` (servers refuse automated access)
+- [ ] **A24 (optional, not a submission requirement):** place the USGS MCS 2026 Diamond and Gemstones PDFs in `data/usgs/` with `SOURCE.md` if they should be used
 - [ ] **A28:** approve `proposals/v4/qa-coverimage.md` (qa-img/qa-infra read `\coverimage`)
 - [ ] **A15:** let the Fixer build (`pwsh` allow rule)
 - [ ] Optional: A5, A6, A8, A9, A10, A13, A18

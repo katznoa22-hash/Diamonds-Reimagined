@@ -95,6 +95,7 @@ Each person works from their own workstation and their own Git identity (`docs/c
 | Visual refinement | ✅ class v0.6.0 cover emblem; Figure 2.1 (HPHT vs CVD); merged Table 3.1 |
 | Submission package | ✅ `output/main.pdf` built from the final commit via `safe-push` |
 | Remaining human items | A24 (USGS download), A28 (QA proposal), A15 and optional items |
+| Submission closure (prompt 19, within V4) | ✅ lecturer documents re-audited (`docs/assignment-compliance.md`); final PDF tracked in `submission/`; `SUBMISSION.md`; byte-reproducible PDF (class v0.6.2, D108); README current |
 | Editorial polish (prompt 18, within V4) | ✅ stale version wording removed; class v0.6.1 (no title hyphenation); larger figure labels; Figure 4.1 (two public-domain photographs) and Figure 5.1 (4Cs icons); disclosure states the authors' role; 36 numbered pages (D102–D105) |
 
 ## Working rules (all versions)

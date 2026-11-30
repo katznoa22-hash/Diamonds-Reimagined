@@ -12,8 +12,8 @@
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
 \def\DiamondsClassDate{2026/11/29}
-\def\DiamondsClassVersion{0.6.1}
-\ProvidesClass{diamonds}[2026/11/29 v0.6.1 Ivory Elegance report class]
+\def\DiamondsClassVersion{0.6.2}
+\ProvidesClass{diamonds}[2026/11/29 v0.6.2 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
@@ -156,6 +156,13 @@
 \setlist{itemsep=2pt,topsep=4pt}
 \hypersetup{colorlinks=true,linkcolor=champagnetext,
   citecolor=champagnetext,urlcolor=taupe}
+
+% ---------- Reproducible PDF output (v0.6.2) ----------
+% Rebuilding the same sources must give a byte-identical PDF (lecturer requirement: re-running
+% lualatex yields the same PDF). LuaTeX otherwise embeds the build time (/CreationDate, /ModDate)
+% and a trailer /ID derived from the build path. Omit the two dates and set a constant ID.
+\pdfvariable suppressoptionalinfo \numexpr 32 + 64\relax
+\pdfvariable trailerid {[<1332BA5C2B6EEE3219F0D377A38A5E1F> <1332BA5C2B6EEE3219F0D377A38A5E1F>]}% MD5 of the project name; no Lua
 
 % ---------- Metadata ----------
 \newcommand{\@subtitle}{}

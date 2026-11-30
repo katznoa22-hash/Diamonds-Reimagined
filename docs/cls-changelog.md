@@ -2,6 +2,9 @@
 
 The `qa-cls-version` skill checks that the newest entry here matches `\ProvidesClass` and `\DiamondsClassVersion` in `diamonds.cls`, and the version line in `output/main.log`.
 
+## v0.6.2 (2026/11/29)
+- Reproducible PDF output: the build-time `/CreationDate` and `/ModDate` entries are omitted (`\pdfvariable suppressoptionalinfo`) and the trailer `/ID` is a constant (`pdf.settrailerid`), so rebuilding the same sources gives a byte-identical PDF regardless of build time or folder. `main.tex` now uses a fixed submission date instead of `\today`. No visual change.
+
 ## v0.6.1 (2026/11/29)
 - Chapter titles are set ragged-right with hyphenation disabled, so long titles (e.g. "Introduction and Problem Definition") break between words instead of mid-word. No size, colour, or spacing change.
 
