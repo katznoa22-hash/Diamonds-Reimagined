@@ -43,10 +43,10 @@ assert set(OUTPUTS) == {"readme-workflow.png", *PAGES, *(f"readme-fig-{n}.png" f
 def renderer():
     """Return a function (pdf_path, page_index, dpi) -> PNG bytes, or None if no renderer is installed."""
     try:
-        import fitz  # PyMuPDF
+        import pymupdf  # PyMuPDF (pinned in requirements.txt; A29)
 
         def render(path, index, dpi):
-            with fitz.open(path) as doc:
+            with pymupdf.open(path) as doc:
                 return doc[index].get_pixmap(dpi=dpi).tobytes("png")
         return render
     except ImportError:

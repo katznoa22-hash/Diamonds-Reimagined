@@ -5,3 +5,5 @@
 matplotlib==3.11.2
 numpy==2.5.5
 pandas==3.1.1
+# Optional: README page previews only (scripts/graphs/readme_assets.py; A29, installed 2026-11-30).
+pymupdf==2.2

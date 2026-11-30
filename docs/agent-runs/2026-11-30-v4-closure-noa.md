@@ -79,6 +79,10 @@ Byte identity is claimed only for this toolchain (LuaHBTeX 1.24.0, MiKTeX 25.12)
   - The committed blob size (`git cat-file -s`, 1,690,089 bytes) equals the build's output size in `main.log`.
   - `output/main.pdf` and the submission copy have the same SHA-256.
 - **A29 (page screenshots):** approved, but `py -m pip install --user pymupdf` was denied by the `dontAsk` mode and not worked around.
+- **A29 completed afterwards:**
+  - Noa ran `py -m pip install --user pymupdf` (PyMuPDF 2.2).
+  - `readme_assets.py` rendered PDF pages 1, 17, 23 and 28 of the committed submission PDF. These are the cover and printed pages 13, 19 and 24, all checked by eye.
+  - The images were added to the README's "Inside the report" table.
 - **Multi-agent screenshots:** no authentic terminal screenshots of agent runs exist in the repository or the session records, so none were added. The README links to the written run records instead.
 
 ## Human-only step that blocked the closure (resolved above)

@@ -17,6 +17,14 @@ Assignment 02 · Group code `noavital` · Noa & Avital · LuaLaTeX (MiKTeX) · I
 
 ---
 
+## Inside the report
+
+| Cover | Chapter 4: photographs and LCA boundaries | Chapter 6: the Diamond Decision Index | Chapter 6: illustrative results |
+|---|---|---|---|
+| <img src="graphs/readme-page-cover.png" alt="Report cover page"> | <img src="graphs/readme-page-photos.png" alt="Report page 13, Figures 4.1 and 4.2"> | <img src="graphs/readme-page-ddi.png" alt="Report page 19, Chapter 6 opening with Figure 6.1"> | <img src="graphs/readme-page-analysis.png" alt="Report page 24, Figures 6.2 and 6.3"> |
+
+<sub>Real pages of the committed PDF, rendered by <code>scripts/graphs/readme_assets.py</code> (PyMuPDF).</sub>
+
 ## What the report is about
 
 Lab-grown diamonds are physically and chemically diamond, but they differ from mined stones in cost, supply, documentation and life-cycle evidence. The report asks how a buyer or a business should decide between them when much of the public evidence is weak or contested. It has four parts:
