@@ -37,6 +37,10 @@ GROUP_SHORT = {"Natural": "Nat", "Laboratory-grown": "Lab"}
 CMAP = LinearSegmentedColormap.from_list("ivory", [PALETTE["ivory"], PALETTE["pearl"], PALETTE["champagne"],
                                                    "#6E5530"])
 CMAP.set_bad(PALETTE["pearl"])                           # gate-excluded cells (NaN) are not coloured as 0
+# Printed size (V4 maintenance F2): the matrix, tornado and robustness figures are included at
+# \linewidth (13 cm = 5.12 in, chapters/06-ddi.tex). They are drawn at that width with a constrained
+# layout, so the saved PDF is printed at about 1:1 and every font (>= 7 pt) prints at >= 7 pt.
+PRINT_W = 5.1
 
 
 def bar_style(a):
@@ -67,7 +71,7 @@ def decision_matrix(spec):
     scores = m.score_alternatives(spec, "S0")
     _, excluded = m.gate(scores, spec["gates"])
     grid = [[math.nan if a in excluded else m.ddi(scores[a], spec["profiles"][p]) for a in alts] for p in profiles]
-    fig, ax = plt.subplots(figsize=(6.4, 3.1))
+    fig, ax = plt.subplots(figsize=(PRINT_W, 1.7), layout="constrained")   # V4 page budget: ~old height
     im = ax.imshow(grid, cmap=CMAP, vmin=0, vmax=1, aspect="auto")
     for i, row in enumerate(grid):
         feasible = [v for j, v in enumerate(row) if alts[j] not in excluded]
@@ -79,7 +83,8 @@ def decision_matrix(spec):
             ax.text(j, i, label + (" ★" if j in best else ""), ha="center", va="center", fontsize=7.5,
                     color="white" if (alts[j] not in excluded and v > 0.62) else PALETTE["ink"],
                     weight="bold" if j in best else "normal")
-    ax.set_xticks(range(len(alts)), [ALT_SHORT[a] for a in alts], fontsize=7)
+    # Two-line column labels ("a2" / "Natural+trace") so five columns fit at the printed width.
+    ax.set_xticks(range(len(alts)), [ALT_SHORT[a].replace(" ", "\n", 1) for a in alts], fontsize=7)
     ax.set_yticks(range(len(profiles)), profiles, fontsize=7.5)
     ax.tick_params(length=0)
     for s in ax.spines.values():
@@ -95,7 +100,8 @@ def scenarios(spec):
     names = list(spec["scenarios"])
     alts = list(spec["alternatives"])
     profiles = ["Value-focused gift buyer", "Symbolic engagement buyer", "Investment-motivated buyer"]
-    fig, axes = plt.subplots(1, 3, figsize=(6.4, 2.6), sharey=True)
+    # Drawn at the printed width (\linewidth) so its 7 pt text prints at 7 pt (V4 maintenance, prompt 21).
+    fig, axes = plt.subplots(1, 3, figsize=(PRINT_W, 1.6), sharey=True, layout="constrained")
     width = 0.84 / len(alts)
     exclusions = {}                                       # scenario -> {alt: criterion}; gates ignore profiles
     for ax, p in zip(axes, profiles):
@@ -116,12 +122,13 @@ def scenarios(spec):
                 ax.bar(x, 0.10, width, fill=False, edgecolor=PALETTE["taupe"], linewidth=0.5, ls=":")
                 ax.text(x, 0.05, "×", ha="center", va="center", fontsize=7, color=PALETTE["ink"])
         ax.set_title(p, fontsize=7.5)
-        ax.set_xticks(range(len(names)), names, fontsize=7.0)
+        ax.set_xticks(range(len(names)), [s.replace("S", "") if i else s for i, s in enumerate(names)],
+                      fontsize=7.0)      # "S0 1 2 ... 6": seven labels fit a 1.5 in panel at 7 pt
         ax.set_ylim(0, 1)
         ax.tick_params(labelsize=7.0)
     axes[0].set_ylabel("DDI", fontsize=7.5)
-    fig.legend(handles=legend_handles(alts), loc="upper center", ncol=len(alts), fontsize=7.0, frameon=False,
-               bbox_to_anchor=(0.5, 1.08))
+    fig.legend(handles=legend_handles(alts), loc="outside upper center", ncol=len(alts), fontsize=7.0,
+               frameon=False, handlelength=1.0, columnspacing=0.8)
     # Footnote generated from the data: name each exclusion that actually occurs, or say nothing.
     notes = []
     for s in names:
@@ -138,7 +145,7 @@ def scenarios(spec):
 def tornado(spec):
     p = dn.GIFT
     t = dn.tornado_data(spec, p, "S0")
-    fig, ax = plt.subplots(figsize=(5.8, 2.7))
+    fig, ax = plt.subplots(figsize=(PRINT_W, 1.6), layout="constrained")
     if t is None:                                         # all feasible alternatives tie: nothing to compare
         ax.axis("off")
         ax.text(0.5, 0.5, f"{p}: all feasible alternatives tie in S0, so there is no gap to analyse.",
@@ -162,16 +169,18 @@ def tornado(spec):
         ax.barh(i, hi, color=PALETTE["champagne"], height=0.55)
     ax.axvline(0, color=PALETTE["ink"], lw=0.7)
     ax.axvline(-base, color=PALETTE["ink"], lw=0.7, ls=":")
-    ax.text(-base, -0.75, "ranking flips here ", fontsize=7.0, color=PALETTE["ink"], va="center",
-            ha="right" if base > 0 else "left")
+    # Label inside the plot, on the zero-gap side of the dotted line, below the bottom bar, so it
+    # never crowds the criterion labels (V4 maintenance F2).
+    ax.text(-base, -0.75, " ranking flips here" if base > 0 else "ranking flips here ", fontsize=7.0,
+            color=PALETTE["ink"], va="center", ha="left" if base > 0 else "right")
     ax.set_ylim(-1.1, len(order) - 0.4)
     ax.set_yticks(range(len(order)), labels, fontsize=7)
     ax.set_xlabel(f"Change in DDI({ALT_SHORT[a]}) − DDI({ALT_SHORT[b]}); base gap {base:+.3f}", fontsize=7)
     pts = round(delta * 100)
     if clipped:
-        title = f"{p}: weight of each criterion lowered (grey) / raised (gold) by up to {pts} points"
+        title = f"{p}:\nweight of each criterion lowered (grey) / raised (gold) by up to {pts} points"
     else:
-        title = f"{p}: weight of each criterion −{pts} (grey) / +{pts} (gold) points"
+        title = f"{p}:\nweight of each criterion −{pts} (grey) / +{pts} (gold) points"
     ax.set_title(title, fontsize=7.5)
     ax.tick_params(labelsize=7.0)
     illustrative_tag(fig, TAG)
@@ -182,7 +191,7 @@ def robustness(spec):
     profiles = list(spec["profiles"])
     alts = list(spec["alternatives"])
     groups = spec["groups"]
-    fig, ax = plt.subplots(figsize=(6.2, 3.0))
+    fig, ax = plt.subplots(figsize=(PRINT_W, 1.5), layout="constrained")
     for i, p in enumerate(profiles):
         acc = dn.acceptability(spec, "S0", p)
         pooled = m.first_rank_by_group(acc, groups)
@@ -190,20 +199,23 @@ def robustness(spec):
         for a in alts:
             share = acc.get(a, 0.0)
             ax.barh(i, share, left=left, height=0.6, **bar_style(a))
-            if share >= 0.04:
+            if share >= 0.07:            # narrower segments: share shown in the pooled column only
                 ax.text(left + share / 2, i, f"{share:.0%}", ha="center", va="center",
-                        fontsize=7.0 if share >= 0.08 else 6.2, color=ALT_TEXT.get(a, PALETTE["ink"]))
+                        fontsize=7.0, color=ALT_TEXT.get(a, PALETTE["ink"]))
             left += share
         ax.text(1.02, i, "  ".join(f"{GROUP_SHORT.get(g, g)} {pooled[g]:.0%}" for g in groups),
                 ha="left", va="center", fontsize=7.0, color=PALETTE["ink"], clip_on=False)
-    ax.text(1.02, len(profiles) - 0.45, "Pooled first rank", ha="left", va="center", fontsize=7.0,
+    # Heading sits above the top bar (bottom-anchored), so it cannot touch the first row's label.
+    ax.text(1.02, len(profiles) - 0.45, "Pooled first rank", ha="left", va="bottom", fontsize=7.0,
             color=PALETTE["taupe"], style="italic", clip_on=False)
     ax.set_yticks(range(len(profiles)), profiles, fontsize=7)
     ax.set_xlim(0, 1)
     ax.set_xlabel(f"Share of {dn.ACC_N:,} weight samples (Dirichlet around the profile) in which the alternative "
                   "ranks first", fontsize=7.2)
-    ax.legend(handles=legend_handles(alts), loc="upper center", ncol=len(alts), fontsize=7.0, frameon=False,
-              bbox_to_anchor=(0.5, 1.15))
+    # Legend outside the axes (constrained layout reserves its space), so it cannot collide with the
+    # "Pooled first rank" heading (V4 maintenance, prompt 21).
+    fig.legend(handles=legend_handles(alts), loc="outside upper center", ncol=len(alts), fontsize=7.0,
+               frameon=False, handlelength=1.0, columnspacing=0.8)
     ax.tick_params(labelsize=7.0)
     illustrative_tag(fig, TAG)
     save(fig, OUTPUTS[3])

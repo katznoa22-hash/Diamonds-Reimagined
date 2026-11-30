@@ -2,6 +2,9 @@
 
 The `qa-cls-version` skill checks that the newest entry here matches `\ProvidesClass` and `\DiamondsClassVersion` in `diamonds.cls`, and the version line in `output/main.log`.
 
+## v0.6.3 (2026/11/30)
+- Unique PDF destinations: `\hypersetup{hypertexnames=false}`, so hyperref names anchors (including page anchors) from its own counters instead of `\thepage`. This removes the "ignoring duplicate destination with the name 'page.1'" warning that came from the title page and arabic page 1 when numbering switches from roman to arabic. The reproducible PDF settings of v0.6.2 are unchanged. No visual change.
+
 ## v0.6.2 (2026/11/29)
 - Reproducible PDF output: the build-time `/CreationDate` and `/ModDate` entries are omitted (`\pdfvariable suppressoptionalinfo`) and the trailer `/ID` is a constant (`pdf.settrailerid`), so rebuilding the same sources gives a byte-identical PDF regardless of build time or folder. `main.tex` now uses a fixed submission date instead of `\today`. No visual change.
 

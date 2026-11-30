@@ -11,7 +11,7 @@
 - Results computed from this file are statements about **how the method behaves** ("if inputs looked like this, then …"). They are **not findings about diamonds**.
 
 ## Where each input ordering comes from
-"Follows the claim in …" means the ordering mirrors a qualitative statement in the draft. Those statements are themselves **still unverified** (they carry `\needsource` markers), so they don't make the inputs evidence. "Authors' assumption" means nothing in the draft supports the ordering: the authors chose it to build the example.
+"Follows the claim in …" means the ordering mirrors a qualitative statement in the draft. Those statements are themselves **not verified findings** (where no verified source exists, the chapters state them as labelled assumptions or as the authors' framework; no `\needsource` marker remains), so they don't make the inputs evidence. "Authors' assumption" means nothing in the draft supports the ordering: the authors chose it to build the example.
 
 | Criterion | Input ordering | Basis |
 |---|---|---|

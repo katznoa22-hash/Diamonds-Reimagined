@@ -11,9 +11,9 @@
 %%
 %% Version history: docs/cls-changelog.md (checked by the qa-cls-version skill).
 \NeedsTeXFormat{LaTeX2e}
-\def\DiamondsClassDate{2026/11/29}
-\def\DiamondsClassVersion{0.6.2}
-\ProvidesClass{diamonds}[2026/11/29 v0.6.2 Ivory Elegance report class]
+\def\DiamondsClassDate{2026/11/30}
+\def\DiamondsClassVersion{0.6.3}
+\ProvidesClass{diamonds}[2026/11/30 v0.6.3 Ivory Elegance report class]
 \typeout{diamonds.cls: Ivory Elegance v\DiamondsClassVersion\space(\DiamondsClassDate)}
 
 % ---------- Options ----------
@@ -156,6 +156,10 @@
 \setlist{itemsep=2pt,topsep=4pt}
 \hypersetup{colorlinks=true,linkcolor=champagnetext,
   citecolor=champagnetext,urlcolor=taupe}
+% v0.6.3: anchors (including page anchors) are named from hyperref's own unique counters, not
+% from \thepage, so the title page and arabic page 1 no longer both create "page.1" when a
+% document switches from roman to arabic numbering. Cross-references are unaffected.
+\hypersetup{hypertexnames=false}
 
 % ---------- Reproducible PDF output (v0.6.2) ----------
 % Rebuilding the same sources must give a byte-identical PDF (lecturer requirement: re-running

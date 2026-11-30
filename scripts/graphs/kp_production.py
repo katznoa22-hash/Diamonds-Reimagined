@@ -33,7 +33,9 @@ def main():
     values = [v / 1e6 for _, v in top] + [sum(v for _, v in rest) / 1e6]
     shares = [100 * v * 1e6 / TOTAL_CT for v in values]
 
-    fig, ax = plt.subplots(figsize=(5.4, 2.7))
+    # Drawn at its printed width (0.8\linewidth = 4.09 in, chapters/03-economics.tex) so the fonts
+    # print at their nominal size, >= 7 pt (V4 maintenance F2; at 5.4 in they printed at ~5.4 pt).
+    fig, ax = plt.subplots(figsize=(4.1, 1.9))      # height near the old printed 2.05 in (page budget)
     y = range(len(labels))[::-1]
     ax.barh(list(y), values, color=PALETTE["champagne"], edgecolor=PALETTE["champagnetext"], lw=0.6, height=0.62)
     for yi, v, s in zip(y, values, shares):
@@ -41,10 +43,10 @@ def main():
     ax.set_yticks(list(y))
     ax.set_yticklabels(labels, fontsize=7.6, color=PALETTE["ink"])
     ax.set_xlabel("Natural rough production, million carats (2024)", fontsize=8)
-    ax.set_xlim(0, max(values) * 1.32)
+    ax.set_xlim(0, max(values) * 1.4)          # room for the longest value label at the narrower width
     ax.tick_params(axis="x", labelsize=7.2)
     fig.tight_layout()
-    place_below(fig, "Source: Kimberley Process, Annual Global Summary 2024. Shares of the printed total "
+    place_below(fig, "Source: Kimberley Process, Annual Global Summary 2024.\nShares of the printed total "
                 f"({TOTAL_CT / 1e6:.1f} Mct).", fontsize=7.0, color=PALETTE["taupe"])
     fig.savefig(ROOT / "graphs" / OUTPUTS[0], bbox_inches="tight")
 

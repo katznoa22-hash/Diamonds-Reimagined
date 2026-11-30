@@ -14,9 +14,9 @@ Type: **M** mandatory · **E** excellence · **R** recommended (guidance) · **P
 | 3 | At least one image, one table, one formula | EX02 §2, Table 1 | E | Figures 2.1/4.1/5.1, Table 3.1, DDI equations (ch. 6, 9 equations) | PASS |
 | 4 | Structure: chapters, table of contents, IEEE bibliography | EX02 §2, Table 1 | M | 10 chapter files; `\tableofcontents`; biblatex IEEE, 30 cited sources | PASS |
 | 5 | Professional footer and banner | EX02 §2, Table 1 | E | `diamonds.cls`: cover banner, `fancyhdr` header/footer | PASS |
-| 6 | Design through a CLS | EX02 §2, Table 1; §3.2 | M | `diamonds.cls` v0.6.2 (custom, reusable); `qa-cls-version` | PASS |
+| 6 | Design through a CLS | EX02 §2, Table 1; §3.2 | M | `diamonds.cls` v0.6.3 (custom, reusable); `qa-cls-version` | PASS |
 | 7 | Full BiDi, Hebrew + English | EX02 §2, Table 1 | E | Report deliberately English-only (CLAUDE.md); `qa-bidi` checks for no RTL | N/A (not chosen) |
-| 8 | Compiler LuaLaTeX via MiKTeX | EX02 §3.1 | M | `main.log`: LuaHBTeX 1.25.7 (MiKTeX 26.5); `scripts/build.ps1` | PASS |
+| 8 | Compiler LuaLaTeX via MiKTeX | EX02 §3.1 | M | `main.log`: LuaHBTeX 1.25.7 (MiKTeX 26.5) on Avital's workstation, LuaHBTeX 1.24.0 (MiKTeX 25.12) on Noa's (V4 maintenance build); `scripts/build.ps1` | PASS |
 | 9 | Folder: `main.tex`, chapter `.tex`, `.cls`, `PRD.md`, `PLAN.md`, `TODO.md`, root `README.md` | EX02 §3.3 | M | All tracked at `origin/main`; `qa-infra` | PASS |
 | 10 | Workflow steps 1–8 (folder, PRD, PLAN, TODO, QA skills, prompt engineering, run–check–fix, save all files incl. `.pdf`) | EX02 §4 | M | `PRD.md`, `PLAN.md`, `TODO.md`; 8 QA skills; `prompts/01–19`; `submission/` PDF | PASS |
 | 11 | Iron rule: never fix text directly; every fix through a Skill or the CLS | EX02 §4 (red box) | M | CLAUDE.md rule 8; `docs/reproducibility.md`; fixes in class (v0.4–v0.6.2), generators, QA skills; D69, D86, D101 | PASS |
@@ -26,7 +26,7 @@ Type: **M** mandatory · **E** excellence · **R** recommended (guidance) · **P
 | 15 | Repository contains documentation (README, TODO, PLAN, PRD) | EX02 §6 | M | Tracked at `origin/main` | PASS |
 | 16 | Repository contains the final PDF | EX02 §6 | M | `submission/Diamonds-Reimagined-noavital.pdf` (tracked; `output/` remains git-ignored) | PASS |
 | 17 | Repository contains the list of Skills used | EX02 §6 | M | `SUBMISSION.md` §4 | PASS |
-| 18 | Re-running lualatex on the submitted files gives the same PDF | EX02 §6 ("Important" box) | M | Byte-identical SHA-256 `250BAB70…8AE7B2` across days, folders, the lecturer's command sequence, and a clean clone (`SUBMISSION.md` §5; `docs/agent-runs/2026-11-29-clean-clone.md`) | PASS |
+| 18 | Re-running lualatex on the submitted files gives the same PDF | EX02 §6 ("Important" box) | M | Deterministic PDF on a given toolchain. V4 closure: byte-identical `250BAB70…8AE7B2` across days, folders, the lecturer's sequence and a clean clone (Avital's toolchain). V4 maintenance build `CB148314…BDE21F` (Noa's toolchain; LuaHBTeX 1.24.0), identical across two consecutive rebuilds (`docs/agent-runs/2026-11-30-v4-closure-noa.md`). Byte identity across different TeX versions is **not** claimed (`SUBMISSION.md` §5) | PASS (same toolchain) |
 | 19 | Compile sequence lualatex → biber → lualatex ×2 | EX02 §7 | R | Works verbatim from the root; `build.ps1` runs the same sequence | PASS |
 | 20 | Topic: practical, professional | EX02 §2 (recommendation box) | R | Decision report on natural vs laboratory-grown diamonds | PASS |
 | 21 | Multi-agent collaboration (subagents, teams, cross-session messaging) | MA §11 | R (lecture guidance) | Detector/Fixer/Red Team/Incident Investigator subagents; orchestrator relay and `SendMessage` (`docs/agent-runs/2026-11-27-multi-agent-delegation.md`); Agent Teams not enabled (A13) | PASS (subagents and relay) |

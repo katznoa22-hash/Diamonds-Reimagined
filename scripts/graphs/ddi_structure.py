@@ -15,12 +15,14 @@ from matplotlib.patches import FancyBboxPatch            # noqa: E402
 OUTPUTS = ["ddi-structure.pdf"]
 ROOT = Path(__file__).resolve().parents[2]
 
-# Alternatives a1-a4 of Chapter 5 (chapters/05-alternatives.tex, sec:alt-set).
-ALTERNATIVES = [r"$a_1$  Natural" + "\nstandard documentation",
-                r"$a_2$  Natural" + "\nenhanced traceability",
-                r"$a_3$  Laboratory-grown" + "\nHPHT",
-                r"$a_4$  Laboratory-grown" + "\nCVD",
-                r"$a_5$  Laboratory-grown" + "\nverified traceability"]
+# Alternatives a1-a5 of Chapter 5 (chapters/05-alternatives.tex, sec:alt-set).
+# One layout for all five: identifier / category / qualifier, wrapped by word so that no line is
+# wider than its 2.2-unit box (V4 maintenance F1: one-line labels overflowed into neighbours).
+ALTERNATIVES = [r"$a_1$" + "\nNatural\nstandard\ndocumentation",
+                r"$a_2$" + "\nNatural\nenhanced\ntraceability",
+                r"$a_3$" + "\nLaboratory-grown\nHPHT",
+                r"$a_4$" + "\nLaboratory-grown\nCVD",
+                r"$a_5$" + "\nLaboratory-grown\nverified\ntraceability"]
 # Short lines so every label fits inside its 1.78-unit criterion box.
 CRITERIA = ["Purchase\ncost", "Physical\nquality", "Certification\n& traceability",
             "Environmental\nevidence", "Audience\nacceptance", "Economic\nuncertainty\n& resale"]
@@ -30,7 +32,7 @@ CRITERIA = ["Purchase\ncost", "Physical\nquality", "Certification\n& traceabilit
 CRIT_W, CRIT_STEP, CRIT_X0 = 1.78, 1.94, 1.15
 CRIT_XS = [CRIT_X0 + i * CRIT_STEP for i in range(6)]
 FULL_W = (CRIT_XS[-1] - CRIT_XS[0]) + CRIT_W          # 11.48: left edge of C1 to right edge of C6
-ALT_GAP = 0.18
+ALT_GAP = 0.12
 N_ALT = len(ALTERNATIVES)
 ALT_W = (FULL_W - (N_ALT - 1) * ALT_GAP) / N_ALT
 ALT_XS = [6 - FULL_W / 2 + ALT_W / 2 + i * (ALT_W + ALT_GAP) for i in range(N_ALT)]
@@ -50,13 +52,13 @@ def arrow(ax, x1, y1, x2, y2):
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(6.3, 4.0))
+    fig, ax = plt.subplots(figsize=(6.3, 4.3))
     ax.set_xlim(0, 12)
-    ax.set_ylim(0.3, 7.9)
+    ax.set_ylim(0.3, 8.45)
     ax.axis("off")
 
-    # Layer 1: the four alternatives of Chapter 5, each feeding the gate box
-    alt_y, alt_h = 7.35, 0.8
+    # Layer 1: the five alternatives of Chapter 5, each feeding the gate box (up to four-line labels)
+    alt_y, alt_h = 7.6, 1.5
     for x, a in zip(ALT_XS, ALTERNATIVES):
         box(ax, x, alt_y, ALT_W, alt_h, a, PALETTE["pearl"], PALETTE["taupe"], size=7.4)
     # Layer 2: gates (wording matches chapters/06-ddi.tex, sec:ddi-gates)
