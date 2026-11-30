@@ -1,6 +1,6 @@
 # PLAN: Diamonds Reimagined
 
-Four-version roadmap (prompt 04). Each version ends with a QA gate, a Red Team review where noted, a local commit through `safe-commit`, and (once a remote is approved) a push through `safe-push`.
+Roadmap from V0 (infrastructure) to V4 (final report), set in prompt 04. Each version ends with a QA gate, a Red Team review where noted, a local commit through `safe-commit`, and (once a remote is approved) a push through `safe-push`.
 
 ## V0: Infrastructure (complete, 2026-11-27)
 Repository, Ivory Elegance class v0.3, LuaLaTeX + Biber build, IEEE style, 8 QA skills, multi-agent roles, guard hook, safe Git scripts, plotting stack, documentation (prompts 01–05).
@@ -93,9 +93,10 @@ Each person works from their own workstation and their own Git identity (`docs/c
 | Clean-clone reproducible build (RP1/R13) | ✅ at `73a80e6` (D96) and re-run on the V4 commit `a59d9da`: build, smoke test, tests, `qa-super --final` 0 FAIL (`docs/agent-runs/2026-11-29-clean-clone.md`) |
 | `docs/traceability.md` rows | ✅ re-verified by the passing test suite and `check_repo` (V4 note in the file) |
 | Visual refinement | ✅ class v0.6.0 cover emblem; Figure 2.1 (HPHT vs CVD); merged Table 3.1 |
-| Submission package | ✅ `output/main.pdf` built from the final commit via `safe-push` |
+| Submission package | ✅ superseded by prompt 19: the tracked `submission/Diamonds-Reimagined-noavital.pdf` (D107) |
 | Remaining human items | A24 (USGS download), A28 (QA proposal), A15 and optional items |
 | Submission closure (prompt 19, within V4) | ✅ lecturer documents re-audited (`docs/assignment-compliance.md`); final PDF tracked in `submission/`; `SUBMISSION.md`; byte-reproducible PDF (class v0.6.2, D108); README current |
+| Final audit and maintenance patch (prompts 20–21, Noa's workstation, within V4) | Audit findings fixed: Fig 6.1 overlap; readable Figs 3.1 and 6.2–6.5 within the page budget; bibliography casing, date and article number; Chapter 9 overclaim; three details aligned with the recorded quotes; class v0.6.3; README with generated images; incident and collaboration records. Submission PDF replacement pending a human copy step (`docs/agent-runs/2026-11-30-v4-closure-noa.md`) |
 | Editorial polish (prompt 18, within V4) | ✅ stale version wording removed; class v0.6.1 (no title hyphenation); larger figure labels; Figure 4.1 (two public-domain photographs) and Figure 5.1 (4Cs icons); disclosure states the authors' role; 36 numbered pages (D102–D105) |
 
 ## Working rules (all versions)

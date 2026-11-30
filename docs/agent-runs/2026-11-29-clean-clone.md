@@ -39,6 +39,6 @@
 **Byte-identical.** The same hash was also obtained on two different days in the repository, in a copy in another folder, and with the lecturer's plain sequence (`lualatex main.tex`, `biber main`, `lualatex main.tex` twice). Before class v0.6.2, two clean clones differed only in the 64-byte trailer `/ID` (path-derived) and their text was identical.
 
 ## Conclusion
-R13 / RP1 (clean-clone build with one command) is **verified** for commit `73a80e6`. The build depends on the workstation prerequisites in `docs/workstation-setup.md` (MiKTeX with LuaLaTeX and Biber, Python with `requirements.txt`), which were already installed.
+R13 / RP1 (clean-clone build with one command) is **verified** for commits `73a80e6`, `a59d9da` and `725d38c`; the last was byte-identical to the committed PDF on Avital's toolchain (LuaHBTeX 1.25.7, MiKTeX 26.5). The build depends on the workstation prerequisites in `docs/workstation-setup.md` (MiKTeX with LuaLaTeX and Biber, Python with `requirements.txt`), which were already installed.
 
 The temporary clone was left in the scratchpad: deletion commands are reserved to a human by the guard hook, and the scratchpad is cleared by the system.

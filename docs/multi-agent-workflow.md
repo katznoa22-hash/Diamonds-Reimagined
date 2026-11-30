@@ -1,6 +1,6 @@
 # Multi-Agent Workflow
 
-> Status: the agents have been run **only for permission verification** (see `docs/agent-runs/2026-11-26-permission-probes.md`), not yet for reviewing content. Real review results will be recorded in `docs/agent-runs/` and `incidents/` as they happen.
+> Status (2026-11-30): the agents have been used in every version. The first runs were permission probes (`docs/agent-runs/2026-11-26-permission-probes.md`). After that came real Detector → Fixer → Detector chains, Red Team reviews at V1–V4 and incident investigations; every run is recorded in `docs/agent-runs/` and `incidents/`.
 >
 > Roles are enforced by the guard hook (`scripts/hooks/guard.py`), not only by the agents' prompts. See `docs/automation-permissions.md` §5.
 
@@ -12,6 +12,13 @@
 | `fixer` | Applies minimal fixes for a given list of findings, then rebuilds and tests | Yes (repo only; no git state changes) |
 | `red-team` | Adversarial review of credibility, integrity, decision logic, and secrets | No |
 | `incident-investigator` | Root-cause analysis and incident reports | `incidents/` only (enforced) |
+
+### The `web-fetch` agent (not a project agent)
+`web-fetch` is an agent type that was available in the Claude Code sessions. It is **not** defined in `.claude/agents/`, so its definition and permissions are not under this project's control. The description below is what was observed in the sessions.
+- **Role:** the main session gives it one or more URLs and a question. It reads the pages and returns a written report, and it can also save a binary file such as a PDF for the main session to open.
+- **Use in this project:** reading candidate sources and image licence pages during research (V2–V4). Examples: `docs/agent-runs/2026-11-29-v3-red-team.md`, `2026-11-29-v4-final.md`, `figures/SOURCE.md`.
+- **Treatment of its output:** its report is model output about an untrusted web page, not evidence in itself. A source counts as verified only when the verbatim quote and metadata are recorded in `docs/research/verified/*.md`, following `docs/research/source-verification-protocol.md`.
+- **Permissions:** no repository file was written by it in any recorded run. Each fetch needs approval, or is denied in `dontAsk` mode (A20).
 
 ## Loop
 
