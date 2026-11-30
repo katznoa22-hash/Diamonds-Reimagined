@@ -121,7 +121,7 @@ Every graph is produced by a Python script in [`scripts/graphs/`](scripts/graphs
 
 - **Commits:** Noa 11 and Avital 10, up to `4ab2dbc`, plus Noa's V4 closure commits. Each person committed and pushed from their own workstation and identity. Details with commit hashes: [`docs/collaboration.md`](docs/collaboration.md).
 - **Owner decisions** (topic, English-only report, Ivory Elegance design, the DDI as the original contribution, work reallocation, privacy, submission package) are traced to the numbered prompts in [`docs/decisions.md`](docs/decisions.md) ("Owner directives").
-- **Prompts:** every prompt is saved verbatim in [`prompts/`](prompts/) (01–21).
+- **Prompts:** every prompt is saved verbatim in [`prompts/`](prompts/) (01–23).
 
 ## Repository layout
 

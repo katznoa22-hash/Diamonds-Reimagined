@@ -90,7 +90,7 @@ def workflow():
     ax.axis("off")
     pearl, champ, ivory = PALETTE["pearl"], PALETTE["champagne"], PALETTE["ivory"]
     box(ax, 2.6, 4.45, 4.8, 1.0, "Noa & Avital (project owners)",
-        "topic, requirements, approvals, decisions\nprompts/01-21, docs/decisions.md", pearl, champ)
+        "topic, requirements, approvals, decisions\nprompts/01-23, docs/decisions.md", pearl, champ)
     box(ax, 2.6, 3.0, 4.8, 1.05, "Main session (orchestrator)",
         "delegates and relays findings between agents\ncommits only via safe-commit / safe-push", ivory, champ)
     arrow(ax, 5.0, 4.45, 5.0, 4.07, "prompt / approval")
